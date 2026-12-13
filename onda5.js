@@ -34,7 +34,9 @@ const pM=document.getElementById("pM");
 if(pM){
  const nomes=Object.keys(B).sort((a,b)=>a.localeCompare(b));
  const w=document.createElement("div");w.className="o5bz";
- w.innerHTML=`<label for="o5bzSel">Ou escolha o bairro</label><select id="o5bzSel"><option value="">Escolher bairro…</option>${nomes.map(n=>`<option>${hx(n)}</option>`).join("")}</select>`;
+ w.innerHTML=`<label for="o5bzSel">Ou escolha o bairro</label><select id="o5bzSel"><option value="">Escolher bairro…</option></select>`;
+ const fill=()=>{const sl=w.querySelector("select");if(sl.options.length>1)return;sl.insertAdjacentHTML("beforeend",nomes.map(n=>`<option>${hx(n)}</option>`).join(""))};
+ w.querySelector("select").addEventListener("focus",fill);w.querySelector("select").addEventListener("pointerdown",fill);w.querySelector("select").addEventListener("keydown",fill);
  const card=pM.closest(".card")||pM.parentElement;card.parentElement.insertBefore(w,card);
  w.querySelector("select").onchange=e=>{const b=B[e.target.value];if(!b)return;R.setMe(b[0],b[1]);try{R.drawPerto()}catch(x){}};
 }

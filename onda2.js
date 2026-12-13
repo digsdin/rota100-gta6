@@ -3,8 +3,8 @@
 const side=document.getElementById("side");if(!side)return;
 const nav=side.querySelector("nav");if(!nav)return;
 const G=[
- ["inicio","🚀","Início",[["inicio","🚀 Início perfeito"]]],
- ["ordem","📜","Tudo em ordem",[["ordem","📜 Ordem"],["rota","🧭 Rota"],["hoje","📅 Rota de hoje"]]],
+ ["inicio","🏠","Início",[["home","🏠 Início"]]],
+ ["ordem","📜","Tudo em ordem",[["inicio","📋 Passo a passo"],["ordem","📜 Ordem"],["rota","🧭 Rota"],["hoje","📅 Rota de hoje"]]],
  ["check","✅","Checklist 100%",[["check","✅ Checklist"]]],
  ["mapa","🗺️","Mapa",[["mgenie","🗺️ Interativo"],["mapa","🏙️ Rota no mapa"],["perto","📍 Perto de mim"],["calor","🔥 Calor"]]],
  ["colecoes","📚","Coleções",[["db","📚 Banco de dados"],["cats2","📂 Categorias"],["eggs","🥚 Easter eggs"]]],
