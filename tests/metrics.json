@@ -1,42 +1,40 @@
 {
- "data": "2026-12-13 20:32",
+ "data": "2026-12-13 20:35",
  "peso": {
   "html_kb": 384,
-  "js_kb": 181,
+  "js_kb": 182,
   "css_kb": 15,
   "fontes_kb": 84,
   "total_kb": 665,
   "arquivos_js": 21
  },
  "360px": {
-  "dom_pronto_ms": 2022,
-  "carregado_ms": 2023,
-  "tarefas_longas": 7,
-  "maior_tarefa_ms": 207,
-  "elementos": 11209,
+  "dom_pronto_ms": 1688,
+  "carregado_ms": 1710,
+  "tarefas_longas": 5,
+  "maior_tarefa_ms": 170,
+  "elementos": 11216,
   "abas": 19,
-  "troca_aba_media_ms": 117,
+  "troca_aba_media_ms": 116,
   "textos_pequenos": 0,
   "controles_pequenos": 0,
   "abas_com_rolagem_lateral": 0,
   "erros": 0
  },
  "390px": {
-  "dom_pronto_ms": 1555,
-  "carregado_ms": 1555,
+  "dom_pronto_ms": 1392,
+  "carregado_ms": 1451,
   "tarefas_longas": 6,
-  "maior_tarefa_ms": 118,
-  "elementos": 11209,
+  "maior_tarefa_ms": 120,
+  "elementos": 11216,
   "abas": 19,
-  "troca_aba_media_ms": 112,
+  "troca_aba_media_ms": 110,
   "textos_pequenos": 0,
   "controles_pequenos": 0,
   "abas_com_rolagem_lateral": 0,
   "erros": 0,
-  "a11y_violacoes": 1,
-  "a11y_regras": {
-   "label": 1
-  }
+  "a11y_violacoes": 0,
+  "a11y_regras": {}
  },
  "conteudo": {
   "pontos": 1041,
@@ -74,13 +72,13 @@
   "requisitos_checklist": 35
  },
  "1280px": {
-  "dom_pronto_ms": 1751,
-  "carregado_ms": 1754,
-  "tarefas_longas": 8,
+  "dom_pronto_ms": 1491,
+  "carregado_ms": 1518,
+  "tarefas_longas": 7,
   "maior_tarefa_ms": 131,
-  "elementos": 11209,
+  "elementos": 11216,
   "abas": 19,
-  "troca_aba_media_ms": 119,
+  "troca_aba_media_ms": 117,
   "textos_pequenos": 0,
   "controles_pequenos": 0,
   "abas_com_rolagem_lateral": 0,
