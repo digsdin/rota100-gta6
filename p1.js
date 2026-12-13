@@ -42,7 +42,7 @@ document.querySelectorAll("#ordem .card.chap").forEach(card=>{
 window.PONTOS=PTS;
 
 /* ---- Estado ---- */
-S.cap=S.cap||1;if(S.spAll==null)S.spAll=1;
+S.cap=S.cap||1;if(S.spAll==null)S.spAll=0;
 const isDone=p=>p.src==="c"?!!(S.c&&S.c[p.id]):p.src==="x"?!!(S.x&&S.x[p.id]):!!(S.t&&S.t[p.id.slice(1)]);
 function setDone(p,v){if(p.src==="x"){S.x=S.x||{};S.x[p.id]=v;save();refresh();return}if(p.src==="c"){S.c=S.c||{};S.c[p.id]=v}else{S.t=S.t||{};S.t[p.id.slice(1)]=v}save();
  try{if(p.src==="c")drawC();else drawT()}catch(e){}p.inp.checked=v;refresh()}
