@@ -109,13 +109,55 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 .mgm{padding:0;overflow:hidden}#mgF{display:block;width:100%;height:80vh;border:0}
 .mgp{max-height:80vh;overflow:auto}.pl{margin-top:6px}
 .pr{display:flex;gap:8px;align-items:flex-start;padding:8px 2px;border-top:1px solid #ffffff0d}.pr.d b{color:var(--mut);text-decoration:line-through}
-.pr div{flex:1;min-width:0}.pr small{display:block;color:var(--mut);font-size:12px}.pr code{background:#0f2f3b;color:var(--tl);padding:0 5px;border-radius:5px}
+.pr div{flex:1;min-width:0}.pr small{display:block;color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pr code{background:#0f2f3b;color:var(--tl);padding:0 5px;border-radius:5px}
 .pr button{flex:none;padding:6px 9px}.pn2{display:flex;gap:6px;padding:6px 0;border-top:1px solid #ffffff0d}.pn2 span{flex:1;white-space:pre-wrap}
 .fnd b::after{content:" ✓ achado";color:var(--tl);font-size:12px;font-weight:600}
 #mgPop{position:fixed;z-index:60;display:none;border:1px solid var(--pk);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #000c;background:#081a2a}#mgPop iframe{width:100%;height:100%;border:0;display:block}
 .mgpin{background:none;border:0;cursor:pointer;font-size:14px;padding:0 4px;vertical-align:middle}
+
+:root{--sw:264px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#33264a;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+#side nav{position:static;background:none;border:0;backdrop-filter:none}
+#side nav .in{flex-direction:column;overflow:visible;padding:6px 12px 20px;gap:2px;max-width:none}
+#side nav button{width:100%;text-align:left;padding:11px 14px;border-radius:10px;font-size:15px;color:var(--tx)}
+#side nav button:hover{background:#ffffff0d}#side nav button.on{color:#160612}
+.ng{font:600 11px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding:14px 14px 4px}
+#side header{padding:22px 18px 8px;max-width:none}
+#side .logo{font-size:40px}#side .logo small{font-size:15px;letter-spacing:3px}
+#side .hero{flex-direction:column;gap:10px}
+#side .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+#side .st{padding:6px;text-align:center}#side .st b{font-size:14px}
+.topbar,.bbar,#scrim{display:none}
+.ib{background:none;border:1px solid var(--ln);color:var(--tx);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+@media(min-width:1000px){
+ #side{position:fixed;left:0;top:0;bottom:0;width:var(--sw);overflow-y:auto;background:linear-gradient(180deg,#160f1f,#0b0710);border-right:1px solid var(--ln);z-index:40}
+ body{padding-left:var(--sw)}main{max-width:1120px}
+}
+@media(max-width:999px){
+ .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;padding:8px 12px;background:#0b0710f0;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+ .tb-logo{font:400 24px 'Bebas Neue',Impact;background:linear-gradient(90deg,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+ #tbSec{flex:1;min-width:0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tb-pct{font:400 20px 'Bebas Neue',Impact;color:var(--gd);border:1px solid var(--ln);border-radius:999px;padding:4px 10px}
+ #side{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);overflow-y:auto;background:#120c1b;border-right:1px solid var(--ln);z-index:70;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 40px #000}
+ #side.open{transform:none}
+ #scrim{position:fixed;inset:0;background:#000a;z-index:65}#scrim.on{display:block}
+ .bbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;top:auto;bottom:0;z-index:50;background:#0e0915f5;backdrop-filter:blur(8px);border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .bbar button{background:none;border:0;color:var(--mut);font:600 11px Inter;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:52px;border-radius:12px;cursor:pointer}
+ .bbar button i{font-style:normal;font-size:20px}.bbar button.on{color:var(--pk);background:#ff3d9a18;box-shadow:none}
+ main{padding:12px 12px 90px}
+ .card{padding:12px}.imgf{height:300px!important}#mgF{height:62vh}
+ .sbar{flex-wrap:wrap}.sbar input{flex-basis:100%}
+ .ihead{flex-wrap:wrap;gap:6px}h2{font-size:24px}
+ .inav{flex-wrap:wrap}.inav .cash{order:-1;width:100%;text-align:center}
+ .foot{padding-bottom:8px}
+ .mgp{max-height:none}
+ #mgPop{left:8px!important;right:8px!important;width:auto!important}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header>
+<div class="topbar"><button id="mBtn" class="ib" aria-label="Abrir menu" aria-controls="side" aria-expanded="false">☰</button><div class="tb-logo">ROTA 100%</div><span id="tbSec">Início perfeito</span><span class="tb-pct" id="tbPct">0%</span></div>
+<aside id="side" aria-label="Menu"><header>
 <div class="logo">ROTA 100%<small>GTA VI · LEONIDA</small></div>
 <div class="hero">
 <div class="ring" id="ring"><div id="pct">0%</div></div>
@@ -126,17 +168,22 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 </div></div>
 </header>
 <nav><div class="in">
+<div class="ng">Guia</div>
 <button data-v="inicio" class="on">🚀 Início perfeito</button>
 <button data-v="ordem">⏱️ Tudo em ordem</button>
 <button data-v="rota">🧭 Rota</button>
 <button data-v="check">✅ Checklist 100%</button>
+<div class="ng">Explorar</div>
 <button data-v="mgenie">🗺️ Mapa</button>
 <button data-v="db">📚 Banco de dados</button>
 <button data-v="eggs">🥚 Easter eggs</button>
+<div class="ng">Extras</div>
 <button data-v="up">🛠️ Upgrades e treino</button>
 <button data-v="fim">🎬 Finais</button>
 <button id="liveBtn">📺 Modo live</button>
-</div></nav>
+</div></nav></aside>
+<div id="scrim"></div>
+<nav class="bbar" aria-label="Atalhos"><button data-v="inicio" class="on"><i>🚀</i>Início</button><button data-v="ordem"><i>⏱️</i>Ordem</button><button data-v="mgenie"><i>🗺️</i>Mapa</button><button data-v="check"><i>✅</i>100%</button><button id="bMore"><i>☰</i>Mais</button></nav>
 <main>
 <section class="view on" id="inicio">
 <div class="sbar"><input id="q" placeholder="🔍 Buscar: Gutterball, chapéu, código, Hamlet..." autocomplete="off"><button class="ghost" id="sumBtn">📝 Resumo da sessão</button></div>
@@ -198,7 +245,7 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 
 <section class="view" id="mgenie"><div class="mgw">
 <div class="card mgm"><iframe id="mgF" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" title="Mapa interativo de GTA 6 por MapGenie" allowfullscreen></iframe></div>
-<div class="card mgp"><h3>Seus itens no mapa</h3><div class="mut">Ache o lugar no mapa ao lado e marque aqui. Os achados valem no guia todo.</div>
+<div class="card mgp"><h3>Seus itens no mapa</h3><div class="mut">Toque em 📍 para levar o mapa até o item e marque ✓ quando pegar. Os achados valem no guia todo.</div>
 <div class="mut" id="pCnt" style="margin:8px 0"></div>
 <input id="pQ" class="dbq" placeholder="🔍 Buscar: Kingpin, Tritão, 0300..." autocomplete="off">
 <div class="fbar" id="pF"><button class="on" data-pf="all">Tudo</button><button data-pf="e">🥚</button><button data-pf="c">🔐</button><button data-pf="w">🔫</button><button data-pf="m">📖</button><button data-pf="hide">Ocultar achados</button></div>
@@ -456,6 +503,7 @@ document.getElementById("db").addEventListener("change",e=>{const k=e.target.dat
 drawC();
 all();regInfo(null);
 </script>
-<script src="painel.js"></script>
-<script src="hover.js"></script>
-<script>document.querySelector('[data-v="mgenie"]').addEventListener("click",()=>{const f=document.getElementById("mgF");if(!f.src)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light"});</script></body></html>
+<script src="hover.js?v=3"></script>
+<script src="painel.js?v=3"></script>
+<script src="ui.js?v=3"></script>
+<script>document.addEventListener("click",e=>{if(!e.target.closest('[data-v="mgenie"]'))return;const f=document.getElementById("mgF");if(!f.src)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light"});</script></body></html>

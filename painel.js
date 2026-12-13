@@ -21,10 +21,11 @@ function draw(){
  document.getElementById("pCnt").textContent=Object.keys(CAT).map(c=>{const a=IT.filter(i=>i.c===c);return CAT[c]+" "+a.filter(isF).length+"/"+a.length}).join(" · ");
  const q=nz(document.getElementById("pQ").value.trim());
  const L=IT.map((it,i)=>[it,i]).filter(([it])=>(pf==="all"||it.c===pf)&&!(hide&&isF(it))&&(q.length<2||nz(it.n+" "+it.loc+" "+it.code).includes(q)));
- document.getElementById("pL").innerHTML=L.length?L.map(([it,i])=>`<div class="pr ${isF(it)?"d":""}"><span>${CAT[it.c]}</span><div><b>${hx(it.n)}</b><small>${hx(it.loc)}</small>${it.code?`<small>Código: <code>${hx(it.code)}</code></small>`:""}</div><button class="ghost" data-pg="${i}">Guia</button><button class="go" data-pk="${i}">${isF(it)?"↺":"✓"}</button></div>`).join(""):'<div class="mut">Nada encontrado.</div>';
+ document.getElementById("pL").innerHTML=L.length?L.map(([it,i])=>`<div class="pr ${isF(it)?"d":""}"><span>${CAT[it.c]}</span><div><b>${hx(it.n)}</b><small>${hx(it.loc)}</small>${it.code?`<small>Código: <code>${hx(it.code)}</code></small>`:""}</div>${(window.MGIDS||{})[it.n.trim()]?`<button class="ghost" data-pm="${i}" title="Ver no mapa">📍</button>`:""}<button class="ghost" data-pg="${i}">Guia</button><button class="go" data-pk="${i}">${isF(it)?"↺":"✓"}</button></div>`).join(""):'<div class="mut">Nada encontrado.</div>';
  document.getElementById("pN").innerHTML=N.map((n,i)=>`<div class="pn2"><span>${hx(n.t||"")}</span><button class="ghost" data-nd="${i}">Apagar</button></div>`).join("")||'<div class="mut">Nenhuma nota ainda.</div>';}
 const P=document.getElementById("mgenie");
-P.addEventListener("click",e=>{const k=e.target.closest("[data-pk]"),g=e.target.closest("[data-pg]"),d=e.target.closest("[data-nd]"),f=e.target.closest("[data-pf]");
+P.addEventListener("click",e=>{const pm=e.target.closest("[data-pm]");if(pm){const id=window.MGIDS[IT[+pm.dataset.pm].n.trim()],f=document.getElementById("mgF");f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light&locationIds="+id;f.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const k=e.target.closest("[data-pk]"),g=e.target.closest("[data-pg]"),d=e.target.closest("[data-nd]"),f=e.target.closest("[data-pf]");
  if(k){const it=IT[+k.dataset.pk];setF(it,!isF(it));draw()}
  if(g){const it=IT[+g.dataset.pg],[v,t]=it.go.split(":");document.querySelector(`[data-v="${v}"]`).click();if(t){const b=document.querySelector(`[data-db="${t}"]`);if(b)b.click()}setTimeout(()=>it.el.scrollIntoView({block:"center"}),100)}
  if(d){N.splice(+d.dataset.nd,1);svN();draw()}
