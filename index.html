@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://mapgenie.io; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://mapgenie.io; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 — Rota 100%</title>
@@ -97,16 +97,18 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 .cset{border-top:1px solid #ffffff14;padding:8px 2px}.cset summary{cursor:pointer;font-size:15px;padding:4px 0}.cset[open] summary{color:var(--gd)}
 .filt{display:flex;gap:6px;margin:4px 0 10px}
 #lmap{height:72vh;min-height:420px;border-radius:12px;background:#081a2a;border:1px solid var(--ln)}
-.leaflet-container{font:13px Inter,system-ui,sans-serif}
 .pn span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14px;border:2px solid #0b0710;box-shadow:0 0 8px #000a}
 .pne{background:var(--gd)}.pnc{background:var(--tl)}.pnw{background:var(--or)}.pnm{background:var(--pk)}
 .pnq{outline:2px dashed #fff}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--c2);color:var(--tx);border:1px solid var(--ln)}
-.leaflet-popup-content b{color:var(--gd)}.leaflet-popup-content code{background:#0f2f3b;color:var(--tl);padding:1px 6px;border-radius:5px}
-.leaflet-popup-content button{margin:8px 6px 0 0}
-.leaflet-control-layers{background:var(--c2)!important;color:var(--tx)!important;border:1px solid var(--ln)!important}
 .mbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .mbar .on{border-color:var(--pk);color:var(--pk)}
+.fnd b::after{content:" ✓ achado";color:var(--tl);font-size:12px;font-weight:600}
+.mgw{display:grid;gap:12px}@media(min-width:960px){.mgw{grid-template-columns:minmax(0,1fr) 340px}}
+.mgm{padding:0;overflow:hidden}#mgF{display:block;width:100%;height:80vh;border:0}
+.mgp{max-height:80vh;overflow:auto}.pl{margin-top:6px}
+.pr{display:flex;gap:8px;align-items:flex-start;padding:8px 2px;border-top:1px solid #ffffff0d}.pr.d b{color:var(--mut);text-decoration:line-through}
+.pr div{flex:1;min-width:0}.pr small{display:block;color:var(--mut);font-size:12px}.pr code{background:#0f2f3b;color:var(--tl);padding:0 5px;border-radius:5px}
+.pr button{flex:none;padding:6px 9px}.pn2{display:flex;gap:6px;padding:6px 0;border-top:1px solid #ffffff0d}.pn2 span{flex:1;white-space:pre-wrap}
 .fnd b::after{content:" ✓ achado";color:var(--tl);font-size:12px;font-weight:600}
 </style></head><body>
 <header>
@@ -124,8 +126,7 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 <button data-v="ordem">⏱️ Tudo em ordem</button>
 <button data-v="rota">🧭 Rota</button>
 <button data-v="check">✅ Checklist 100%</button>
-<button data-v="mapa">🗺️ Mapa</button>
-<button data-v="mgenie">🌐 MapGenie</button>
+<button data-v="mgenie">🗺️ Mapa</button>
 <button data-v="db">📚 Banco de dados</button>
 <button data-v="eggs">🥚 Easter eggs</button>
 <button data-v="up">🛠️ Upgrades e treino</button>
@@ -165,7 +166,6 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 <div id="reqs"></div>
 </section>
 <section class="view" id="mapa">
-<div id="imapaBox"></div>
 <div class="card"><h2>Rota no mapa</h2><div class="mut">Cada número é um passo do Início, na ordem. A linha mostra o caminho. Toque num número para abrir o passo. <b>Posições aproximadas por região</b>, não são pontos exatos.</div>
 <svg viewBox="0 0 400 460" id="rmap" style="margin-top:8px"></svg>
 <div class="legend"><span><i style="background:var(--tl)"></i>feito</span><span><i style="background:var(--pk)"></i>atual</span><span><i style="background:#6b5a85"></i>pendente</span></div></div>
@@ -197,14 +197,16 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 <a class="bigbtn" href="https://www.gtabase.com/gta-6/map/" target="_blank" rel="noopener">Abrir mapa completo ↗</a></div>
 </div></div>
 </section>
-<section class="view" id="imapa-old" hidden></section>
-<template id="imapaT"><div class="card"><h2>Mapa interativo de Leonida</h2><div class="mut">Foto do pôster oficial de Leonida. Os pinos começam no bairro citado no guia; ligue <b>Modo edição</b> e arraste cada um para o lugar exato quando achar no jogo. Pinos tracejados não têm bairro conhecido e ficam no canto do mar.</div>
-<div class="mbar"><button class="ghost" id="mEd">✏️ Modo edição</button><button class="ghost" id="mCp">Copiar pinos</button><button class="ghost" id="mHide">Ocultar achados</button><button class="ghost" id="mNew">📌 Novo pino</button><a class="cat" href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Abrir no MapGenie (nítido, pontos exatos) ↗</a><span class="mut" id="mInfo"></span></div>
-<input id="mQ" class="dbq" placeholder="🔍 Buscar no mapa: Kingpin, Tritão, 0300..." autocomplete="off" style="margin:0 0 6px"><div id="mQr" class="mbar" style="margin:0 0 8px"></div>
-<div class="mut" id="mCnt" style="margin-bottom:6px"></div>
-<div id="lmap"></div>
-<details class="cset" style="margin-top:8px"><summary>Levar os pinos para outro aparelho</summary><div class="mut">Os pinos ficam salvos só neste navegador. Copie aqui, e no outro aparelho cole abaixo.</div><textarea class="sc" id="mIn" style="min-height:80px"></textarea><button class="go" id="mImp" style="margin-top:6px">Importar pinos</button></details></div></template>
-<section class="view" id="mgenie"><div class="card" style="padding:0;overflow:hidden"><iframe id="mgF" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" title="Mapa interativo de GTA 6 por MapGenie" style="display:block;width:100%;height:80vh;border:0" allowfullscreen></iframe></div><div class="mut">Mapa do MapGenie pelo embed oficial deles. Os achados daqui não se ligam ao guia.</div></section>
+
+<section class="view" id="mgenie"><div class="mgw">
+<div class="card mgm"><iframe id="mgF" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" title="Mapa interativo de GTA 6 por MapGenie" allowfullscreen></iframe></div>
+<div class="card mgp"><h3>Seus itens no mapa</h3><div class="mut">Ache o lugar no mapa ao lado e marque aqui. Os achados valem no guia todo.</div>
+<div class="mut" id="pCnt" style="margin:8px 0"></div>
+<input id="pQ" class="dbq" placeholder="🔍 Buscar: Kingpin, Tritão, 0300..." autocomplete="off">
+<div class="fbar" id="pF"><button class="on" data-pf="all">Tudo</button><button data-pf="e">🥚</button><button data-pf="c">🔐</button><button data-pf="w">🔫</button><button data-pf="m">📖</button><button data-pf="hide">Ocultar achados</button></div>
+<div id="pL" class="pl"></div>
+<details class="cset"><summary>📌 Minhas notas</summary><div id="pN"></div><textarea class="sc" id="pNt" style="min-height:60px" placeholder="Ex.: cofre atrás do posto, perto da ponte"></textarea><button class="go" id="pNa" style="margin-top:6px">Adicionar nota</button></details>
+</div></div></section>
 <section class="view" id="ordem">
 <div class="card"><h2>Tudo em ordem</h2><div class="mut">Códigos, revistas, cartas, armas e easter eggs na ordem em que aparecem na história. O que pode ser perdido vem primeiro em cada capítulo. Itens sem capítulo confirmado ficam no capítulo em que você chega à região deles.</div>
 <div class="fbar"><button class="on" data-f="all">Tudo</button><button data-f="m">📖</button><button data-f="c">🔐</button><button data-f="w">🔫</button><button data-f="k">🃏</button><button data-f="e">🥚</button><button data-f="x">⭐</button><button data-f="hide">Ocultar feitos</button></div>
@@ -456,128 +458,5 @@ document.getElementById("db").addEventListener("change",e=>{const k=e.target.dat
 drawC();
 all();regInfo(null);
 </script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
-<script>
-{
-document.getElementById("imapaBox").appendChild(document.getElementById("imapaT").content.cloneNode(true));
-const nz=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const hx=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-/* mapa antigo
-const PL=[["key lento",520,880],["permit keys",410,905],["shoeless keys",470,850],["gambit bay",565,815],["gloriana key",650,870],["hyde island",725,915],["riquezas",600,925],["abismo key",555,935],["maroon key",465,915],["bobcat",640,825],["corsair key",700,885],["catalan",885,745],["hamlet",520,700],["pelican valley",380,700],["cottonmouth",425,645],["grassrivers",480,585],["gullet marsh",455,615],["buckskin",400,555],["bluegrass",560,740],["mariana",680,690],["big pine",600,790],["watson bay",650,760],["capri",720,730],["frogswater",620,520],["vice-dale",620,640],["griffin",300,500],["balsero",745,555],["decor district",775,575],["stockyard",770,585],["salton",788,595],["la perle",755,610],["rockridge",740,630],["crosstown",795,622],["tequesta",825,600],["downtown",812,650],["little cuba",775,668],["southside",770,700],["peacock",830,560],["waxman",845,662],["port vice",845,700],["vcia",700,600],["vice city",800,640],["ocean beach",905,665],["washington",902,612],["vespucci",880,708],["waning sands",902,545],["vinewood beach",898,580],["vice beach",902,640],["oldby",862,600],["belville",770,430],["ambrosia",630,340],["lake leonida",660,280],["leonard",760,455],["emerald springs",560,420],["breakwater",700,480],["millport",420,300],["bonanza",360,280],["moreau",460,240],["grayson",440,272],["kalaga",520,150],["tallaloko",250,200],["lummox",330,180],["manifest canyon",380,360],["kelly",300,390],["gellhorn",200,330],["draper",110,305],["lost vista",260,430],["dawson",560,190],["three needles",470,190],["wild hog",160,420],["hardin",150,465],["featherstone",90,455],["mile zero",470,895],["frampton",680,935],["starlet",210,345],["orchard",205,350]].sort((a,b)=>b[0].length-a[0].length);
-const LB=[["LUMMOX COUNTY",320,215,22],["MOUNT KALAGA",520,110,18],["KELLY COUNTY",290,420,20],["Port Gellhorn",200,315,15],["Lake Leonida",660,285,13],["LEONARD COUNTY",745,385,20],["GRASSRIVERS",470,560,20],["VICE-DALE COUNTY",610,670,18],["VICE CITY",800,640,24],["Vice Beach",905,520,13],["LEONIDA KEYS",560,965,20],["Hamlet",520,715,13],["Ambrosia",630,355,13],["Belville",770,445,13],["Key Lento",520,895,13],["Port Gellhorn",200,315,0]];
-const TRI=[[480,150],[515,120],[550,155],[585,130],[455,185],[610,175]].map(([x,y])=>`<path d="M${x-22} ${y+18}L${x} ${y-16}L${x+22} ${y+18}Z" fill="#6d7d6a" stroke="#0b0710" stroke-width="2"/><path d="M${x-7} ${y-5}L${x} ${y-16}L${x+7} ${y-5}Z" fill="#e8eef2"/>`).join("");
-const KEYS=[[390,905,26,8],[430,890,20,7],[470,860,16,6],[520,880,34,11],[565,905,18,6],[605,925,24,7],[650,870,26,9],[700,890,20,7],[730,915,26,9],[470,915,14,5],[555,935,14,5],[680,935,18,6],[640,825,18,7]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#e9d9a6" stroke="#2fb3a4" stroke-width="3"/>`).join("");
-const SVG=`<defs><radialGradient id="msea" cx=".6" cy=".5" r=".8"><stop offset="0" stop-color="#0f4562"/><stop offset="1" stop-color="#071726"/></radialGradient><pattern id="mgrid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c43f86"/><rect x="2" y="2" width="10" height="10" fill="#d9579b"/></pattern><pattern id="mswamp" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#3f7a52"/><path d="M0 7Q4 3 8 7T16 7" stroke="#2a5a3d" stroke-width="2" fill="none"/></pattern></defs>
-<rect width="1000" height="1000" fill="url(#msea)"/>
-<path d="M60 270L150 228L300 120L470 68L640 58L765 110L825 220L852 360L862 480L868 600L850 720L800 792L720 822L640 802L580 772L520 785L468 742L418 762L358 722L328 642L298 562L258 482L218 425L150 402L80 382L42 322Z" fill="#b9a66e" stroke="#e9d9a6" stroke-width="5" stroke-linejoin="round"/>
-<path d="M150 228L300 120L470 68L640 58L700 90L640 210L520 250L420 300L300 330L180 300Z" fill="#5f8a4a"/>
-<path d="M330 470L470 430L600 470L640 560L590 640L500 660L420 690L360 660L330 580Z" fill="url(#mswamp)"/>
-<path d="M730 540L855 520L866 600L850 720L800 760L730 745L715 650Z" fill="url(#mgrid)" opacity=".9"/>
-<ellipse cx="660" cy="280" rx="62" ry="40" fill="#1b6a8c" stroke="#e9d9a6" stroke-width="3"/>
-<ellipse cx="425" cy="645" rx="34" ry="20" fill="#1b6a8c" stroke="#e9d9a6" stroke-width="3"/>
-<ellipse cx="250" cy="200" rx="26" ry="14" fill="#1b6a8c" stroke="#e9d9a6" stroke-width="2"/>
-<path d="M888 515L906 512L920 640L910 735L892 738L899 640Z" fill="#ff7ab0" stroke="#e9d9a6" stroke-width="3"/>
-<ellipse cx="880" cy="745" rx="14" ry="8" fill="#e9d9a6"/><ellipse cx="110" cy="305" rx="22" ry="12" fill="#8a6a4a" stroke="#e9d9a6" stroke-width="3"/><ellipse cx="150" cy="465" rx="22" ry="10" fill="#b9a66e" stroke="#e9d9a6" stroke-width="3"/><ellipse cx="90" cy="455" rx="14" ry="7" fill="#b9a66e" stroke="#e9d9a6" stroke-width="2"/>
-<path d="M160 330Q240 300 300 330" stroke="#8a6a4a" stroke-width="26" fill="none" stroke-linecap="round" opacity=".8"/>
-${KEYS}${TRI}
-<path d="M210 360L320 420L470 450L620 500L760 560M520 250L620 330L760 430L800 560M520 700L620 640L740 640M520 790L520 870" stroke="#ffd35a" stroke-width="3" fill="none" stroke-dasharray="10 6" opacity=".55"/>
-${LB.filter(l=>l[3]).map(([t,x,y,s])=>`<text x="${x}" y="${y}" font-size="${s}" font-family="Bebas Neue,Impact,sans-serif" letter-spacing="1" text-anchor="middle" fill="#fff" stroke="#0b0710" stroke-width="4" paint-order="stroke">${t}</text>`).join("")}
-<rect x="18" y="858" width="200" height="124" rx="10" fill="#0b0710" opacity=".55" stroke="#fff" stroke-dasharray="6 5"/><text x="118" y="876" font-size="12" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">Sem bairro: arraste</text>`;
-*/
-const PL=[["lummox",740,330],["grayson",615,358],["millport",900,372],["bonanza",722,252],["kalaga",730,372],["manifest canyon",630,462],["north kelly",745,442],["frogswater",700,530],["draper",480,472],["port gellhorn",545,548],["gellhorn",545,548],["starlet",560,560],["orchard",550,575],["wild hog",500,592],["kelly",660,600],["emerald springs",705,628],["buckskin",722,690],["ambrosia",795,550],["lake leonida",822,452],["leonard",940,552],["belville",880,605],["waning sands",985,500],["vinewood beach",1030,515],["leaf links",1022,632],["washington",1075,665],["decor district",968,655],["stockyard",958,672],["balsero",835,745],["la perle",900,725],["rockridge",885,742],["crosstown",930,735],["downtown",950,762],["little cuba",918,790],["southside",895,805],["salton",905,825],["oldby",1000,680],["vespucci",1015,718],["rialto",1005,700],["catalan",975,940],["starfish",1050,762],["vice beach",1100,730],["ocean beach",1110,778],["port vice",1040,852],["waxman",1000,830],["dalton",1112,880],["gloriana key",1052,920],["vice city",915,775],["vice-dale",965,848],["tequesta",925,890],["peacock",905,945],["vcia",812,845],["capri",532,785],["breakwater",680,890],["big pine",652,920],["bluegrass",822,930],["grassrivers",690,975],["hamlet",805,1005],["watson bay",672,1030],["mariana",650,1075],["pelican valley",765,1078],["cottonmouth",730,1045],["gullet marsh",745,1060],["gambit bay",790,1150],["shoeless keys",822,1112],["corsair key",925,1080],["key lento",815,1218],["maroon key",722,1255],["abismo key",700,1292],["permit keys",600,1235],["southwind",572,1250],["mile zero",515,1270],["riquezas",458,1215],["belpoint",420,815],["sandbars",362,640],["crude",425,662],["featherstone",622,272],["hyde island",802,215],["saint attaway",770,242],["frampton",882,255],["east lummox",872,296],["little hardin",1012,395],["zephyr",482,410],["moreau",650,330],["tallaloko",690,300],["three needles",760,300],["dawson",800,335],["lost vista",590,630],["griffin",760,700],["hardin",1012,395],["kingpin",540,575],["brooks",548,520],["la cascara",515,555],["delights",555,545],["june warehouse",548,555],["circles of hell",552,525],["desaparecidos",562,562],["black eagle",835,745],["posto de pesquisa",745,1090],["crabshack",745,1090],["palmer fishing",655,1030],["sunrise rv",728,1040],["janjak",895,735],["sneaker",900,720],["palmis",905,718],["casa guardia",925,785],["saber shipping yard",912,792],["saber shipping facility",835,750],["leonida carrier",840,742],["farm fix",880,598],["thirsty wolf",885,612],["lavanderia",882,618],["chatfield",1000,830],["vanessa",900,725],["red apple",630,462],["marbelle",930,742],["manatee motel",770,1020],["moonstone",812,1212],["deposito do brian",818,1222],["three sheets",822,1215],["papagaio",822,1215],["casa de empeno",1108,770],["richardson",945,768],["bunker do presidente",992,470],["iaa",650,912],["nova auto",812,998],["pete's hangar",945,560],["sunlite",1105,800],["scarface",1105,800],["lawton",650,332],["mario",650,332],["evergreen",692,302],["cogumelo",730,372]].sort((a,b)=>b[0].length-a[0].length);
-const LAND="M700 215L790 232L862 268L902 318L930 378L968 428L1006 478L1030 540L1004 600L990 650L1008 720L1000 790L972 850L942 902L902 958L872 1018L842 1060L800 1064L760 1092L722 1130L680 1150L630 1142L590 1112L566 1062L580 1012L560 962L588 930L560 880L540 832L528 782L545 742L520 692L540 640L560 600L545 560L578 512L600 452L620 382L642 322L668 252Z";
-const ISL=[[480,472,40,17],[535,790,22,14],[420,815,10,40],[362,640,10,28],[425,662,22,7],[402,595,8,14],[482,410,20,8],[622,272,26,14],[560,300,14,24],[802,215,18,10],[770,242,14,8],[882,255,22,14],[1012,395,18,12],[1052,920,26,14],[1112,880,24,14],[975,940,18,8],[458,1215,24,10],[600,1235,16,6],[722,1255,14,6],[700,1292,14,5],[790,1150,8,4],[822,1112,14,8],[925,1080,18,8],[1020,630,16,12],[1005,700,12,10],[1050,762,12,8]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#5e8a52" stroke="#e8d7a4" stroke-width="3"/>`).join("");
-const LB=[["LUMMOX COUNTY",740,335,26],["KELLY COUNTY",665,605,26],["LEONARD COUNTY",945,555,24],["PORT GELLHORN",545,535,18],["VICE CITY",915,780,26],["VICE BEACH",1100,735,18],["VICE-DALE COUNTY",965,853,22],["MARIANA COUNTY",655,1080,24],["HAMLET",805,1010,16],["Grassrivers",690,980,13],["Capri",532,778,13],["Ambrosia",795,555,13],["Belville",880,610,13],["Grayson",615,362,12],["Millport",900,377,12],["Bonanza",722,257,12],["Watson Bay",672,1035,12],["Key Lento",815,1223,13],["Draper Island",480,463,11],["Waning Sands",985,505,11],["VCIA",812,850,14],["Lake Leonida",822,456,11],["Mile Zero",515,1275,11],["Atlantic Ocean",1120,480,14],["Gulf of Leonida",380,940,14]];
-const ROADS="M620 430L700 400L800 400L800 560L800 760L820 900L840 1000L840 1100L800 1200L700 1260L580 1250M560 560L660 620L700 700L790 760L900 760L960 760M980 470L990 600L960 700L950 830L930 1000M700 400L730 300L860 290M545 740L640 790L790 760M640 790L660 920L700 1000";
-const SVG=`<defs><radialGradient id="msea" cx=".55" cy=".5" r=".75"><stop offset="0" stop-color="#3fa7bf"/><stop offset="1" stop-color="#1f6f8f"/></radialGradient><pattern id="mcity" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e8b9cf"/><path d="M0 5H10M5 0V10" stroke="#f6dce8" stroke-width="1.5"/></pattern><pattern id="mswamp" width="14" height="9" patternUnits="userSpaceOnUse"><rect width="14" height="9" fill="#4f7d4a"/><path d="M0 6Q3.5 2 7 6T14 6" stroke="#3b6338" stroke-width="1.6" fill="none"/></pattern></defs>
-<rect x="300" y="180" width="880" height="1140" fill="url(#msea)"/>
-<path d="${LAND}" fill="#e8d7a4" stroke="#e8d7a4" stroke-width="10" stroke-linejoin="round"/>
-<path d="${LAND}" fill="#5e8a52"/>
-<path d="M660 300L800 280L860 330L760 420L660 410Z" fill="#46703f"/>
-<path d="M640 650L760 640L780 740L700 760L640 720Z" fill="url(#mswamp)"/>
-<path d="M600 900L760 940L800 1040L720 1120L620 1100L580 1000Z" fill="url(#mswamp)"/>
-<path d="M860 580L1000 560L1010 720L990 800L960 880L900 980L850 980L840 860L860 700Z" fill="url(#mcity)"/>
-<path d="M500 520L580 520L600 600L540 640L520 590Z" fill="url(#mcity)"/>
-<path d="M520 740L580 760L590 840L540 860L525 800Z" fill="url(#mcity)"/>
-<path d="M630 1000L700 1010L700 1060L640 1060Z" fill="url(#mcity)"/>
-<rect x="760" y="815" width="100" height="55" rx="6" fill="#d9d4de"/><path d="M770 830H850M770 848H850" stroke="#fff" stroke-width="5"/>
-<path d="M1058 620L1092 615L1130 700L1135 800L1112 815L1090 740Z" fill="url(#mcity)" stroke="#e8d7a4" stroke-width="4"/>
-<ellipse cx="822" cy="452" rx="38" ry="44" fill="#9fd6e0" stroke="#e8d7a4" stroke-width="3"/>
-<ellipse cx="660" cy="860" rx="20" ry="9" fill="#9fd6e0"/>
-<path d="M842 1062L830 1110L812 1160L790 1200L760 1240L720 1262L660 1272L600 1268L560 1252" fill="none" stroke="#e8d7a4" stroke-width="12" stroke-linecap="round"/>
-<path d="M842 1062L830 1110L812 1160L790 1200L760 1240L720 1262L660 1272L600 1268L560 1252" fill="none" stroke="#e8b9cf" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="515" cy="1262" rx="44" ry="34" fill="#5e8a52" stroke="#e8d7a4" stroke-width="4"/><rect x="490" y="1250" width="50" height="22" rx="3" fill="#d9d4de"/>
-${ISL}
-<path d="${ROADS}" stroke="#f4efe6" stroke-width="3.5" fill="none" stroke-linejoin="round" opacity=".85"/>
-${LB.map(([t,x,y,s])=>`<text x="${x}" y="${y}" font-size="${s}" font-family="Bebas Neue,Impact,sans-serif" letter-spacing="1" text-anchor="middle" fill="#fff" stroke="#1b2a20" stroke-width="3.5" paint-order="stroke">${t}</text>`).join("")}
-<rect x="315" y="1060" width="110" height="110" rx="10" fill="#0b0710" opacity=".45" stroke="#fff" stroke-dasharray="6 5"/><text x="370" y="1078" font-size="11" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif">Sem bairro: arraste</text>`;
-const IT=[];
-const add=(c,n,loc,x,go,el)=>IT.push({c,n,loc,x,go,el,k:c+"|"+n});
-document.querySelectorAll("#eggs .egg").forEach(e=>{const s=e.querySelector(".eh span");add("e",e.querySelector(".eh b").textContent,s?s.textContent:"",e.querySelector(".ed").textContent,"eggs",e)});
-document.querySelectorAll("#db-cod .crow").forEach(r=>{const c=r.querySelector(".cc");if(!c||c.textContent==="—")return;add("c",r.querySelector("b").textContent,r.dataset.s,"Código: <code>"+hx(c.textContent)+"</code>","db:cod",r)});
-document.querySelectorAll("#db-mag .crow").forEach(r=>{const s=r.querySelector("small");add("m",r.querySelector("b").textContent,s?s.textContent:"",s?hx(s.textContent):"","db:mag",r)});
-document.querySelectorAll('#ordem .tl[data-tt="w"]').forEach(r=>{const s=r.querySelector("small");add("w",r.querySelector("b").textContent,s?s.textContent:"",s?hx(s.textContent):"","ordem",r)});
-const cnt={};let uq=0;
-IT.forEach(it=>{const t=nz(it.loc+" "+it.n);let p=PL.find(q=>t.includes(q[0]));
- if(!p&&it.c==="e")p=PL.find(q=>nz(it.x).includes(q[0]));
- if(p){const j=cnt[p[0]]=(cnt[p[0]]||0)+1;const a=j*2.4,r=j===1?0:8+j*3.2;it.auto=[p[1]+Math.cos(a)*r,p[2]+Math.sin(a)*r]}
- else{it.auto=[330+(uq%6)*16,1095+Math.floor(uq/6)*16];it.q=1;uq++}});
-let P={};try{P=JSON.parse(localStorage.getItem("gta6pins2")||"{}")}catch(e){}
-const sv=()=>{try{localStorage.setItem("gta6pins2",JSON.stringify(P))}catch(e){}};
-const CAT={e:["🥚","Easter eggs"],c:["🔐","Códigos"],w:["🔫","Armas"],m:["📖","Revistas"]};
-const ll=xy=>[-xy[1],xy[0]];
-let M,MK=[],ed=0;
-function info(){const moved=IT.filter(i=>P[i.k]).length;document.getElementById("mInfo").textContent=`${IT.length} pinos · ${moved} ajustados por você · ${uq} sem bairro`}
-function init(){if(M){M.invalidateSize();return}
- if(!window.L){document.getElementById("lmap").innerHTML='<div class="mut" style="padding:16px">O mapa não carregou. Recarregue a página.</div>';return}
- const LF=window.L;
- M=LF.map("lmap",{crs:LF.CRS.Simple,minZoom:-2,maxZoom:1.5,zoomSnap:.25,attributionControl:false});
- const B=[[-1460,250],[-60,1245]];
- LF.imageOverlay("leonida.jpg",B).addTo(M);M.fitBounds(B);M.setMaxBounds([[-1600,100],[0,1400]]);
- const G={};Object.keys(CAT).forEach(c=>G[c]=LF.layerGroup().addTo(M));
- IT.forEach(it=>{const k=LF.marker(ll(P[it.k]||it.auto),{icon:LF.divIcon({className:"pn",html:`<span class="pn${it.c}${it.q&&!P[it.k]?" pnq":""}">${CAT[it.c][0]}</span>`,iconSize:[26,26],iconAnchor:[13,13]}),draggable:true,title:it.n});
-  k.it=it;k.bindPopup(`<b>${hx(it.n)}</b><div class="mut">${hx(it.loc)}</div>${it.x&&it.c!=="e"?"<div>"+it.x+"</div>":""}${it.c==="e"?"<div>"+hx(it.x)+"</div>":""}<button class="go pgo" data-go="${it.go}">Ver no guia</button><button class="go pfd" data-k="${hx(it.k)}">✓ Marcar achado</button><button class="ghost prs" data-k="${hx(it.k)}">Posição automática</button>`);
-  k.on("dragend",()=>{const p=k.getLatLng();P[it.k]=[Math.round(p.lng),Math.round(-p.lat)];sv();info();const s=k.getElement().querySelector("span");if(s)s.classList.remove("pnq")});
-  k.addTo(G[it.c]);MK.push(k)});
- MK.forEach(k=>k.dragging.disable());
- const ov={};Object.keys(CAT).forEach(c=>ov[CAT[c][0]+" "+CAT[c][1]+" ("+IT.filter(i=>i.c===c).length+")"]=G[c]);
- LF.control.layers(null,ov,{collapsed:innerWidth<700}).addTo(M);info();post(LF,G)}
-document.querySelector('[data-v="mapa"]').addEventListener("click",()=>setTimeout(init,60));
-document.getElementById("mEd").onclick=e=>{ed=!ed;e.target.classList.toggle("on",ed);e.target.textContent=ed?"✅ Editando: arraste os pinos":"✏️ Modo edição";MK.forEach(k=>k.dragging[ed?"enable":"disable"]())};
-document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#lmap"))return;const g=e.target.closest(".pgo"),r=e.target.closest(".prs");
- if(g){const [v,t]=g.dataset.go.split(":");document.querySelector(`[data-v="${v==='db'?'db':v}"]`).click();if(t){const b=document.querySelector(`[data-db="${t}"]`);if(b)b.click()}}
- if(r){const k=MK.find(m=>m.it.k===r.dataset.k);if(k){delete P[k.it.k];sv();k.setLatLng(ll(k.it.auto));k.closePopup();info()}}},true);
-document.getElementById("mCp").onclick=e=>{const t=JSON.stringify(P);document.getElementById("mIn").value=t;try{navigator.clipboard.writeText(t).then(()=>e.target.textContent="Copiado ✓",()=>e.target.textContent="Copie da caixa abaixo")}catch(err){e.target.textContent="Copie da caixa abaixo"}};
-let F={},C=[],hideF=0,nc=0,GG,LFF,CL;
-try{F=JSON.parse(localStorage.getItem("gta6found")||"{}");C=JSON.parse(localStorage.getItem("gta6custom")||"[]")}catch(e){}
-const OB=[...document.querySelectorAll("#ordem .tl")].map(l=>({t:l.querySelector("input").dataset.t,b:nz(l.querySelector("b").textContent)}));
-IT.forEach(it=>{if(it.c==="w"){const i=it.el&&it.el.querySelector("input");if(i)it.t=i.dataset.t;return}const n=nz(it.n);const o=OB.find(o=>o.b===n||(n.length>5&&o.b.includes(n))||(o.b.length>5&&n.includes(o.b)));if(o)it.t=o.t});
-const isF=it=>!!it&&!!it.k&&(it.t!=null?!!(S.t&&S.t[it.t]):!!F[it.k]);
-function badges(){IT.forEach(it=>{if(it.el&&it.c!=="w")it.el.classList.toggle("fnd",isF(it))})}
-function setF(it,v){if(!it)return;if(v)F[it.k]=1;else delete F[it.k];svF();if(it.t!=null){S.t=S.t||{};S.t[it.t]=v;save();drawT()}badges()}
-const svF=()=>{try{localStorage.setItem("gta6found",JSON.stringify(F))}catch(e){}},svC=()=>{try{localStorage.setItem("gta6custom",JSON.stringify(C))}catch(e){}};
-function cnts(){document.getElementById("mCnt").textContent=Object.keys(CAT).map(c=>{const a=IT.filter(i=>i.c===c);return CAT[c][0]+" "+a.filter(isF).length+"/"+a.length}).join(" · ")+(C.length?" · 📌 "+C.length:"")}
-function look(k){const f=isF(k.it);k.setOpacity(f?.35:1);const g=GG[k.it.c];if(hideF&&f)g.removeLayer(k);else if(!g.hasLayer(k))g.addLayer(k)}
-function cpin(p){const k=LFF.marker([-p.y,p.x],{icon:LFF.divIcon({className:"pn",html:'<span style="background:#b48cff">📌</span>',iconSize:[26,26],iconAnchor:[13,13]}),draggable:true});
- k.bindPopup(`<b>Pino seu</b><textarea class="sc cpt" data-id="${p.id}" style="min-height:70px">${hx(p.t||"")}</textarea><button class="go cps" data-id="${p.id}">Salvar</button><button class="ghost cpd" data-id="${p.id}">Apagar</button>`);
- k.on("dragend",()=>{const q=k.getLatLng();p.x=Math.round(q.lng);p.y=Math.round(-q.lat);svC()});k.cid=p.id;k.addTo(CL);return k}
-function post(LF,G){GG=G;LFF=LF;CL=LF.layerGroup().addTo(M);C.forEach(cpin);MK.forEach(look);cnts();
- M.on("popupopen",e=>{const b=e.popup.getElement().querySelector(".pfd");if(b)b.textContent=isF(IT.find(i=>i.k===b.dataset.k))?"↺ Desmarcar":"✓ Marcar achado"});
- M.on("click",e=>{if(!nc)return;const p={id:Date.now(),x:Math.round(e.latlng.lng),y:Math.round(-e.latlng.lat),t:""};C.push(p);svC();cpin(p).openPopup();nc=0;const b=document.getElementById("mNew");b.classList.remove("on");b.textContent="📌 Novo pino";cnts()})}
-document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#lmap"))return;
- const f=e.target.closest(".pfd");if(f){const k=f.dataset.k,it0=IT.find(i=>i.k===k);setF(it0,!isF(it0));const m=MK.find(x=>x.it.k===k);if(m){m.closePopup();look(m)}cnts();return}
- const s=e.target.closest(".cps");if(s){const id=+s.dataset.id,p=C.find(x=>x.id===id),t=e.target.closest(".leaflet-popup").querySelector(".cpt");if(p&&t){p.t=t.value;svC();s.textContent="Salvo ✓"}return}
- const d=e.target.closest(".cpd");if(d){const id=+d.dataset.id;C=C.filter(x=>x.id!==id);svC();CL.eachLayer(l=>{if(l.cid===id)CL.removeLayer(l)});cnts()}},true);
-document.getElementById("ordem").addEventListener("change",()=>{badges();if(M){MK.forEach(look);cnts()}});
-badges();
-document.getElementById("mHide").onclick=e=>{hideF=!hideF;e.target.classList.toggle("on",hideF);e.target.textContent=hideF?"Mostrar achados":"Ocultar achados";MK.forEach(look)};
-document.getElementById("mNew").onclick=e=>{nc=!nc;e.target.classList.toggle("on",nc);e.target.textContent=nc?"Toque no mapa…":"📌 Novo pino"};
-document.getElementById("mQ").oninput=e=>{const q=nz(e.target.value.trim()),R=document.getElementById("mQr");R.innerHTML="";if(q.length<2||!M)return;
- const pool=MK.map(k=>({k,t:k.it.n+" "+k.it.loc+" "+(k.it.x||"").replace(/<[^>]+>/g," "),lab:CAT[k.it.c][0]+" "+k.it.n})).concat(C.map(p=>({p,t:p.t||"",lab:"📌 "+(p.t||"Pino seu").slice(0,30)})));
- pool.filter(o=>nz(o.t).includes(q)).slice(0,8).forEach(o=>{const b=document.createElement("button");b.className="ghost";b.textContent=o.lab;b.onclick=()=>{let m=o.k;if(!m)CL.eachLayer(l=>{if(l.cid===o.p.id)m=l});if(!m)return;const g=o.k&&GG[o.k.it.c];if(g&&!M.hasLayer(g))g.addTo(M);if(o.k&&!g.hasLayer(m))g.addLayer(m);M.flyTo(m.getLatLng(),0.5);setTimeout(()=>m.openPopup(),700)};R.appendChild(b)});
- if(!R.children.length)R.innerHTML='<span class="mut">Nada no mapa com esse nome.</span>'};
-document.getElementById("mImp").onclick=e=>{try{const o=JSON.parse(document.getElementById("mIn").value);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;Object.keys(o).forEach(k=>{const v=o[k];if(IT.some(i=>i.k===k)&&Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))P[k]=[v[0],v[1]]});sv();MK.forEach(k=>{if(P[k.it.k])k.setLatLng(ll(P[k.it.k]))});info();e.target.textContent="Importado ✓"}catch(err){e.target.textContent="Texto inválido"}};
-}
-</script>
+<script src="painel.js"></script>
 <script>document.querySelector('[data-v="mgenie"]').addEventListener("click",()=>{const f=document.getElementById("mgF");if(!f.src)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light"});</script></body></html>
