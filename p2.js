@@ -94,7 +94,7 @@ ds.innerHTML=`<div class="card dcard" id="dC"></div><div class="card"><h3>❤️
 sec.after(ds);const nbD=document.createElement("button");nbD.dataset.v="descobrir";nbD.textContent="✨ Descobrir";nbH.after(nbD);
 let curD=null;
 function nextD(){const sk=new Set(S.skip),sv=new Set(S.saved);const pool=PTS.filter(p=>vis(p)&&!R.isDone(p)&&!sk.has(p.id)&&!sv.has(p.id));
- if(!pool.length){curD=null;return}let tot=0;const w=pool.map(p=>{const x=(PRI[p.cat]||1)+(p.perdivel?4:0);tot+=x;return x});let r=Math.random()*tot;curD=pool[w.findIndex(x=>(r-=x)<0)]||pool[0]}
+ if(!pool.length){curD=null;return}let tot=0;const w=pool.map(p=>{const x=(PRI[p.cat]||1)+(p.perdivel?4:0)+((S.likes||[]).includes(p.cat)?5:0);tot+=x;return x});let r=Math.random()*tot;curD=pool[w.findIndex(x=>(r-=x)<0)]||pool[0]}
 function drawD(){const c=document.getElementById("dC");
  if(!curD)nextD();if(!curD){c.innerHTML=`<div class="big">🏁</div><h2>Você viu tudo por aqui</h2><p class="mut">Mude o capítulo ou limpe os pulados.</p><div class="dact"><button class="ghost" id="dClr">Limpar pulados</button></div>`;}
  else{const p=curD;c.innerHTML=`<div class="big">${ic(p)}</div><div class="mut" style="font-size:12px">${hx((R.CATS[p.cat]||[])[1]||"")} · ${p.cap>=6?"depois da história":"Cap. "+p.cap}${p.perdivel?" · ⚠ perdível":""}</div><h2>${hx(p.nome)}</h2><p>📍 ${hx(p.bairro||"Região não identificada")}</p>
