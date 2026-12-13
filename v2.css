@@ -9,7 +9,7 @@
  --tx:#f5eefc;--mut:#b3a6c6;--pk:#ff3d9a;--or:#ff8a3d;--tl:#22e3cf;--gd:#ffd35a;--rd:#ff6b6b;
  --grad:linear-gradient(90deg,var(--pk),var(--or));
  /* tipografia fluida (mín, preferido, máx) */
- --fs-xs:clamp(11.5px,.68rem + .12vw,12.5px);
+ --fs-xs:clamp(12.5px,.74rem + .12vw,13.5px);
  --fs-sm:clamp(12.5px,.74rem + .16vw,13.5px);
  --fs-md:clamp(14.5px,.86rem + .2vw,16px);
  --fs-lg:clamp(16px,.94rem + .3vw,18px);

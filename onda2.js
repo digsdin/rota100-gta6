@@ -6,7 +6,7 @@ const G=[
  ["inicio","🚀","Início",[["inicio","🚀 Início perfeito"]]],
  ["ordem","📜","Tudo em ordem",[["ordem","📜 Ordem"],["rota","🧭 Rota"],["hoje","📅 Rota de hoje"]]],
  ["check","✅","Checklist 100%",[["check","✅ Checklist"]]],
- ["mapa","🗺️","Mapa",[["mgenie","🗺️ Interativo"],["mapa","🏙️ Por bairro"],["perto","📍 Perto de mim"],["calor","🔥 Calor"]]],
+ ["mapa","🗺️","Mapa",[["mgenie","🗺️ Interativo"],["mapa","🏙️ Rota no mapa"],["perto","📍 Perto de mim"],["calor","🔥 Calor"]]],
  ["colecoes","📚","Coleções",[["db","📚 Banco de dados"],["cats2","📂 Categorias"],["eggs","🥚 Easter eggs"]]],
  ["descobrir","✨","Descobrir",[["descobrir","✨ Para você"],["guias","📰 Guias"]]],
  ["up","🛠️","Upgrades e treino",[["up","🛠️ Upgrades"]]],
@@ -16,7 +16,7 @@ const G=[
 const groupOf={};G.forEach(g=>g[3].forEach(([v])=>groupOf[v]=g));
 /* botões originais ficam escondidos: o resto do app continua clicando neles */
 const old=[...nav.querySelectorAll("button[data-v]")];
-const btn=v=>old.find(b=>b.dataset.v===v);
+const btn=v=>nav.querySelector(`:scope > :not(.nav9) button[data-v="${v}"], :scope > button[data-v="${v}"]`);
 const box=document.createElement("div");box.className="nav9";
 G.forEach(([k,ic,nome,subs])=>{if(!subs.some(([v])=>btn(v)))return;
  const b=document.createElement("button");b.type="button";b.className="g9";b.dataset.g=k;
