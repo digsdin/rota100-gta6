@@ -8,8 +8,8 @@ const B={"Key Lento":[500,930,1],"Abismo Key":[380,962,1],"Maroon Key":[440,962,
 "Hamlet":[450,600,1],"Bluegrass":[505,622,3],"Southside":[600,640,3],"Peacock Estates":[662,722,3],"Peacock Bay":[650,700,3],"Catalan Key":[720,700,3],"Catalan Island":[725,705,3],"Gloriana Key":[760,722,3],"Tequesta Retreat":[710,672,3],"Tequesta":[700,650,3],"Salton Memorial":[690,640,3],"Salton":[680,620,3],"Little Cuba":[720,600,3],"Downtown":[770,600,3],"Balsero":[700,560,3],"Rockridge":[740,540,3],"La Perle":[780,520,3],"Crosstown":[800,560,3],"Stockyard":[790,540,3],"Decor District":[820,580,3],"Bayside":[830,610,3],"VCIA":[640,580,3],"West Vice-Dale":[580,580,3],"Ocean Beach":[880,620,3],"Vice Beach":[880,600,3],"Washington Beach":[890,560,3],"Washington Island":[870,540,3],"Vespucci Island":[860,662,3],"Rialto Islands":[850,682,3],"Casanova Island":[840,650,3],"Oldby Island":[830,640,3],"Dalton Island":[900,702,3],"Leaf Links":[820,520,3],"Port Vice City":[800,652,3],"Waxman Island":[760,620,3],"Penmarch Isle":[850,700,3],"Flamingo Island":[842,692,3],"Panos Plaza":[760,582,3],
 "Belville":[700,380,3],"Waning Sands":[850,400,3],"Vinewood Beach":[900,380,3],"Lake Leonida":[700,300,3],"Little Hardin":[920,300,3],"Hardin Island":[900,322,3],"Richard Barebone":[880,260,3],
 "Port Gellhorn":[120,420,2],"Gellhorn Raceway":[100,480,2],"Gellhorn":[140,440,2],"Draper Island":[80,460,2],"Ambrosia":[250,380,2],"Buckskin Swamp":[330,520,2],"Manifest Canyon":[180,330,2],"Frogswater":[300,440,2],"Emerald Springs":[350,400,2],"Wild Hog Point":[60,520,2],"Crude Islands":[40,560,2],"Three Needles":[200,500,2],"Lost Vista":[160,470,2],"Borrachero Sound":[70,540,2],
-"Grayson":[200,180,2],"Moreau":[320,150,2],"Mount Kalaga":[450,180,2],"Kalaga":[455,200,2],"Dawson Dam":[520,140,2],"Lake Tallaloko":[620,100,2],"Tallaloko":[600,120,2],"Millport":[680,90,2],"Bonanza":[380,60,2],"MacAlister":[330,100,2],"Saint Attaway":[120,80,2],"Featherstone":[60,150,2],
-"Mariana":[400,820,1],"Vice-Dale":[700,600,3],"Vice City":[770,600,3],"Leonard":[760,350,3],"Kelly":[250,470,2],"Lummox":[400,150,2]};
+"Grayson":[200,180,2],"Moreau":[320,150,2],"Mount Kalaga":[450,180,2],"Kalaga":[455,200,2],"Dawson Dam":[520,140,2],"Lake Tallaloko":[620,100,2],"Tallaloko":[600,120,2],"Millport":[680,90,2],"Bonanza":[380,60,2],"MacAlister":[330,100,2],"Saint Attaway":[120,80,2],"Featherstone":[60,150,2],"Adler Creek":[300,130,2],"Frampton":[960,760,3],"Starfish Island":[862,628,3],"Crimson Palms":[800,600,3],
+"North Mariana":[420,690,1],"Mariana":[400,820,1],"Vice-Dale":[700,600,3],"Vice City":[770,600,3],"Leonard":[760,350,3],"Kelly":[250,470,2],"Lummox":[400,150,2]};
 const AL={"casa do jason":"Key Lento","starlet":"Port Gellhorn","ape do jason":"Vice Beach","catalan blvd":"Vice Beach","ajax gym":"Oldby Island","pegassi":"Vice Beach","delights":"Port Gellhorn","kingpin":"Port Gellhorn","mile zero":"Mile Zero","griffin":"Hamlet","rodgers":"Kelly","vcia":"VCIA","sunlite":"Vice City","badger":"Key Lento","mall rats":"Vice City","jack of hearts":"Crosstown"};
 const BK=Object.keys(B).sort((a,b)=>b.length-a.length);
 const findB=t=>{const n=nz(t);const a=Object.keys(AL).find(k=>n.includes(k));if(a)return AL[a];return BK.find(k=>n.includes(nz(k)))||null};
@@ -43,8 +43,8 @@ window.PONTOS=PTS;
 
 /* ---- Estado ---- */
 S.cap=S.cap||1;if(S.spAll==null)S.spAll=1;
-const isDone=p=>p.src==="c"?!!(S.c&&S.c[p.id]):!!(S.t&&S.t[p.id.slice(1)]);
-function setDone(p,v){if(p.src==="c"){S.c=S.c||{};S.c[p.id]=v}else{S.t=S.t||{};S.t[p.id.slice(1)]=v}save();
+const isDone=p=>p.src==="c"?!!(S.c&&S.c[p.id]):p.src==="x"?!!(S.x&&S.x[p.id]):!!(S.t&&S.t[p.id.slice(1)]);
+function setDone(p,v){if(p.src==="x"){S.x=S.x||{};S.x[p.id]=v;save();refresh();return}if(p.src==="c"){S.c=S.c||{};S.c[p.id]=v}else{S.t=S.t||{};S.t[p.id.slice(1)]=v}save();
  try{if(p.src==="c")drawC();else drawT()}catch(e){}p.inp.checked=v;refresh()}
 
 /* ---- Barra de capítulo (antispoiler) ---- */

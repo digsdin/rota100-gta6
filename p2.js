@@ -22,9 +22,9 @@ const REV={};Object.entries(SYN).forEach(([k,a])=>{a.forEach(w=>REV[nz(w)]=k);RE
 const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
 const STOP=new Set("o a os as um uma de do da dos das no na nos nas em com que e para pra por onde fica ta esta tem quero achar acho cade como".split(" "));
 const EGGS=[...document.querySelectorAll("#eggs .egg")].map((e,i)=>({id:"egg"+i,nome:(e.querySelector(".eh b")||{}).textContent||"",txt:e.textContent,egg:true,el:e}));
-const IDX=PTS.map(p=>({p,t:nz(p.nome+" "+p.txt+" "+(p.bairro||"")+" "+((R.CATS[p.cat]||[])[1]||""))})).concat(EGGS.map(e=>({p:e,t:nz(e.txt)})));
-IDX.forEach(o=>{o.w=[...new Set(o.t.split(/[^a-z0-9]+/).filter(w=>w.length>1))]});
-function search(q){
+let IDX=null;const mkIDX=()=>{IDX=PTS.map(p=>({p,t:nz(p.nome+" "+p.txt+" "+(p.bairro||"")+" "+((R.CATS[p.cat]||[])[1]||""))})).concat(EGGS.map(e=>({p:e,t:nz(e.txt)})));
+IDX.forEach(o=>{o.w=[...new Set(o.t.split(/[^a-z0-9]+/).filter(w=>w.length>1))]})};
+function search(q){if(!IDX||IDX.length<PTS.length+EGGS.length)mkIDX();
  const qn=nz(q);let toks=qn.split(/[^a-z0-9]+/).filter(w=>w&&!STOP.has(w));
  Object.keys(SYN).forEach(k=>{if(k.includes(" ")&&qn.includes(k))toks.push(k)});SYN["jet ski"].forEach(v=>{if(qn.includes(v))toks.push("jet ski")});
  if(!toks.length)return[];
