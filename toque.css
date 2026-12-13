@@ -39,3 +39,10 @@ input[type=range]{min-height:44px}
 #capBar .capSum{flex-wrap:nowrap!important;gap:10px!important}
 .capSum span{white-space:nowrap}
 @media(max-width:400px){.capSum span:nth-child(2){font-size:0!important}.capSum span:nth-child(2) svg.ic{margin:0!important}}
+
+/* Fase 1 · Frente 3 — notch e barra de gestos do iPhone (viewport-fit=cover) */
+.topbar{padding-left:max(12px,env(safe-area-inset-left))!important;padding-right:max(12px,env(safe-area-inset-right))!important}
+.bbar{padding-left:env(safe-area-inset-left)!important;padding-right:env(safe-area-inset-right)!important}
+#side{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#live{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
