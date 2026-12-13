@@ -108,7 +108,7 @@ const st=document.createElement("style");st.textContent=`
 .o5next{display:block;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,60,172,.6);background:linear-gradient(90deg,rgba(255,60,172,.25),rgba(120,75,255,.2));color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o5acts{display:flex;gap:8px;flex-wrap:wrap}
 .o5acts button{flex:1;min-width:150px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.o5acts kbd{font:600 11.5px Inter;padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.3);margin-left:4px;opacity:.7}
+.o5acts kbd{font:600 12.5px Inter;padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.3);margin-left:4px;opacity:.7}
 @media(max-width:999px){.o5acts kbd{display:none}}
 .o5bzl{display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto}
 .o5b{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center;font-size:14px}
