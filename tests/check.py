@@ -16,7 +16,7 @@ with sync_playwright() as p:
         pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
         pg.goto(URL); pg.wait_for_timeout(1000)
         pg.evaluate("S.onbDone=1;document.getElementById('onb').classList.remove('on')")
-        r = {"elementos_ao_abrir": pg.evaluate("document.getElementsByTagName('*').length"),
+        r = {"elementos_ao_abrir": pg.evaluate("document.querySelectorAll('*:not(svg.ic *)').length"),
              "secoes_menu": pg.evaluate("document.querySelectorAll('.nav9 .g9').length"),
              "textos_pequenos": 0, "controles_pequenos": 0, "overflow": 0}
         for v in pg.evaluate("[...document.querySelectorAll('#side nav button[data-v]')].map(b=>b.dataset.v)"):
