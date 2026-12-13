@@ -3,7 +3,7 @@
 const URL_="https://mdtpkqlhkcneoojkjdac.supabase.co/rest/v1/rpc/",KEY="sb_publishable_YP2mxwU6-z2ZpTAK7qGXUQ_3mc1rFSN";
 const KEYS=["gta6r2","gta6found","gta6custom"];
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const rpc=(fn,body)=>fetch(URL_+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const rpc=(fn,body)=>fetch(URL_+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)return r.text().then(t=>{throw new Error(r.status+" "+t.slice(0,120))});return r.json()});
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const isU=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 let id=ls.g("gta6sync"),on=ls.g("gta6syncOn")==="1",last="",st="";
@@ -16,7 +16,7 @@ async function start(){if(!on||!id)return;setSt("Sincronizando…");
  try{const r=await rpc("get_progress",{p_id:id});
   if(r&&r[0]&&r[0].data){if(ls.g("gta6syncDirty")!=="1"){const ch=apply(r[0].data);last=snap();if(ch){location.reload();return}}else{last="";await push()}}
   else{last="";await push()}
-  ls.s("gta6syncDirty",null);setSt("✓ Sincronizado");}catch(e){setSt("⚠ Sem conexão, tento de novo")}
+  ls.s("gta6syncDirty",null);setSt("✓ Sincronizado");}catch(e){setSt("⚠ Erro: "+(e.message||e));console.error("sync",e)}
 }
 setInterval(async()=>{if(!on||!id)return;if(snap()!==last){ls.s("gta6syncDirty","1");try{await push();ls.s("gta6syncDirty",null)}catch(e){setSt("⚠ Sem conexão, tento de novo")}}},3000);
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&on&&id&&ls.g("gta6syncDirty")!=="1")pull(true).catch(()=>{})});
