@@ -1,0 +1,41 @@
+/* Fase 1 · Frente 2 — alvos de toque de 44 px e contraste AA.
+   Carregado por último; só aumenta área tocável e clareia texto secundário, sem mudar o tema. */
+:root{--tap44:44px;--mut2:#c4b8d8}
+
+/* Botões e campos em geral: 44 px de altura */
+.view button,.view select,.view input:not([type=checkbox]):not([type=range]),
+#subT button,#capBar button,#capBar select,.fbar button,.tabs2 button,.chips2 button,
+.ghost,.go,.fbtn,.plink,.h6c,.h6more,.o5acts button{min-height:var(--tap44)!important}
+/* Botões só com ícone/um caractere: 44 x 44 */
+.ghost,.go,.fbar button,.mgpin,#subT button,.ctr button{min-width:var(--tap44)!important}
+/* "Ver no mapa" (📍) e outros botões ghost pequenos: mais área sem crescer o visual */
+.mgpin{min-height:var(--tap44)!important;padding:0 10px!important}
+.ghost{padding-left:14px!important;padding-right:14px!important}
+
+/* Checklist 100%: − / + e o número com 44 px */
+.ctr button{width:44px!important;height:44px!important;font-size:20px!important}
+.ctr input{height:44px!important;min-width:56px;font-size:16px!important}
+
+/* Chips de filtro e sub-abas: fonte mínima de 13 px */
+.fbar button,.tabs2 button,.chips2 button,#subT button{font-size:max(13px,var(--fs-sm,14px))!important}
+
+/* Caixas de marcar: o quadradinho fica pequeno, a área de toque tem 44 px */
+input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px}
+label:has(> input[type=checkbox]){min-height:44px}
+.idone{min-height:44px;display:flex;align-items:center}
+.idone input[type=checkbox],label.ms>input[type=checkbox]{margin:11px!important}
+
+/* Texto secundário: sem opacidade, cor que passa em AA (>= 4.5:1 no fundo dos cards) */
+.mut,small,.h6s,.o5k,.h6n,.o5n,.o5v small,.h6grid small,.nav9 small,.o5obs small,.o5bz label,
+#capBar label,.legend,.tm{opacity:1!important}
+.mut,.h6s,.o5k,.h6n,.o5n,.h6grid small,.o5obs small,.o5bz label{color:var(--mut2)!important}
+.nav9 small{color:#d9cfe8!important;background:rgba(255,255,255,.1)!important}
+.legend i[style*="6b5a85"]{background:#8d7aa8!important}
+
+/* Nada pode gerar rolagem lateral em 360 px */
+.view img,.view svg,.view iframe,.view table{max-width:100%}
+.plink{min-width:44px!important}
+input[type=range]{min-height:44px}
+#capBar .capSum{flex-wrap:nowrap!important;gap:10px!important}
+.capSum span{white-space:nowrap}
+@media(max-width:400px){.capSum span:nth-child(2){font-size:0!important}.capSum span:nth-child(2) svg.ic{margin:0!important}}
