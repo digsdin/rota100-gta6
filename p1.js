@@ -169,5 +169,6 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-v="perto"]
 
 /* mantém tudo em dia quando o usuário marca itens nas listas */
 document.addEventListener("change",e=>{if(e.target.matches("input[data-c],input[data-t]"))setTimeout(refresh,0)});
+window.R100={B,CATS,ficha,isDone,setDone,byId,findB,M_PER_U,REG,setMe:(x,y)=>{me={x,y};S.me=me;save()},drawPerto,refresh};
 refresh();
 }
