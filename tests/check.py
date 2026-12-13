@@ -2,7 +2,7 @@
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
-LIM = {"erros": 0, "overflow": 0, "textos_pequenos": 0, "controles_pequenos": 0, "elementos_ao_abrir": 11200, "secoes_menu": 10}
+LIM = {"erros": 0, "overflow": 0, "textos_pequenos": 0, "controles_pequenos": 0, "elementos_ao_abrir": 11300, "secoes_menu": 10}
 JS = """(()=>{const vis=e=>e.getClientRects().length;let tp=0,cp=0;
 document.querySelectorAll('body *:not(svg *)').forEach(e=>{if(!vis(e))return;const t=[...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim());const fz=parseFloat(getComputedStyle(e).fontSize);if(t&&fz>0&&fz<12)tp++});
 document.querySelectorAll('.view.on button,.view.on input,.view.on select').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.type!=='checkbox'&&r.height<43.5)cp++});

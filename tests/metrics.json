@@ -1,0 +1,89 @@
+{
+ "data": "2026-12-13 20:32",
+ "peso": {
+  "html_kb": 384,
+  "js_kb": 181,
+  "css_kb": 15,
+  "fontes_kb": 84,
+  "total_kb": 665,
+  "arquivos_js": 21
+ },
+ "360px": {
+  "dom_pronto_ms": 2022,
+  "carregado_ms": 2023,
+  "tarefas_longas": 7,
+  "maior_tarefa_ms": 207,
+  "elementos": 11209,
+  "abas": 19,
+  "troca_aba_media_ms": 117,
+  "textos_pequenos": 0,
+  "controles_pequenos": 0,
+  "abas_com_rolagem_lateral": 0,
+  "erros": 0
+ },
+ "390px": {
+  "dom_pronto_ms": 1555,
+  "carregado_ms": 1555,
+  "tarefas_longas": 6,
+  "maior_tarefa_ms": 118,
+  "elementos": 11209,
+  "abas": 19,
+  "troca_aba_media_ms": 112,
+  "textos_pequenos": 0,
+  "controles_pequenos": 0,
+  "abas_com_rolagem_lateral": 0,
+  "erros": 0,
+  "a11y_violacoes": 1,
+  "a11y_regras": {
+   "label": 1
+  }
+ },
+ "conteudo": {
+  "pontos": 1041,
+  "com_bairro": 1030,
+  "posicao_exata": 0,
+  "perdiveis": 15,
+  "capitulo_estimado": 936,
+  "categorias": 22,
+  "por_categoria": {
+   "cd": 480,
+   "md": 10,
+   "bk": 7,
+   "wt": 34,
+   "fl": 125,
+   "uw": 33,
+   "ks": 7,
+   "wk": 93,
+   "st": 45,
+   "go": 39,
+   "bn": 22,
+   "pd": 7,
+   "dr": 14,
+   "sr": 2,
+   "tm": 24,
+   "tx": 15,
+   "tc": 32,
+   "tw": 11,
+   "te": 8,
+   "tk": 3,
+   "la": 11,
+   "rc": 19
+  },
+  "missoes": 96,
+  "passos_guia": 24,
+  "requisitos_checklist": 35
+ },
+ "1280px": {
+  "dom_pronto_ms": 1751,
+  "carregado_ms": 1754,
+  "tarefas_longas": 8,
+  "maior_tarefa_ms": 131,
+  "elementos": 11209,
+  "abas": 19,
+  "troca_aba_media_ms": 119,
+  "textos_pequenos": 0,
+  "controles_pequenos": 0,
+  "abas_com_rolagem_lateral": 0,
+  "erros": 0
+ }
+}
