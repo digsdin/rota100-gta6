@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://mapgenie.io; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 — Rota 100%</title>
 <meta name="claude:search" content="Guia em português para fazer 100% em GTA 6: rota de missões, checklist, códigos, colecionáveis e easter eggs. Tem um mapa interativo desenhado de Leonida com pinos por categoria que você pode arrastar. Visual neon escuro, rosa e turquesa.">
 <style>
@@ -201,7 +204,7 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 <div class="mut" id="mCnt" style="margin-bottom:6px"></div>
 <div id="lmap"></div>
 <details class="cset" style="margin-top:8px"><summary>Levar os pinos para outro aparelho</summary><div class="mut">Os pinos ficam salvos só neste navegador. Copie aqui, e no outro aparelho cole abaixo.</div><textarea class="sc" id="mIn" style="min-height:80px"></textarea><button class="go" id="mImp" style="margin-top:6px">Importar pinos</button></details></div></template>
-<section class="view" id="mgenie"><div class="card" style="padding:0;overflow:hidden"><iframe id="mgF" title="Mapa interativo de GTA 6 por MapGenie" style="display:block;width:100%;height:80vh;border:0" allowfullscreen></iframe></div><div class="mut">Mapa do MapGenie pelo embed oficial deles. Os achados daqui não se ligam ao guia.</div></section>
+<section class="view" id="mgenie"><div class="card" style="padding:0;overflow:hidden"><iframe id="mgF" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" title="Mapa interativo de GTA 6 por MapGenie" style="display:block;width:100%;height:80vh;border:0" allowfullscreen></iframe></div><div class="mut">Mapa do MapGenie pelo embed oficial deles. Os achados daqui não se ligam ao guia.</div></section>
 <section class="view" id="ordem">
 <div class="card"><h2>Tudo em ordem</h2><div class="mut">Códigos, revistas, cartas, armas e easter eggs na ordem em que aparecem na história. O que pode ser perdido vem primeiro em cada capítulo. Itens sem capítulo confirmado ficam no capítulo em que você chega à região deles.</div>
 <div class="fbar"><button class="on" data-f="all">Tudo</button><button data-f="m">📖</button><button data-f="c">🔐</button><button data-f="w">🔫</button><button data-f="k">🃏</button><button data-f="e">🥚</button><button data-f="x">⭐</button><button data-f="hide">Ocultar feitos</button></div>
@@ -453,8 +456,8 @@ document.getElementById("db").addEventListener("change",e=>{const k=e.target.dat
 drawC();
 all();regInfo(null);
 </script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script>
 {
 document.getElementById("imapaBox").appendChild(document.getElementById("imapaT").content.cloneNode(true));
@@ -574,7 +577,7 @@ document.getElementById("mQ").oninput=e=>{const q=nz(e.target.value.trim()),R=do
  const pool=MK.map(k=>({k,t:k.it.n+" "+k.it.loc+" "+(k.it.x||"").replace(/<[^>]+>/g," "),lab:CAT[k.it.c][0]+" "+k.it.n})).concat(C.map(p=>({p,t:p.t||"",lab:"📌 "+(p.t||"Pino seu").slice(0,30)})));
  pool.filter(o=>nz(o.t).includes(q)).slice(0,8).forEach(o=>{const b=document.createElement("button");b.className="ghost";b.textContent=o.lab;b.onclick=()=>{let m=o.k;if(!m)CL.eachLayer(l=>{if(l.cid===o.p.id)m=l});if(!m)return;const g=o.k&&GG[o.k.it.c];if(g&&!M.hasLayer(g))g.addTo(M);if(o.k&&!g.hasLayer(m))g.addLayer(m);M.flyTo(m.getLatLng(),0.5);setTimeout(()=>m.openPopup(),700)};R.appendChild(b)});
  if(!R.children.length)R.innerHTML='<span class="mut">Nada no mapa com esse nome.</span>'};
-document.getElementById("mImp").onclick=e=>{try{const o=JSON.parse(document.getElementById("mIn").value);Object.assign(P,o);sv();MK.forEach(k=>{if(P[k.it.k])k.setLatLng(ll(P[k.it.k]))});info();e.target.textContent="Importado ✓"}catch(err){e.target.textContent="Texto inválido"}};
+document.getElementById("mImp").onclick=e=>{try{const o=JSON.parse(document.getElementById("mIn").value);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;Object.keys(o).forEach(k=>{const v=o[k];if(IT.some(i=>i.k===k)&&Array.isArray(v)&&v.length===2&&v.every(Number.isFinite))P[k]=[v[0],v[1]]});sv();MK.forEach(k=>{if(P[k.it.k])k.setLatLng(ll(P[k.it.k]))});info();e.target.textContent="Importado ✓"}catch(err){e.target.textContent="Texto inválido"}};
 }
 </script>
 <script>document.querySelector('[data-v="mgenie"]').addEventListener("click",()=>{const f=document.getElementById("mgF");if(!f.src)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light"});</script></body></html>
