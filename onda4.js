@@ -60,8 +60,10 @@ const st=document.createElement("style");st.textContent=`
 #nextFab .k{font-weight:800;white-space:nowrap}
 #nextFab .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
 #nextFab:active{transform:scale(.98)}
+body:has(#ficha.on) #nextFab,body:has(#srch.on) #nextFab,body:has(#onb.on) #nextFab,body:has(#side.open) #nextFab,body:has(#live:not(.hidden)) #nextFab,body:has(#cfDlg[open]) #nextFab,body:has(#ajBan:not([hidden])) #nextFab{display:none!important}
 @media(min-width:1000px){#nextFab{left:auto;right:24px;bottom:24px;width:420px}}
 #ordem{padding-bottom:90px}
+body:has(#ficha.on) #nextFab,body:has(#cfDlg[open]) #nextFab,body:has(#side.open) #nextFab,body:has(#onb.on) #nextFab,body:has(#srch.on) #nextFab,body:has(#live:not(.hidden)) #nextFab{display:none!important}
 .o4cur{outline:2px solid rgba(255,60,172,.8);outline-offset:3px;border-radius:10px}
 #o4t{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;z-index:300;padding:12px 18px;border-radius:14px;background:#2a1640;border:1px solid rgba(255,60,172,.6);font-size:15px;transition:.25s;pointer-events:none;max-width:calc(100vw - 24px)}
 #o4t.on{opacity:1;transform:translate(-50%,0)}
