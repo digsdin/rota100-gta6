@@ -14,6 +14,11 @@ rows.forEach(el=>{const b=el.querySelector("b");if(!b)return;const id=MG[b.textC
  pin.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(pop.style.display==="block"&&cur===id){pop.style.display="none"}else show(el,id)});
  if(matchMedia("(hover:hover)").matches){el.addEventListener("mouseenter",()=>{tm=setTimeout(()=>show(el,id),350)});el.addEventListener("mouseleave",hide)}});
 document.addEventListener("click",e=>{if(!e.target.closest("#mgPop,.mgpin"))pop.style.display="none"});
+
+const ALL=[...document.querySelectorAll("#ordem .tl, #eggs .egg, #db .crow, #db .crow2")];
+ALL.forEach(el=>el.addEventListener("click",e=>{if(e.target.closest("input,button,a,.cc,summary"))return;const b=el.querySelector("b");if(!b)return;e.preventDefault();const n=b.textContent.trim(),id=MG[n];
+ document.querySelector('#side [data-v="mgenie"]').click();const f=document.getElementById("mgF");f.src=url(id);
+ const q=document.getElementById("pQ");if(q){q.value=id?"":n.replace(/\s*\(.*$/,"").replace(/^#\d+\s*/,"");q.dispatchEvent(new Event("input"))}}));
 const _d3=drawI;drawI=function(){_d3();const f=document.querySelector(".imgf");if(!f)return;const id=ST[IS[S.ic].t]||0;const u=url(id);if(f.dataset.u!==u){f.dataset.u=u;f.src=u}};
 drawI();
 }

@@ -2,6 +2,7 @@
 const side=document.getElementById("side"),scrim=document.getElementById("scrim"),mBtn=document.getElementById("mBtn");
 const mob=()=>matchMedia("(max-width:999px)").matches;
 function open(o){side.classList.toggle("open",o);scrim.classList.toggle("on",o);mBtn.setAttribute("aria-expanded",o);if(o){const f=side.querySelector("nav button.on")||side.querySelector("nav button");if(f)f.focus()}}
+const sbT=document.getElementById("sbT");const sb=v=>{document.body.classList.toggle("nosb",v);sbT.textContent=v?"☰":"⟨";try{localStorage.setItem("gta6nosb",v?1:0)}catch(e){}};sbT.onclick=()=>sb(!document.body.classList.contains("nosb"));try{if(localStorage.getItem("gta6nosb")==="1")sb(true)}catch(e){}
 mBtn.onclick=()=>open(true);document.getElementById("bMore").onclick=()=>open(true);scrim.onclick=()=>open(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&side.classList.contains("open")){open(false);mBtn.focus()}});
 const lab=v=>{const b=side.querySelector(`nav button[data-v="${v}"]`);return b?b.textContent.replace(/^[^\p{L}\d]+/u,"").trim():""};
