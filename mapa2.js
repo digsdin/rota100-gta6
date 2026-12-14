@@ -64,6 +64,7 @@ function chips(){const cs={};P().forEach(p=>{if(p.x!=null&&libera(p))cs[GC(p.cat
  el.innerHTML=(nPerd?`<button type="button" class="m2chip perd" data-perd aria-pressed="${soPerd}">${ic("triangle-alert")} ${nPerd} perdíve${nPerd===1?"l":"is"}</button>`:"")+
   Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const k=R.CATS[c]||["•",c];const on=!st.off[c];
    return `<button type="button" class="m2chip" data-cat="${c}" aria-pressed="${on}" style="--c:${cor(c)}"><i aria-hidden="true">${k[0]}</i>${hx(k[1])} <small>${n}</small></button>`}).join("")}
+R.m2=()=>{chips();draw()};
 sec.querySelector("#m2chips").addEventListener("click",e=>{const b=e.target.closest(".m2chip");if(!b)return;
  if(b.hasAttribute("data-perd")){soPerd=!soPerd}else{const c=b.dataset.cat;if(st.off[c])delete st.off[c];else st.off[c]=1;save()}
  chips();draw()});

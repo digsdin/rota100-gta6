@@ -75,7 +75,7 @@ const sel=bar.querySelector("#capSel"),spA=bar.querySelector("#spAll");sel.value
 sel.onchange=()=>{S.cap=+sel.value;save();refresh()};spA.onchange=()=>{S.spAll=spA.checked?1:0;save();refresh()};
 
 /* tag de capítulo e botão de ficha em cada linha */
-PTS.forEach(p=>{const tgt=p.el.querySelector("b");if(!tgt)return;
+PTS.forEach(p=>{if(!p.el)return;const tgt=p.el.querySelector("b");if(!tgt)return;
  const t=document.createElement("span");t.className="spTag";t.textContent=(p.cap>=6?"pós":"Cap. "+p.cap)+(p.capEst?"*":"");t.title=p.capEst?"Capítulo estimado pela região":"Capítulo confirmado";tgt.after(t);
  const f=document.createElement("button");f.className="fbtn";f.type="button";f.textContent="ficha ›";f.dataset.fid=p.id;t.after(f);});
 
@@ -83,7 +83,7 @@ PTS.forEach(p=>{const tgt=p.el.querySelector("b");if(!tgt)return;
 const pend=()=>PTS.filter(p=>p.perdivel&&!isDone(p)&&p.prazo>=S.cap&&p.cap<=S.cap);
 function refresh(){
  const cur=S.cap,all=!!S.spAll;
- PTS.forEach(p=>p.el.classList.toggle("spl",!all&&p.cap>cur));
+ PTS.forEach(p=>p.el&&p.el.classList.toggle("spl",!all&&p.cap>cur));
  document.querySelectorAll("#ordem .card.chap").forEach(c=>c.classList.toggle("spl",!all&&+c.dataset.cap>cur));
  const pp=pend(),now=pp.filter(p=>p.prazo===cur);
  const mb=document.getElementById("missBtn");

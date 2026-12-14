@@ -176,7 +176,9 @@ async function comFoto(p,el){
  if(fi.querySelector(".fbWrap img,.fotoU img,[data-ufoto] img"))return; // foto do usuário tem prioridade
  if(!(p.id in cache)){cache[p.id]=null;try{const r=await fetch(`${SB}/rest/v1/fotos_comunidade?select=arquivo,credito&aprovada=eq.true&ponto_id=eq.${encodeURIComponent(p.id)}&limit=1`,{headers:{apikey:KEY}});const j=r.ok?await r.json():[];cache[p.id]=j[0]||null}catch(e){}}
  const f=cache[p.id];if(!el.isConnected)return;const meu=await statusEnvio(p);
- if(!f){el.innerHTML=(meu||"")+(meu?"":`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`);return}
+ if(!f){const og=(window.FOTOS_OGM||[]).includes(p.id);
+  if(og){el.innerHTML=(meu||"")+`<figure class="fcCom"><img loading="lazy" decoding="async" width="480" height="270" alt="Print do jogo mostrando o local: ${hx(p.nome)}" src="fotos/ogm/${encodeURIComponent(p.id)}.webp" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 Foto: Open GTA 6 Map · imagem do jogo © Rockstar Games · toque para revelar</figcaption></figure>`;el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur");return}
+  el.innerHTML=(meu||"")+(meu?"":`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`);return}
  el.innerHTML=`<figure class="fcCom"><img loading="lazy" decoding="async" alt="Print da comunidade: ${hx(p.nome)}" src="${SB}/storage/v1/object/public/fotos/${encodeURI(f.arquivo)}" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 ${hx(f.credito)} · toque para revelar</figcaption></figure>`;
  el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur")}
 const dE=document.createElement("dialog");dE.className="mgGuia";dE.id="envDlg";dE.setAttribute("aria-labelledby","envT");main.appendChild(dE);
@@ -293,8 +295,8 @@ function gdraw(){S.gar=S.gar||{};const q=nz(document.getElementById("gq").value)
  document.getElementById("gch").innerHTML=[["","Todas"],...Object.keys(VD).map(c=>[c,CL[c]])].map(([c,l])=>`<button type="button" class="chip ${fc===c?"on":""}" data-gc="${c}" aria-pressed="${fc===c}">${l}</button>`).join("");
  const L=V.filter(v=>(!fc||v.c===fc)&&(!q||casa(q,v.n)));const tem=V.filter(v=>S.gar[v.k]).length;
  document.getElementById("gcnt").textContent=`Tenho ${tem} de ${V.length} modelos (contador da Garagem) · ${L.length} na lista`;
- document.getElementById("glist").innerHTML=L.length?L.map(v=>{const r=raro(v.n);return `<label class="ms tl ${S.gar[v.k]?"d":""}"><input type="checkbox" data-gk="${hx(v.k)}" ${S.gar[v.k]?"checked":""}><span><b>${hx(v.n)}</b><small>${CL[v.c]}${r?` · ⭐ raro: ${hx(r[1])}, ${hx(r[2])}`:" · preço e local: sem fonte ainda"}</small></span></label>`}).join(""):`<p class="sub">Nenhum veículo com esse nome. Confira a grafia ou tire o filtro de classe.</p>`}
-sec.addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(b){fc=b.dataset.gc;gdraw()}});
+ document.getElementById("glist").innerHTML=L.length?L.map(v=>{const r=raro(v.n);return `<label class="ms tl ${S.gar[v.k]?"d":""}"><input type="checkbox" data-gk="${hx(v.k)}" ${S.gar[v.k]?"checked":""}><span><b>${hx(v.n)}</b><small>${CL[v.c]}${r?` · ⭐ raro: ${hx(r[1])}, ${hx(r[2])}`:" · preço: sem fonte ainda"}</small></span></label>${(n=>n?`<button type="button" class="ghost gSp" data-gsp="${hx(v.n)}">📍 ${n} ponto${n>1?"s":""} onde aparece</button>`:"")(R.spawnsDe?R.spawnsDe(v.n):0)}`}).join(""):`<p class="sub">Nenhum veículo com esse nome. Confira a grafia ou tire o filtro de classe.</p>`}
+sec.addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(b){fc=b.dataset.gc;gdraw()}const sp=e.target.closest("[data-gsp]");if(sp&&R.verSpawns)R.verSpawns(sp.dataset.gsp)});
 sec.addEventListener("input",e=>{if(e.target.id==="gq")gdraw()});
 sec.addEventListener("change",e=>{const k=e.target.dataset.gk;if(k){S.gar=S.gar||{};if(e.target.checked)S.gar[k]=1;else delete S.gar[k];save();gdraw()}});
 new MutationObserver(()=>{if(sec.classList.contains("on"))gdraw()}).observe(sec,{attributes:true,attributeFilter:["class"]});

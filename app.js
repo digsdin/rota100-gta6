@@ -57,6 +57,7 @@ function drawReqs(){
 function totals(){
  const all=REQ.flatMap(g=>g[1]);let p=0,ok=0;
  all.forEach(r=>{const f=Math.min(1,val(r)/r[2]);p+=f*r[4];if(f>=1)ok++});
+ {const ex=window.R100Extra&&window.R100Extra();if(ex&&ex[1])p=p*(100-ex[2])/100+ex[2]*ex[0]/ex[1]} /* camadas do mapa entram no % com peso próprio */
  p=Math.floor(p*10)/10;
  document.getElementById("pct").textContent=p+"%";document.getElementById("ring").style.setProperty("--p",p);
  document.getElementById("sMis").textContent=allM.filter(k=>S.m[k]).length+"/"+allM.length;
