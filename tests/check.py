@@ -1,12 +1,31 @@
-"""Teste de controle (DMAIC): abre todas as abas no celular e no PC e falha se algo piorar."""
+"""Teste de controle (DMAIC): abre todas as abas no celular e no PC e falha se algo piorar.
+
+Alvos de toque: mede largura E altura de botoes, campos, selects e links-botao
+em TODA a pagina (sidebar, topbar, barra inferior, barra de capitulo e views),
+nao so dentro da .view -- o botao de esconder o menu lateral escapava disso.
+Excecoes (WCAG 2.5.8): checkbox/radio sao medidos pelo rotulo que os envolve;
+links em texto corrido (dentro de p/li/small) nao sao medidos, so links-botao.
+Area expandida por ::after conta no tamanho efetivo.
+"""
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
 URL = (pathlib.Path(__file__).resolve().parent.parent / "index.html").as_uri()
 LIM = {"erros": 0, "overflow": 0, "textos_pequenos": 0, "controles_pequenos": 0, "elementos_ao_abrir": 11400, "secoes_menu": 10}
-JS = """(()=>{const vis=e=>e.getClientRects().length;let tp=0,cp=0;
+JS = """(()=>{const vis=e=>e.getClientRects().length;let tp=0,cp=0;const ruins=[];
 document.querySelectorAll('body *:not(svg *)').forEach(e=>{if(!vis(e))return;const t=[...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim());const fz=parseFloat(getComputedStyle(e).fontSize);if(t&&fz>0&&fz<12)tp++});
-document.querySelectorAll('.view.on button,.view.on input,.view.on select').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.type!=='checkbox'&&r.height<43.5)cp++});
-return [tp,cp,document.documentElement.scrollWidth>innerWidth]})()"""
+const eff=e=>{const r=e.getBoundingClientRect();let w=r.width,h=r.height;
+ try{const a=getComputedStyle(e,'::after');if(a&&a.position==='absolute'&&a.content!=='none'){
+  const px=v=>{const n=parseFloat(v);return isNaN(n)?0:Math.abs(Math.min(0,n))};
+  h+=px(a.top)+px(a.bottom);w+=px(a.left)+px(a.right)}}catch(x){}
+ return[w,h]};
+const mede=e=>{if(!vis(e))return;const[w,h]=eff(e);if(w>0&&h>0&&(w<43.5||h<43.5)){cp++;
+ ruins.push(e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+'.'+String(e.className).split(' ')[0]+' '+Math.round(w)+'x'+Math.round(h))}};
+document.querySelectorAll('button,input,select').forEach(e=>{
+ if(['checkbox','radio','hidden','file'].includes(e.type))return;mede(e)});
+document.querySelectorAll('label:has(> input[type=checkbox])').forEach(mede);
+document.querySelectorAll('a[href]').forEach(e=>{
+ if(e.closest('p,li,small')&&!e.matches('.cat,.bigbtn,.plink,.mapCred a'))return;mede(e)});
+return [tp,cp,document.documentElement.scrollWidth>innerWidth,ruins.slice(0,8)]})()"""
 res, falhas = {}, []
 import re as _re
 _h=(pathlib.Path(__file__).resolve().parent.parent/"index.html").read_text();_w=(pathlib.Path(__file__).resolve().parent.parent/"sw.js").read_text()
@@ -25,9 +44,10 @@ with sync_playwright() as p:
              "textos_pequenos": 0, "controles_pequenos": 0, "overflow": 0}
         for v in pg.evaluate("[...document.querySelectorAll('#side nav button[data-v]')].map(b=>b.dataset.v)"):
             pg.evaluate(f"document.querySelector('#side nav button[data-v=\"{v}\"]').click()"); pg.wait_for_timeout(120)
-            tp, cp, ov = pg.evaluate(JS)
+            tp, cp, ov, ruins = pg.evaluate(JS)
             r["textos_pequenos"] += tp; r["controles_pequenos"] += cp; r["overflow"] += int(ov)
             if ov: falhas.append(f"{W}px aba {v}: rolagem lateral")
+            if ruins: falhas.append(f"{W}px aba {v}: alvos < 44px: {', '.join(ruins)}")
         r["erros"] = len(errs); falhas += [f"{W}px erro: {e}" for e in errs]
         for k, lim in LIM.items():
             if r[k] > lim: falhas.append(f"{W}px {k}={r[k]} (limite {lim})")
