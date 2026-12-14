@@ -99,27 +99,35 @@ const MG=()=>window.MGIDS||{};
 const fi=document.createElement("div");fi.id="ficha";fi.innerHTML=`<div class="fc" role="dialog" aria-modal="true" aria-labelledby="fT"></div>`;document.body.appendChild(fi);
 let lvl=S.fLvl||"destino";
 function pista(p){const t=p.txt.replace(/\b\d{4,}\b/g,"••••");const c=t.split(/[;,.(]| · /)[0];return c.length<t.length?c+"…":t.split(" ").slice(0,Math.max(3,Math.ceil(t.split(" ").length/2))).join(" ")+"…"}
-function ficha(p){const c=CATS[p.cat]||["📍",""],done=isDone(p),mg=MG()[p.nome];
- const body=lvl==="destino"?`<p>📍 <b>${hx(p.bairro||"Região não identificada")}</b></p><p class="mut">Só o destino. Escolha "Pista" ou "Resposta" para ver mais.</p>`
-  :lvl==="pista"?`<p>📍 <b>${hx(p.bairro||"—")}</b></p><p>💡 ${hx(pista(p))}</p>`
+function ficha(p,forceLvl){const c=CATS[p.cat]||["📍",""],done=isDone(p),mg=MG()[p.nome];const lv=forceLvl||lvl;
+ const body=lv==="destino"?`<p>📍 <b>${hx(p.bairro||"Região não identificada")}</b></p><p class="mut">Só o destino. Escolha "Pista" ou "Resposta" para ver mais.</p>`
+  :lv==="pista"?`<p>📍 <b>${hx(p.bairro||"—")}</b></p><p>💡 ${hx(pista(p))}</p>`
   :`<p>📍 <b>${hx(p.bairro||"—")}</b></p><p>${hx(p.txt).replace(/\b(\d{4,}|[A-Z]{5,})\b/g,"<code>$1</code>")}</p>`;
  fi.firstElementChild.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h2 id="fT" style="margin:0">${c[0]} ${hx(p.nome)}</h2><button class="ghost" data-fx>✕</button></div>
  <div class="fmeta"><span>${hx(c[1])}</span><span>${p.cap>=6?"Depois da história":"Libera no Cap. "+p.cap}${p.capEst?" (estimado)":""}</span>${p.perdivel?`<span style="background:#3a1010;color:#ffb3b3">⚠ Perdível: some no fim do Cap. ${p.prazo}</span>`:""}${p.x!=null?`<span>${p.aj?"Posição ajustada por você":p.ex?"Perto de: "+hx(p.ex)+" (GTADB)":"Posição aproximada por bairro"}</span>`:""}</div>
  <div class="lv"><button data-lv="destino">Só o destino</button><button data-lv="pista">Uma pista</button><button data-lv="resposta">Resposta</button></div>
  <div class="fbody">${body}</div>
  <div class="fotoSlot" data-pid="${p.id}"></div>
- <div class="fact"><button class="go" data-fd>${done?"↺ Desmarcar":"✓ Coletado"}</button>${mg?`<button class="ghost" data-fm>📍 Ver no Map Genie</button>`:""}${p.x!=null?`<button class="ghost" data-fp>🧭 Perto daqui</button>`:""}<button class="ghost" data-fr>🚩 Reportar erro</button></div>`;
- fi.firstElementChild.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("on",b.dataset.lv===lvl));
+ <div class="fact"><button class="go" data-fd>${done?"↺ Desmarcar":"✓ Coletado"}</button>${mg?`<button class="ghost" data-fm>📍 Ver no Map Genie</button>`:""}${p.x!=null?`<button class="ghost" data-fp>🧭 Perto daqui</button>`:""}<button class="ghost" data-fs>🔗 Compartilhar</button><button class="ghost" data-fr>🚩 Reportar erro</button></div>`;
+ fi.firstElementChild.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("on",b.dataset.lv===lv));
  fi.dataset.pid=p.id;fi.classList.add("on");setTimeout(()=>fi.querySelector("[data-fx]").focus(),30);}
 const byId=id=>PTS.find(p=>p.id===id);
-fi.addEventListener("click",e=>{const p=byId(fi.dataset.pid);if(e.target===fi||e.target.closest("[data-fx]")){fi.classList.remove("on");return}
+const limpaHash=()=>{if(location.hash.startsWith("#item="))try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}};
+fi.addEventListener("click",e=>{const p=byId(fi.dataset.pid);if(e.target===fi||e.target.closest("[data-fx]")){fi.classList.remove("on");limpaHash();return}
+ if(e.target.closest("[data-fs]")){const url=location.origin+location.pathname+"#item="+encodeURIComponent(p.id);
+  const txt=`📍 ${p.nome} — Rota 100%, guia de rota sem spoiler`;
+  const btn=e.target.closest("[data-fs]");
+  if(navigator.share){navigator.share({title:"Rota 100%",text:txt,url}).catch(()=>{})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>{btn.textContent="✓ Link copiado";setTimeout(()=>btn.textContent="🔗 Compartilhar",2200)},()=>prompt("Copie o link do item:",url))}
+  else prompt("Copie o link do item:",url);
+  return}
  const lb=e.target.closest("[data-lv]");if(lb){lvl=lb.dataset.lv;S.fLvl=lvl;save();ficha(p);return}
  if(e.target.closest("[data-fd]")){setDone(p,!isDone(p));ficha(p);return}
  if(e.target.closest("[data-fm]")){fi.classList.remove("on");document.querySelector('[data-v="mgenie"]').click();const f=document.getElementById("mgF");if(f)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light&locationIds="+MG()[p.nome];return}
  if(e.target.closest("[data-fp]")){fi.classList.remove("on");me={x:p.x,y:p.y};document.querySelector('[data-v="perto"]').click();return}
  if(e.target.closest("[data-fr]")){const t=encodeURIComponent("Erro no ponto: "+p.nome),b=encodeURIComponent(`Ponto: ${p.nome}\nID: ${p.id}\nBairro: ${p.bairro||"-"}\nTexto atual: ${p.txt}\n\nO que está errado:\n`);
   open(`https://github.com/digsdin/rota100-gta6/issues/new?title=${t}&body=${b}`,"_blank","noopener");}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&fi.classList.contains("on"))fi.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&fi.classList.contains("on")){fi.classList.remove("on");limpaHash()}});
 document.addEventListener("click",e=>{const b=e.target.closest(".fbtn[data-fid]");if(!b)return;e.preventDefault();e.stopPropagation();const p=byId(b.dataset.fid);if(p)ficha(p)},true);
 
 /* lista genérica num modal (perdíveis) */
@@ -162,4 +170,8 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-v="perto"]
 document.addEventListener("change",e=>{if(e.target.matches("input[data-c],input[data-t]"))setTimeout(refresh,0)});
 window.R100={B,CATS,ficha,isDone,setDone,byId,findB,M_PER_U,REG,setMe:(x,y)=>{me={x,y};S.me=me;save()},drawPerto,refresh};
 refresh();
+/* deep link #item=<id>: abre a ficha; item de capítulo futuro abre só no destino, sem spoiler */
+const abreItem=()=>{const m=location.hash.match(/^#item=(.+)$/);if(!m)return;const p=byId(decodeURIComponent(m[1]));if(!p)return;
+ const futuro=p.cap>S.cap&&!S.spAll;ficha(p,futuro?"destino":null)};
+addEventListener("hashchange",abreItem);setTimeout(abreItem,60);
 }
