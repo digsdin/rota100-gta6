@@ -4,7 +4,7 @@ const R=window.R100;
 /* 1. Rota no mapa vira sub-aba do Mapa */
 const nav=document.querySelector("#side nav");
 if(nav&&!nav.querySelector('button[data-v="mapa"]')&&document.getElementById("mapa")){const b=document.createElement("button");b.dataset.v="mapa";b.textContent="🏙️ Rota no mapa";b.className="navOld";nav.appendChild(b);
- const g=document.querySelector('.g9[data-g="mapa"] small');if(g)g.textContent=String(+g.textContent+1)}
+ const g=document.querySelector('.g9[data-g="mapa"] small');if(g){const n=(parseInt(g.textContent,10)||0)+1;g.textContent=n+" telas";g.title=n+" telas neste grupo";g.setAttribute("aria-label",n+" telas")}}
 
 /* 2. Ajustar posição de um ponto (fica salvo no aparelho e vira sugestão de correção) */
 const P=window.PONTOS||[];S.pos=S.pos||{};

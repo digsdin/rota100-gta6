@@ -26,7 +26,7 @@ const sec=document.createElement("section");sec.className="view";sec.id="jornada
 function draw(){const N=numeros();const capV=S.spAll?N.caps:N.caps.filter(c=>c[0]<=(S.cap||1));
  const cats=Object.entries(N.cat).sort((a,b)=>b[1][1]-a[1][1]);
  sec.innerHTML=`<div class="card"><h2>📊 Sua jornada</h2><p class="sub">Calculado aqui no aparelho, nada é enviado. ${S.spAll?"Todos os capítulos.":"Sem spoilers: só até o Cap. "+(S.cap||1)+"."}</p>
- <div class="jGrid"><div class="jK"><b>${hx(N.pct)}</b><span>do 100%</span></div><div class="jK"><b>${N.seq[0]}</b><span>dia${N.seq[0]===1?"":"s"} seguido${N.seq[0]===1?"":"s"} agora</span></div><div class="jK"><b>${N.seq[1]}</b><span>maior sequência</span></div><div class="jK"><b>${N.perd[0]}/${N.perd[1]}</b><span>perdíveis salvos</span></div><div class="jK"><b>${N.trof[0]}/${N.trof[1]}</b><span>troféus</span></div><div class="jK"><b>${N.seq[2]}</b><span>dias jogados com o app</span></div></div>
+ <div class="jGrid"><div class="jK"><b>${hx(N.pct)}</b><span>do 100%</span></div><div class="jK"><b>${N.seq[0]}</b><span>dia${N.seq[0]===1?"":"s"} seguido${N.seq[0]===1?"":"s"} agora</span></div><div class="jK"><b>${N.seq[1]}</b><span>maior sequência</span></div><div class="jK"><b>${N.perd[0]}/${N.perd[1]}</b><span>perdíveis salvos</span></div><div class="jK"><b>${N.trof[0]}/${N.trof[1]}</b><span>troféus (com a Platina)</span></div><div class="jK"><b>${N.seq[2]}</b><span>dias jogados com o app</span></div></div>
  <button type="button" class="go" id="jCard">🖼️ Gerar cartão para compartilhar</button><p class="mut" id="jMsg" role="status"></p></div>
  <div class="card"><h3>Capítulos</h3>${capV.map(([c,f,t])=>`<div class="jRow"><span>Cap. ${c}</span><div class="jBar"><i style="width:${t?f/t*100:0}%"></i></div><b>${f}/${t}</b></div>`).join("")}${S.spAll?"":`<p class="mut">Capítulos à frente ficam escondidos com spoilers desligados.</p>`}</div>
  <div class="card"><h3>Itens por categoria</h3>${cats.map(([k,[f,t]])=>`<div class="jRow"><span>${(R.CATS[k]||["📍",k])[0]} ${hx((R.CATS[k]||["",k])[1])}</span><div class="jBar"><i style="width:${t?f/t*100:0}%"></i></div><b>${f}/${t}</b></div>`).join("")}</div>
@@ -46,7 +46,7 @@ async function cartao(){const N=numeros(),m=sec.querySelector("#jMsg");m.textCon
  g.font="600 28px Inter, system-ui, sans-serif";g.fillStyle="#22d3ee";g.fillText("GUIA DE ROTA SEM SPOILER",222,200);
  g.font="800 220px Inter, system-ui, sans-serif";g.fillStyle=grad(80,700);g.fillText(N.pct,80,520);
  g.font="600 40px Inter, system-ui, sans-serif";g.fillStyle="#e8e6f0";g.fillText("do 100% de GTA VI",86,585);
- const k=[[N.seq[0]+"",N.seq[0]===1?"dia seguido":"dias seguidos"],[N.perd[0]+"/"+N.perd[1],"perdíveis salvos"],[N.trof[0]+"/"+N.trof[1],"troféus"],[(S.spAll?"Cap. ":"Cap. ")+(S.cap||1),"capítulo atual"]];
+ const k=[[N.seq[0]+"",N.seq[0]===1?"dia seguido":"dias seguidos"],[N.perd[0]+"/"+N.perd[1],"perdíveis salvos"],[N.trof[0]+"/"+N.trof[1],"troféus (com a Platina)"],[(S.spAll?"Cap. ":"Cap. ")+(S.cap||1),"capítulo atual"]];
  k.forEach(([v,l],i)=>{const x=80+(i%2)*470,y=690+Math.floor(i/2)*230;g.fillStyle="#151a33";g.beginPath();g.roundRect(x,y,430,190,28);g.fill();g.strokeStyle="#2a3157";g.lineWidth=3;g.stroke();
   g.font="800 84px Inter, system-ui, sans-serif";g.fillStyle="#fff";g.fillText(v,x+34,y+105);g.font="500 34px Inter, system-ui, sans-serif";g.fillStyle="#c4b8d8";g.fillText(l,x+34,y+158)});
  g.font="500 26px Inter, system-ui, sans-serif";g.fillStyle="#c4b8d8";g.fillText("digsdin.github.io/rota100-gta6 · app de fã, não oficial",80,1270);

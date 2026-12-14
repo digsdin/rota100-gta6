@@ -118,7 +118,8 @@ function render(){
  const visiveis=grupos.reduce((a,g)=>a+g.pts.length,0);
  {let vz=sec.querySelector("#m2vazio");if(!vz){vz=document.createElement("div");vz.id="m2vazio";vz.className="m2vazio";vz.setAttribute("role","status");sec.querySelector(".m2stage").appendChild(vz)}
   vz.hidden=pts.length>0;if(!pts.length)vz.innerHTML=q?`<b>Nada no mapa com “${hx(q)}”.</b><span>Confere a grafia ou limpa a busca.</span>`:S.hideFound&&ocultos?`<b>Você já achou tudo deste filtro. 👏</b><span>Toque em “Mostrar achados” para ver de novo.</span>`:`<b>Nenhum ponto neste filtro.</b><span>Ligue alguma categoria nos chips acima.</span>`}
- sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.spAll?"":" (até o Cap. "+(S.cap||1)+")"}${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
+ const semPos=P().filter(p=>p.x==null&&libera(p)).length;
+ sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.spAll?"":" (até o Cap. "+(S.cap||1)+")"}${semPos?` · ${semPos} ${semPos===1?"item":"itens"} sem posição no mapa (só nas listas)`:""}${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
  const hf=sec.querySelector("#m2hf");hf.setAttribute("aria-pressed",String(!!S.hideFound));hf.querySelector("span.t").textContent=S.hideFound?"Mostrar achados":"Ocultar achados";hf.setAttribute("aria-label",S.hideFound?"Mostrar achados":"Ocultar achados");
  const nx=sec.querySelector("#m2next");
  nx.innerHTML=rota[0]?`<button type="button" data-open="${rota[0].id}">${ic("route")}<span><small>Próximo na rota</small><b>${hx(rota[0].nome)}</b></span></button><button type="button" class="m2go" data-focus="${rota[0].id}" aria-label="Centralizar no próximo item">${ic("locate-fixed")}</button>`:"";
