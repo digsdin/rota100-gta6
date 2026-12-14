@@ -11,7 +11,8 @@ const G=[
  ["descobrir","✨","Descobrir",[["descobrir","✨ Para você"],["guias","📰 Guias"]]],
  ["up","🛠️","Upgrades e treino",[["up","🛠️ Upgrades"]]],
  ["fim","🎬","Finais",[["fim","🎬 Finais"]]],
- ["novidades","🆕","Novidades",[["novidades","🆕 Novidades"]]]
+ ["jornada","📊","Sua jornada",[["jornada","📊 Sua jornada"]]],
+["novidades","🆕","Novidades",[["novidades","🆕 Novidades"]]]
 ];
 const groupOf={};G.forEach(g=>g[3].forEach(([v])=>groupOf[v]=g));
 /* botões originais ficam escondidos: o resto do app continua clicando neles */
