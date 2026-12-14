@@ -62,7 +62,10 @@ let tm;const upd=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(home.classList.cont
 document.addEventListener("change",upd);
 document.addEventListener("click",e=>{if(e.target.closest('nav button[data-v="home"],.g9[data-g="inicio"],#ficha [data-fd],#nextFab'))setTimeout(render,60)});
 const boot=()=>{try{const NEWS=window.R100&&window.R100.news;}catch(x){}
- render();const h=location.hash.slice(1);if(!h||h==="inicio"||h==="home")go("home")};
+ render();const h=location.hash.slice(1);
+ /* ao atualizar a página (F5 / puxar para recarregar), sempre volta ao Início; links diretos para uma aba continuam funcionando */
+ let rec=false;try{rec=(performance.getEntriesByType("navigation")[0]||{}).type==="reload"}catch(x){}
+ if(rec||!h||h==="inicio"||h==="home"){go("home");try{history.replaceState(null,"",location.pathname+location.search+"#home")}catch(x){}window.scrollTo(0,0)}};
 if(document.readyState==="complete")setTimeout(boot,0);else addEventListener("load",()=>setTimeout(boot,0));
 
 const st=document.createElement("style");st.textContent=`
