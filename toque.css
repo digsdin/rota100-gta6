@@ -50,7 +50,7 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 /* Frente 2 (revisão) — links-chip das categorias com 44 px */
 a.cat{display:inline-flex;align-items:center;min-height:44px;padding:0 14px!important;font-size:13px!important}
 .mapCred a{position:relative;padding:6px 0}
-.mapCred a::after{content:"";position:absolute;inset:-8px -4px}
+.mapCred a::after{content:"";position:absolute;inset:-10px -4px}
 
 /* Fechamento fase 1/Parte B — botão do menu lateral 44x44 e título de seção
    sem ficar cortado sob as barras fixas (topbar + barra de capítulo) */
