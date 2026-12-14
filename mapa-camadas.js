@@ -13,8 +13,8 @@ const CAM=new Set(["mt","pk","sc","sj","sa","sf","lj"]),EXT=new Set(["lt","ev","
 R.camadas={CAM,EXT};
 /* % principal: camadas entram com PESO_CAMADAS */
 window.R100Extra=()=>{const L=P.filter(p=>p.camada===1);return[L.filter(R.isDone).length,L.length,PESO_CAMADAS]};
-/* padrão do mapa: cofres e lojas desligados; loot, eventos e veículos desligados (só uma vez, respeita o que a pessoa mudar depois) */
-S.m2=S.m2||{};S.m2.off=S.m2.off||{};if(!S.m2.camIni){["sf","lj","lt","ev","vh"].forEach(c=>S.m2.off[c]=1);S.m2.camIni=1;save()}
+/* padrão do mapa: as 7 camadas ligadas (inclui cofres e lojas); loot, eventos e veículos desligados (só uma vez, respeita o que a pessoa mudar depois) */
+S.m2=S.m2||{};S.m2.off=S.m2.off||{};if(!S.m2.camIni){["lt","ev","vh"].forEach(c=>S.m2.off[c]=1);S.m2.camIni=1;S.m2.camIni2=1;save()}else if(!S.m2.camIni2){delete S.m2.off.sf;delete S.m2.off.lj;S.m2.camIni2=1;save()} /* migração única: cofres/lojas nasceram desligados; agora ligam, e quem desligar depois é respeitado */
 /* camadas extras: carregam sob demanda */
 let extraOk=false,carregando=null;
 R.carregaExtra=()=>{if(extraOk)return Promise.resolve();if(carregando)return carregando;
@@ -31,6 +31,6 @@ const nzz=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
 const spN=window.SPAWNS||{},spK=Object.keys(spN);
 R.spawnsDe=nome=>{const m=nzz(String(nome).replace(/\(\d{4}\)/,""));if(m.length<3)return 0;const re=new RegExp("(^| )"+m.replace(/ /g," ")+"( |$)");return spK.filter(k=>re.test(k)).reduce((a,k)=>a+spN[k],0)};
 R.verSpawns=async nome=>{try{await R.carregaExtra()}catch(x){alert("Sem internet para carregar os pontos de veículos.");return}
- delete S.m2.off.vh;save();const b=document.querySelector('#side nav button[data-v="mapa2"]');if(b)b.click();
- setTimeout(()=>{const q=document.getElementById("m2q");if(q){q.value=String(nome).replace(/\(\d{4}\)/,"").trim();q.dispatchEvent(new Event("input",{bubbles:true}))}},250)};
+ delete S.m2.off.vh;save();const busca=String(nome).replace(/\(\d{4}\)/,"").trim();
+ if(R.m2busca)R.m2busca(busca);else{const b=document.querySelector('#side nav button[data-v="mapa2"]');if(b)b.click()}};
 })();

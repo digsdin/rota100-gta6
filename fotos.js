@@ -19,7 +19,8 @@ async function preencher(slot){
  let src=null,cred="";
  if(minha&&minha.blob){url=URL.createObjectURL(minha.blob);src=url;cred="Seu print · só neste aparelho"}
  else if(app){src=app.src;cred=app.link?`<a href="${hx(app.link)}" target="_blank" rel="noopener">${hx(app.credito)}</a>`:hx(app.credito)}
- if(!src){slot.innerHTML=`<div class="fotoVazia"><span>${ic("image")} Sem foto deste ponto ainda.</span><label class="ghost fotoAdd">${ic("camera")} Adicionar seu print<input type="file" accept="image/*" hidden></label></div>`}
+ const og=(window.FOTOS_OGM||[]).includes(id);
+ if(!src){slot.innerHTML=`<div class="fotoVazia">${og?"":`<span>${ic("image")} Sem foto deste ponto ainda.</span>`}<label class="ghost fotoAdd">${ic("camera")} Adicionar seu print<input type="file" accept="image/*" hidden></label></div>`}
  else{slot.innerHTML=`<figure class="fotoBox ${spoiler?"fbBlur":""}"><img src="${src}" alt="Foto do local do item" loading="lazy">${spoiler?`<button type="button" class="fotoVer">${ic("eye")} Ver foto (pode mostrar o local)</button>`:""}<figcaption>${cred}</figcaption></figure>
   <div class="fotoAcoes">${minha?`<label class="ghost fotoAdd">${ic("camera")} Trocar print<input type="file" accept="image/*" hidden></label><button type="button" class="ghost fotoDel">${ic("trash-2")} Remover print</button>`:`<label class="ghost fotoAdd">${ic("camera")} Usar meu print<input type="file" accept="image/*" hidden></label>`}</div>`}
  const v=slot.querySelector(".fotoVer");if(v)v.onclick=()=>{slot.querySelector(".fotoBox").classList.remove("fbBlur");v.remove()};

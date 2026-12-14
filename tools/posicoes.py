@@ -2,7 +2,9 @@
 Só entra como "exata" o que tem casamento exato e único E foi aprovado na conferência (fora de SEGURAR).
 tools/revisao.json (saída da ferramenta de revisão) acrescenta provável/ambíguo aceitos por uma pessoa.
 Uso: python tools/posicoes.py"""
-import json,pathlib
+import json,pathlib,sys
+sys.path.insert(0,str(pathlib.Path(__file__).parent))
+from bump import gravar
 R=pathlib.Path(__file__).resolve().parent.parent
 C=json.loads((R/"tools/casamento.json").read_text())["itens"]
 SEGURAR={"t64"}  # conferência visual: 12 unidades mar adentro, aguarda revisão humana
@@ -23,4 +25,4 @@ js=("/* Posições por item: [x, y, fonte, confiança, id na fonte]. Gerado por 
  if(p.ex){p.pf="gtadb";p.pc="aproximada";return}
  if(p.x!=null){p.pf="bairro";p.pc="regiao"}});
  const R=window.R100;if(R)R.selo=p=>p.pc==="exata"?["exata","✅ Posição exata"]:p.pc==="aproximada"?["aprox","🟠 Posição aproximada"]:p.pc==="regiao"?["regiao","🟡 Região aproximada"]:null})();\n""")
-(R/"dados/posicoes.js").write_text(js);print("exatas",sum(1 for v in out.values() if v[3]=="exata"),"prováveis",sum(1 for v in out.values() if v[3]!="exata"))
+gravar("dados/posicoes.js",js);print("exatas",sum(1 for v in out.values() if v[3]=="exata"),"prováveis",sum(1 for v in out.values() if v[3]!="exata"))

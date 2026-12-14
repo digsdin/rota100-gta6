@@ -5,6 +5,8 @@
 Itens da fonte já casados com um item nosso não viram ponto novo (sem contar duas vezes).
 Uso: python tools/camadas.py /caminho/clone/gta6"""
 import json,sys,pathlib,math
+sys.path.insert(0,str(pathlib.Path(__file__).parent))
+from bump import gravar
 from collections import Counter
 from PIL import Image
 R=pathlib.Path(__file__).resolve().parent.parent;F=pathlib.Path(sys.argv[1]);D=F/"public/data"
@@ -33,7 +35,7 @@ def gera(mapa,arq,com_foto):
         b,cap=perto(x,y);pid="o_"+l["id"]
         f=foto(l.get("screenshot"),pid) if com_foto else 0
         out.append([pid,c,l.get("name") or "",x,y,cap,b,(l.get("description") or "")[:160],f])
-    (R/arq).write_text("/* Gerado por tools/camadas.py — Open GTA 6 Map (fbritoferreira), CC BY 4.0: posições convertidas para o nosso mapa; capítulo = capítulo do bairro mais próximo. */\nwindow.CAMADAS"+("_EXTRA" if "extra" in arq else "")+"="+json.dumps(out,ensure_ascii=False,separators=(",",":"))+";\n")
+    gravar(arq,"/* Gerado por tools/camadas.py — Open GTA 6 Map (fbritoferreira), CC BY 4.0: posições convertidas para o nosso mapa; capítulo = capítulo do bairro mais próximo. */\nwindow.CAMADAS"+("_EXTRA" if "extra" in arq else "")+"="+json.dumps(out,ensure_ascii=False,separators=(",",":"))+";\n")
     return out
 a=gera(K,"dados/camadas.js",True);b=gera(X,"dados/camadas-extra.js",False)
 import unicodedata,re as _re
@@ -46,5 +48,5 @@ for k,v in I.items():
     if v["status"]=="exato":n+=foto(ix.get(v["ogm_id"],{}).get("screenshot"),k)
 for f in FOT.iterdir():
     if f.name not in feitas:f.unlink()
-(R/"dados/fotos-ogm.js").write_text("/* Itens com foto do Open GTA 6 Map em fotos/ogm/<id>.webp (print do jogo © Rockstar Games). Gerado por tools/camadas.py */\nwindow.FOTOS_OGM="+json.dumps(sorted(x[:-5] for x in feitas),separators=(",",":"))+";\n")
+gravar("dados/fotos-ogm.js","/* Itens com foto do Open GTA 6 Map em fotos/ogm/<id>.webp (print do jogo © Rockstar Games). Gerado por tools/camadas.py */\nwindow.FOTOS_OGM="+json.dumps(sorted(x[:-5] for x in feitas),separators=(",",":"))+";\n")
 print("camadas",len(a),Counter(x[1] for x in a),"extra",len(b),"fotos",len(feitas),"(itens nossos",n,")")

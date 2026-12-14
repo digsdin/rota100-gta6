@@ -17,7 +17,7 @@ function sequencia(){const D=new Set(S.dias||[]);let atual=0,d=new Date();const 
 /* ===== números (sempre com escopo dito na tela) ===== */
 function numeros(){const CHS=(typeof CH!=="undefined"?CH:[]).map(c=>String(c.m||"").split("|"));
  const caps=CHS.map((L,ci)=>[ci+1,L.filter((_,i)=>S.m&&S.m[ci+"-"+i]).length,L.length]);
- const lib=p=>S.spAll||(+p.cap||1)<=(+S.cap||1);const vis=P().filter(lib);
+ const lib=p=>S.spAll||(+p.cap||1)<=(+S.cap||1);const vis=P().filter(p=>p.camada!==2&&lib(p)); /* opcionais fora dos contadores */
  const cat={};vis.forEach(p=>{const k=p.cat;cat[k]=cat[k]||[0,0];cat[k][1]++;if(R.isDone(p))cat[k][0]++});
  const perd=P().filter(p=>p.perdivel);const salvos=perd.filter(R.isDone).length;
  return{caps,cat,vis,perd:[salvos,perd.length],seq:sequencia(),trof:[Object.values(S.tr||{}).filter(Boolean).length,(R.trList||[]).length],pct:(document.getElementById("pct")||{}).textContent||"0%"}}

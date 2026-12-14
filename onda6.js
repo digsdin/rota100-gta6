@@ -15,7 +15,7 @@ function render(){
  const nome=(S.onb&&S.onb.name||"").trim(),cap=+S.cap||1;
  const pct=(document.getElementById("pct")||{}).textContent||"0%",pn=parseFloat(pct)||0;
  let mt=0,md=0;const chs=(typeof CH!=="undefined"?CH:[]).map((c,i)=>{const ms=c.m.split("|"),d=ms.filter((_,j)=>S.m[i+"-"+j]).length;mt+=ms.length;md+=d;return{n:c.n,t:ms.length,d}});
- const done=P.filter(R.isDone).length;
+ const PP=P.filter(p=>p.camada!==2),done=PP.filter(R.isDone).length,cam=P.filter(p=>p.camada===1),camD=cam.filter(R.isDone).length,opc=P.filter(p=>p.camada===2);
  const miss=+(((document.getElementById("missBtn")||{}).textContent||"").match(/\d+/)||[0])[0];
  const st=(typeof IS!=="undefined"&&IS[S.ic||0])||null,stN=typeof IS!=="undefined"?IS.length:0,stD=typeof IS!=="undefined"?IS.filter((_,j)=>S.i[j]).length:0;
  const nx=[...document.querySelectorAll("#ordem input[data-t]")].find(i=>!i.checked);
@@ -31,7 +31,7 @@ function render(){
  <div class="card h6hero">
   <svg class="h6ring" viewBox="0 0 100 100" role="img" aria-label="${hx(pct)} do 100%"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" stroke-dasharray="${R0}" stroke-dashoffset="${R0*(1-Math.min(100,pn)/100)}"/><text x="50" y="57">${hx(pct)}</text></svg>
   <div class="h6hi"><div class="h6k">Hoje · ${cap>=6?"depois da história":"Capítulo "+cap}</div><h2>${nome?"Bora, "+hx(nome)+"!":"Sua sessão de hoje"}</h2>
-  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span title="Todos os itens do app, de todos os capítulos, incluindo as camadas do mapa"><b>${done}</b>/${P.length} itens no app</span></div></div>
+  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span title="Todos os itens do app, de todos os capítulos, incluindo as camadas do mapa; Loot, Eventos e Veículos são opcionais e ficam fora"><b>${done}</b>/${PP.length} itens no app</span></div><p class="mut" style="margin:8px 0 0">Como o % é calculado: 85% é o 100% do jogo (Checklist) e <b>15% são as camadas do mapa</b> (${camD}/${cam.length} pontos: meteoritos, pacotes, SCOOP, saltos, arte de rua, cofres e lojas). Loot, Eventos e Veículos são opcionais e não contam${opc.length?` (${opc.filter(R.isDone).length}/${opc.length} marcados)`:""}.</p></div>
  </div>
  ${miss?`<button type="button" class="h6warn" data-h6="miss">⚠ <b>${miss} ${miss===1?"item some":"itens somem"}</b> no fim do capítulo ${cap}. Ver quais →</button>`:""}
  <div class="h6two">

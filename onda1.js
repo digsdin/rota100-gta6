@@ -5,7 +5,7 @@ const nz=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replac
 
 /* ---------- 1. Progresso único: o mesmo item em abas diferentes vira um só ---------- */
 const GEN=new Set(["","1","2","3"]);
-const groups={};PTS.forEach(p=>{const k=nz(p.nome);if(k.length<5||GEN.has(k)||/^#?\d+$/.test(k))return;(groups[k]=groups[k]||[]).push(p)});
+const groups={};PTS.forEach(p=>{if(p.camada)return; /* camadas: nomes genéricos repetidos (ex.: "Meteorite Fragment" x211) — cada ponto conta só por si */const k=nz(p.nome);if(k.length<5||GEN.has(k)||/^#?\d+$/.test(k))return;(groups[k]=groups[k]||[]).push(p)});
 /* cartas citadas no Tudo em ordem ("Carta da Vicki") = a carta do Banco de dados */
 const core=t=>nz(t).replace(/\b\d+\b/g," ").replace(/\b(perdivel|carta|cartas|da|do|de)\b/g," ").replace(/\s+/g," ").trim();
 PTS.filter(p=>p.cat==="tk").forEach(t=>{const ct=" "+core(t.nome)+" ";PTS.filter(c=>c.cat==="cd").forEach(c=>{const cc=core(c.nome).split(" (")[0];if(cc.length>=4&&ct.includes(" "+cc+" ")){const k="tk:"+t.id;(groups[k]=groups[k]||[t]).push(c)}})});

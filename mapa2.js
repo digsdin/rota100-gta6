@@ -27,7 +27,7 @@ sec.innerHTML=`
 <div class="m2next" id="m2next"></div>
 <div class="m2sheet" id="m2sheet" hidden role="dialog" aria-modal="false" aria-labelledby="m2shT"></div>
 <button type="button" class="m2credBtn" id="m2credBtn" aria-expanded="false" aria-controls="m2credBox">ⓘ Créditos e mais</button>
-<div class="m2credBox" id="m2credBox" hidden><p class="mut">Mapa: YANIS v18 · GTADB.ORG (CC BY 4.0), cores alteradas. Posições exatas: Open GTA 6 Map (fbritoferreira), CC BY 4.0, convertidas para este mapa.</p><p class="mut m2leg"><span class="lg ex"></span> posição exata · <span class="lg ap"></span> aproximada · <span class="lg rg"></span> região (centro do bairro)</p><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (dados de posição)</a><a href="https://map.gtadb.org" target="_blank" rel="noopener">Mapa da comunidade (GTADB.ORG)</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença CC BY 4.0</a><a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Abrir no Map Genie (site externo)</a><button type="button" id="m2old">Lista antiga e notas</button></div>`;
+<div class="m2credBox" id="m2credBox" hidden><p class="mut">Mapa: YANIS v18 · GTADB.ORG (CC BY 4.0), cores alteradas. Posições exatas: Open GTA 6 Map (fbritoferreira), CC BY 4.0, convertidas para este mapa.</p><p class="mut m2leg"><span class="lg ex"></span> posição exata · <span class="lg ap"></span> aproximada · <span class="lg rg"></span> região (centro do bairro, halo tracejado: posição incerta, pode cair perto da costa)</p><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (dados de posição)</a><a href="https://map.gtadb.org" target="_blank" rel="noopener">Mapa da comunidade (GTADB.ORG)</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença CC BY 4.0</a><a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Abrir no Map Genie (site externo)</a><button type="button" id="m2old">Lista antiga e notas</button></div>`;
 main.appendChild(sec);
 const nb=document.createElement("button");nb.dataset.v="mapa2";nb.textContent="🗺️ Mapa";{const mgB=nav.querySelector('button[data-v="mgenie"]');if(mgB)mgB.parentNode.insertBefore(nb,mgB);else nav.appendChild(nb)}
 /* o Map Genie embutido sai do menu (continua como link externo) */
@@ -96,6 +96,7 @@ function render(){
   const a=document.createElementNS(NS,"g");a.setAttribute("class","m2g");a.dataset.g=i;a.setAttribute("tabindex","0");a.setAttribute("role","button");
   if(g.pts.length===1){const p=g.pts[0],d=R.isDone(p),pr=perdivelAgora(p);
    a.setAttribute("aria-label",`${(R.CATS[p.cat]||["",""])[1]}: ${p.nome}${d?" (encontrado)":""}${pr?" — perdível":""}`);
+   if(!p.pc||p.pc==="regiao"){const h=document.createElementNS(NS,"circle");h.setAttribute("cx",p.x);h.setAttribute("cy",p.y);h.setAttribute("r",15*u);h.setAttribute("class","m2regiao");h.setAttribute("stroke-width",2*u);h.setAttribute("stroke-dasharray",`${4*u} ${3*u}`);a.appendChild(h)} /* região: halo tracejado = incerteza, pode cair perto da costa/na água */
    if(pr){const h=document.createElementNS(NS,"circle");h.setAttribute("cx",p.x);h.setAttribute("cy",p.y);h.setAttribute("r",14*u);h.setAttribute("class","m2perd");h.setAttribute("stroke-width",3*u);a.appendChild(h)}
    const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",(p.pc==="exata"?9:p.ex||p.aj?8:7)*u);
    /* selo no mapa: exata = contorno branco cheio; aproximada = contorno tracejado; região = sem contorno */
@@ -149,6 +150,8 @@ const foco=(x,y,w)=>{if(svg._mz)svg._mz.focus(x,y,w)};
 /* abrir o mapa centralizado num ponto (usado pelo botão "ver no mapa" das listas) */
 function abrirNoMapa(p){nb.click();setTimeout(()=>{if(p&&p.x!=null){foco(p.x,p.y,140);setTimeout(()=>{draw()},60)}},120)}
 R.abrirNoMapa=abrirNoMapa;
+/* buscar no mapa já enquadrando os resultados (usado pela Garagem) */
+R.m2busca=nome=>{nb.click();setTimeout(()=>{const qi=sec.querySelector("#m2q");if(qi){qi.value=nome;qx()}q=nz(nome.trim());chips();draw();setTimeout(()=>{enquadrar();draw()},80)},150)};
 /* os botões 📍 das listas abrem o nosso mapa no lugar do item (antes abriam a prévia do Map Genie) */
 document.addEventListener("click",e=>{const b=e.target.closest(".mgpin");if(!b)return;e.stopImmediatePropagation();e.preventDefault();
  const row=b.closest(".crow,label,.pr,.egg,li")||b.parentElement;const inp=row&&row.querySelector("input[type=checkbox]");
@@ -205,6 +208,7 @@ const css=document.createElement("style");css.textContent=`
 .m2cl{fill:#ff2e88;stroke:#0d1021}.m2cl.ok{fill:#4b4766}.m2cl.pr{stroke:#ff5a7a}
 .m2n{fill:#fff;font-family:Inter,sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .m2perd{fill:none;stroke:#ff5a7a}
+.m2regiao{fill:none;stroke:#ffd35a;opacity:.85;pointer-events:none}
 .m2nextRing{fill:none;stroke:#22d3ee;pointer-events:none;animation:m2pulse 1.6s ease-in-out infinite}
 .m2me{fill:#fff;stroke:#22d3ee}
 @keyframes m2pulse{50%{opacity:.35}}

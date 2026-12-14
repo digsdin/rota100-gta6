@@ -177,8 +177,8 @@ async function comFoto(p,el){
  if(!(p.id in cache)){cache[p.id]=null;try{const r=await fetch(`${SB}/rest/v1/fotos_comunidade?select=arquivo,credito&aprovada=eq.true&ponto_id=eq.${encodeURIComponent(p.id)}&limit=1`,{headers:{apikey:KEY}});const j=r.ok?await r.json():[];cache[p.id]=j[0]||null}catch(e){}}
  const f=cache[p.id];if(!el.isConnected)return;const meu=await statusEnvio(p);
  if(!f){const og=(window.FOTOS_OGM||[]).includes(p.id);
-  if(og){el.innerHTML=(meu||"")+`<figure class="fcCom"><img loading="lazy" decoding="async" width="480" height="270" alt="Print do jogo mostrando o local: ${hx(p.nome)}" src="fotos/ogm/${encodeURIComponent(p.id)}.webp" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 Foto: Open GTA 6 Map · imagem do jogo © Rockstar Games · toque para revelar</figcaption></figure>`;el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur");return}
-  el.innerHTML=(meu||"")+(meu?"":`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`);return}
+  if(og){el.innerHTML=(meu||"")+`<figure class="fcCom"><img loading="lazy" decoding="async" width="480" height="270" alt="Print do jogo mostrando o local: ${hx(p.nome)}" src="fotos/ogm/${encodeURIComponent(p.id)}.webp" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 Foto: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a> · print do jogo © Rockstar Games · redimensionada · toque para revelar</figcaption></figure>`;el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur");return}
+  el.innerHTML=(meu||"");return}
  el.innerHTML=`<figure class="fcCom"><img loading="lazy" decoding="async" alt="Print da comunidade: ${hx(p.nome)}" src="${SB}/storage/v1/object/public/fotos/${encodeURI(f.arquivo)}" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 ${hx(f.credito)} · toque para revelar</figcaption></figure>`;
  el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur")}
 const dE=document.createElement("dialog");dE.className="mgGuia";dE.id="envDlg";dE.setAttribute("aria-labelledby","envT");main.appendChild(dE);
@@ -307,7 +307,7 @@ const raro=n=>{const k=nz(n.replace(/\(\d{4}\)/,""));return RAROS.find(r=>nz(r[0
 R.garagem=V;
 const sec=document.createElement("section");sec.className="view";sec.id="garagem";sec.setAttribute("aria-label","Garagem");
 sec.innerHTML=`<h2>🚗 Garagem</h2><p class="sub">Catálogo para marcar os veículos que você já tem. <b>É um contador separado</b>: não entra no % do 100%, mas fica salvo no backup e na sincronia.</p>
-<div class="card gAv">⚠ <b>Catálogo incompleto em preço e local.</b> Só os carros raros (⭐) têm onde encontrar, vindo do nosso guia. Para os outros ainda não achamos fonte aberta de preço e local, então não mostramos nada inventado.</div>
+<div class="card gAv">📍 <b>Onde aparece:</b> modelos com o botão “pontos onde aparece” abrem o nosso mapa já enquadrado nos locais conhecidos (camada Veículos, fonte aberta). Os raros (⭐) têm também o local do nosso guia. <b>Preço</b> ainda sem fonte aberta para a maioria, então não mostramos nada inventado.</div>
 <div class="card"><label class="m2search"><span class="sr">Buscar veículo</span><input id="gq" type="search" placeholder="Buscar veículo" autocomplete="off"></label>
 <div class="gCh" id="gch" role="group" aria-label="Filtrar por classe"></div><small id="gcnt" aria-live="polite"></small></div>
 <div id="glist"></div><small class="mgCr">Lista de modelos adaptada de <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-SA 4.0). Preço e local só aparecem quando há fonte aberta; os raros vêm do nosso guia de carros raros.</small>`;

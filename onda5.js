@@ -14,8 +14,8 @@ if(q.has("overlay")){
  const draw=()=>{const nx=[...document.querySelectorAll("#ordem input[data-t]")].find(i=>!i.checked&&(+((i.closest(".chap")||{}).dataset||{}).cap||0)<=99);
   const nome=nx?((nx.closest("label").querySelector("b")||{}).textContent||""):"";
   const pct=(document.getElementById("pct")||{}).textContent||"0%";
-  const done=P.filter(R.isDone).length;
-  box.innerHTML=`<div class="op">${hx(pct)}</div><div class="ot"><b>ROTA 100% · GTA VI</b><span>${done} de ${P.length} itens · Cap. ${+S.cap>=6?"final":S.cap||1}</span>${nome?`<span class="on">Próximo: ${hx(nome)}</span>`:""}</div>`};
+  const PP=P.filter(p=>p.camada!==2),done=PP.filter(R.isDone).length;
+  box.innerHTML=`<div class="op">${hx(pct)}</div><div class="ot"><b>ROTA 100% · GTA VI</b><span>${done} de ${PP.length} itens · Cap. ${+S.cap>=6?"final":S.cap||1}</span>${nome?`<span class="on">Próximo: ${hx(nome)}</span>`:""}</div>`};
  setTimeout(draw,400);pull();setInterval(pull,30000);
  const st=document.createElement("style");st.textContent=`
  html,body.ovl{background:transparent!important}
