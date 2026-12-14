@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Revisão de posições · Rota 100% (interno)</title>
+<style>
+:root{--bg:#0d1021;--c:#151a33;--ln:#2a3157;--pk:#ff2e88;--or:#ff8a3d;--ok:#22c55e;--no:#ef4444}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:#eee}
+header{position:sticky;top:0;z-index:5;background:#0d1021f2;border-bottom:1px solid var(--ln);padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,label.b{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--ln);background:var(--c);color:#eee;padding:0 12px;font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.ok{background:#14532d;border-color:var(--ok)}.no{background:#4c1010;border-color:var(--no)}.bz{background:#3b2f0b;border-color:#ffd35a}
+main{padding:12px;max-width:1100px;margin:auto}.it{background:var(--c);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:0 0 12px}
+.it.feito{opacity:.55}.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.cd{border:1px solid var(--ln);border-radius:12px;padding:8px}.cd.sel{border-color:var(--ok);box-shadow:0 0 0 2px #22c55e55}.cd img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+small{opacity:.8}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mini{width:100%;aspect-ratio:1;max-width:220px;background:#0b2238;border-radius:8px}
+.aviso{background:#3b2f0b;border:1px solid #ffd35a88;border-radius:10px;padding:8px;margin:8px 0}
+</style></head><body>
+<header><b>Revisão de posições</b><small id="cnt"></small>
+<select id="fSt" aria-label="Filtrar por status"><option value="">Todos</option><option value="provavel">Prováveis</option><option value="ambiguo">Ambíguos</option></select>
+<select id="fCat" aria-label="Filtrar por categoria"></select>
+<label class="b"><input type="checkbox" id="fPend" checked> só pendentes</label>
+<button id="lote">Aceitar cartas prováveis em lote (amostra)</button>
+<button id="exp" class="ok">Exportar revisao.json</button><label class="b">Importar <input type="file" id="imp" accept=".json" hidden></label></header>
+<main><p class="aviso">Ferramenta interna, fora do app. Compare o nosso item com o candidato do <b>Open GTA 6 Map</b> (dados CC BY 4.0; as fotos são só para conferência aqui e <b>não</b> vão para o app). Regras: <b>Flamingos só com foto conferida</b>, nunca por proximidade. Ambíguo sem certeza = <b>“Fica bairro”</b>. O resultado é salvo neste navegador; exporte e coloque em <code>tools/revisao.json</code>, depois rode <code>python tools/posicoes.py</code>.</p><div id="lista"></div></main>
+<script>
+const OGM="https://fbritoferreira.github.io/gta6/";
+let D=[],R={};try{R=JSON.parse(localStorage.getItem("r100rev")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("r100rev",JSON.stringify(R))}catch(e){}};
+const hx=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("revisao-dados.json").then(r=>r.json()).then(j=>{D=j;const cs=[...new Set(D.map(d=>d.cat))].sort();fCat.innerHTML='<option value="">Todas as categorias</option>'+cs.map(c=>`<option value="${c}">${c} · ${hx(D.find(d=>d.cat===c).catNome)}</option>`).join("");draw()});
+function mini(o,c){const s=(x,y,f,st)=>x==null?"":`<circle cx="${x}" cy="${y}" r="9" fill="${f}" stroke="${st}" stroke-width="3"/>`;
+ const xs=[o.atual[0],c.xy[0]].filter(v=>v!=null),ys=[o.atual[1],c.xy[1]].filter(v=>v!=null);const cx=xs.reduce((a,b)=>a+b,0)/xs.length,cy=ys.reduce((a,b)=>a+b,0)/ys.length,w=Math.max(120,Math.abs(xs[0]-(xs[1]??xs[0]))*2.5,Math.abs(ys[0]-(ys[1]??ys[0]))*2.5);
+ return `<svg class="mini" viewBox="${cx-w/2} ${cy-w/2} ${w} ${w}"><image href="../mapa/leonida.webp" x="0" y="0" width="1000" height="1000"/>${s(o.atual[0],o.atual[1],"#ffd35a","#000")}${s(c.xy[0],c.xy[1],"#22c55e","#fff")}</svg><small>🟡 nossa posição atual · 🟢 candidato</small>`}
+function draw(){const st=fSt.value,cat=fCat.value,pend=fPend.checked;const L=D.filter(d=>(!st||d.status===st)&&(!cat||d.cat===cat)&&(!pend||!R[d.id]));
+ const feitos=Object.keys(R).length;cnt.textContent=`${feitos}/${D.length} decididos · mostrando ${Math.min(L.length,40)} de ${L.length}`;
+ lista.innerHTML=L.slice(0,40).map(o=>{const r=R[o.id];return `<section class="it ${r?"feito":""}" data-id="${o.id}"><div class="top"><div><b>${hx(o.nome)}</b><br><small>${hx(o.catNome)} · ${hx(o.bairro||"sem bairro")} · ${o.status} · score ${o.score??"-"} · ${hx((o.motivo||[]).join(", "))}</small></div><small>${r?"Decidido: "+r.decisao+(r.conferido_foto?" (foto conferida)":""):""}</small></div>
+ <div class="cands">${o.cands.map((c,i)=>`<div class="cd ${r&&r.ogm_id===c.id?"sel":""}"><img loading="lazy" alt="Print do candidato ${hx(c.nome)} no Open GTA 6 Map" src="${c.shot?OGM+hx(c.shot):""}"><b>${i===0?"⭐ ":""}${hx(c.nome)}</b><br><small>${hx(c.tipo||"")} · ${hx(c.area||"")} · ${hx(c.conf||"")}</small><p><small>${hx(c.desc)}</small></p>${mini(o,c)}
+  <div class="acts"><button class="ok" data-a="aceito" data-c="${c.id}">Aceitar este</button>${o.cat==="fl"||true?`<label class="b"><input type="checkbox" data-foto="${c.id}"> conferi a foto</label>`:""}</div></div>`).join("")}</div>
+ <div class="acts"><button class="bz" data-a="bairro">Fica bairro (sem chute)</button><button class="no" data-a="recusado">Recusar todos</button>${r?`<button data-a="desfazer">Desfazer</button>`:""}</div></section>`}).join("")||"<p>Nada pendente neste filtro. 👏</p>"}
+lista.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const s=b.closest("[data-id]"),id=s.dataset.id,o=D.find(d=>d.id===id),a=b.dataset.a;
+ if(a==="desfazer"){delete R[id];sv();draw();return}
+ if(a==="aceito"){const c=o.cands.find(c=>c.id===b.dataset.c),foto=!!s.querySelector(`[data-foto="${c.id}"]`)?.checked;
+  if(o.cat==="fl"&&!foto){alert("Flamingo só pode ser aceito com a foto conferida. Marque “conferi a foto”.");return}
+  R[id]={decisao:"aceito",ogm_id:c.id,x_app:c.xy[0],y_app:c.xy[1],conferido_foto:foto,status_origem:o.status,em:new Date().toISOString()}}
+ else R[id]={decisao:a,status_origem:o.status,em:new Date().toISOString()};sv();draw()});
+[fSt,fCat,fPend].forEach(e=>e.onchange=draw);
+lote.onclick=()=>{const L=D.filter(d=>d.cat==="cd"&&d.status==="provavel"&&!R[d.id]&&d.cands[0]);if(!L.length)return alert("Nenhuma carta provável pendente.");
+ const am=L.slice().sort(()=>Math.random()-.5).slice(0,Math.min(10,L.length));
+ if(!confirm(`Antes de aceitar ${L.length} cartas em lote, confira esta amostra de ${am.length} (abre filtrada). Aceitar em lote agora?\n\n`+am.map(d=>"• "+d.nome+" → "+d.cands[0].nome).join("\n")))return;
+ L.forEach(o=>{const c=o.cands[0];R[o.id]={decisao:"aceito",ogm_id:c.id,x_app:c.xy[0],y_app:c.xy[1],conferido_foto:false,lote:true,status_origem:o.status,em:new Date().toISOString()}});sv();draw()};
+exp.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(R,null,1)],{type:"application/json"}));a.download="revisao.json";a.click()};
+imp.onchange=async()=>{const f=imp.files[0];if(!f)return;try{const j=JSON.parse(await f.text());Object.assign(R,j);sv();draw()}catch(e){alert("Arquivo inválido.")}};
+</script></body></html>
