@@ -71,3 +71,5 @@ html{scroll-padding-top:132px}
 .trF{display:block;color:#ffd35a;font-size:12px}.gAv{border-color:#ffd35a66;font-size:14px}
 .fcNo{font-size:13px;opacity:.85;margin:6px 0}.envF{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:10px 0}.envF input{min-height:44px}
 .envPv{max-width:100%;max-height:220px;border-radius:10px;margin:6px 0}
+.hBus{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 10px;padding:0 14px;border-radius:14px;border:1px solid #2a3157;background:#151a33;color:inherit;font-size:15px;text-align:left;cursor:pointer}
+.hBus span{opacity:.8}

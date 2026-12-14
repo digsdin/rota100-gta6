@@ -114,7 +114,7 @@ function ficha(p,forceLvl){const c=CATS[p.cat]||["📍",""],done=isDone(p),mg=MG
 const byId=id=>PTS.find(p=>p.id===id);
 const limpaHash=()=>{if(location.hash.startsWith("#item="))try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}};
 fi.addEventListener("click",e=>{const p=byId(fi.dataset.pid);if(e.target===fi||e.target.closest("[data-fx]")){fi.classList.remove("on");limpaHash();return}
- if(e.target.closest("[data-fs]")){const url=location.origin+location.pathname+"#item="+encodeURIComponent(p.id);
+ if(e.target.closest("[data-fs]")){const url=new URL("i/"+encodeURIComponent(p.id)+".html",location.href).href; /* página do item com meta tags próprias; abre o app na ficha */
   const txt=`📍 ${p.nome} — Rota 100%, guia de rota sem spoiler`;
   const btn=e.target.closest("[data-fs]");
   if(navigator.share){navigator.share({title:"Rota 100%",text:txt,url}).catch(()=>{})}

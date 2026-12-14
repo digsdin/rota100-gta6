@@ -147,7 +147,8 @@ function rota(){const r=document.getElementById("rota");if(!r||!r.classList.cont
 /* Hoje: próxima missão */
 const FA="App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two.";R.avisoFa=FA;
 function hoje(){const h=document.getElementById("home");if(!h||!h.classList.contains("on"))return;
- if(!h.querySelector("#hFa")){const a=document.createElement("p");a.id="hFa";a.className="fanW";a.textContent="ℹ️ "+FA;h.prepend(a)}
+ if(!h.querySelector("#hBus")){const b=document.createElement("button");b.type="button";b.id="hBus";b.className="hBus";b.innerHTML='🔍 <span>Buscar no app: item, missão, bairro…</span>';b.onclick=()=>R.abrirBusca&&R.abrirBusca();h.prepend(b)}
+ if(!h.querySelector("#hFa")){const a=document.createElement("p");a.id="hFa";a.className="fanW";a.textContent="ℹ️ "+FA;h.querySelector("#hBus").after(a)}
  if(h.querySelector("#hMis"))return;const na=nextAny();if(!na)return;
  const d=document.createElement("div");d.className="card";d.id="hMis";
  d.innerHTML=`<b>📖 Próxima missão: ${hx(CHS[na[0]][na[1]])}</b><small>${hx(CH[na[0]].n)}</small><button type="button" class="ghost">Ver guia antes de começar</button>`;
@@ -194,6 +195,14 @@ if(fi)new MutationObserver(()=>ficha()).observe(fi,{childList:true,subtree:true,
 new MutationObserver(()=>{rota();hoje()}).observe(main,{attributes:true,subtree:true,attributeFilter:["class"]});
 {const r=document.getElementById("rota");if(r)new MutationObserver(()=>{clearTimeout(rota.t);rota.t=setTimeout(rota,30)}).observe(r,{childList:true,subtree:true})}
 window.addEventListener("load",()=>{const h=document.getElementById("home");if(h)new MutationObserver(()=>hoje()).observe(h,{childList:true});hoje()});
+
+/* ===== changelog: ao abrir uma versão nova, mostra o que mudou desde a última vista (a partir das Novidades) ===== */
+addEventListener("load",()=>setTimeout(()=>{const N=R.newsAll||[],v=R.versao;if(!v||!N.length)return;const vis=S.verVista;S.verVista=v;save();
+ if(!vis||vis===v)return;const num=t=>{const m=String(t).match(/v0\.(\d+)\.0/);return m?+m[1]:0},de=num("v"+vis.replace(/^v/,"")),novos=N.filter(n=>num(n[1])>de);if(!novos.length)return;
+ const d=document.createElement("dialog");d.className="mgGuia";d.setAttribute("aria-labelledby","clT");
+ d.innerHTML=`<div class="mgH"><h3 id="clT">🆕 O que mudou</h3><button type="button" class="ghost" data-cx aria-label="Fechar">✕</button></div>${novos.slice(0,4).map(n=>`<h4>${hx(n[1])}</h4><ul>${n[2].map(i=>`<li>${hx(i)}</li>`).join("")}</ul>`).join("")}<div class="fact"><button type="button" class="go" data-cx>Entendi</button><button type="button" class="ghost" data-call>Ver todas as novidades</button></div>`;
+ main.appendChild(d);d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-cx]"))d.close();if(e.target.closest("[data-call]")){d.close();const b=document.querySelector('#side nav button[data-v="novidades"]');if(b)b.click()}});
+ if(!document.querySelector("#onb.on"))d.showModal()},1500));
 
 /* ===== capítulo futuro com spoilers desligados: confirmar antes de revelar ===== */
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ch]");if(!t||t.tagName==="INPUT"||!/^\d+$/.test(t.dataset.ch))return;
@@ -254,7 +263,7 @@ main.appendChild(sec);
 let fc="";
 function gdraw(){S.gar=S.gar||{};const q=nz(document.getElementById("gq").value);
  document.getElementById("gch").innerHTML=[["","Todas"],...Object.keys(VD).map(c=>[c,CL[c]])].map(([c,l])=>`<button type="button" class="chip ${fc===c?"on":""}" data-gc="${c}" aria-pressed="${fc===c}">${l}</button>`).join("");
- const L=V.filter(v=>(!fc||v.c===fc)&&(!q||nz(v.n).includes(q)));const tem=V.filter(v=>S.gar[v.k]).length;
+ const L=V.filter(v=>(!fc||v.c===fc)&&(!q||casa(q,v.n)));const tem=V.filter(v=>S.gar[v.k]).length;
  document.getElementById("gcnt").textContent=`Tenho ${tem} de ${V.length} modelos (contador da Garagem) · ${L.length} na lista`;
  document.getElementById("glist").innerHTML=L.length?L.map(v=>{const r=raro(v.n);return `<label class="ms tl ${S.gar[v.k]?"d":""}"><input type="checkbox" data-gk="${hx(v.k)}" ${S.gar[v.k]?"checked":""}><span><b>${hx(v.n)}</b><small>${CL[v.c]}${r?` · ⭐ raro: ${hx(r[1])}, ${hx(r[2])}`:" · preço e local: sem fonte ainda"}</small></span></label>`}).join(""):`<p class="sub">Nenhum veículo com esse nome. Confira a grafia ou tire o filtro de classe.</p>`}
 sec.addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(b){fc=b.dataset.gc;gdraw()}});

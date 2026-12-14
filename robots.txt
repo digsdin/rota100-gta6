@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://digsdin.github.io/rota100-gta6/sitemap.xml

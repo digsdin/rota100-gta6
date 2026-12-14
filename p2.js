@@ -34,7 +34,7 @@ function search(q){if(!IDX||IDX.length<PTS.length+EGGS.length)mkIDX();
 }
 const sw=document.createElement("div");sw.id="srch";sw.innerHTML=`<div class="sw" role="dialog" aria-modal="true" aria-label="Buscar"><div style="display:flex;gap:8px"><input id="sQ" class="dbq" style="margin:0" placeholder='Busque do seu jeito: "cachorro de óculos de jet ski"' autocomplete="off"><button class="ghost" id="sX">✕</button></div><div class="mut" style="font-size:12px;margin-top:6px">Entende sinônimos e erros de digitação. Respeita o capítulo escolhido.</div><div class="rs" id="sR"></div></div>`;document.body.appendChild(sw);
 const sQ=sw.querySelector("#sQ"),sR=sw.querySelector("#sR");
-const openS=()=>{sw.classList.add("on");sQ.focus();sQ.select()},closeS=()=>sw.classList.remove("on");
+const openS=()=>{sw.classList.add("on");sQ.focus();sQ.select()};R.abrirBusca=openS;const _x=0,closeS=()=>sw.classList.remove("on");
 sw.querySelector("#sX").onclick=closeS;sw.addEventListener("click",e=>{if(e.target===sw)closeS()});
 let tmr;sQ.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const q=sQ.value.trim();if(q.length<2){sR.innerHTML="";return}
  const all=search(q),sn=new Set(),res=all.filter(p=>{if(!(p.egg||vis(p)))return false;const k=nz(p.nome);if(sn.has(k))return false;sn.add(k);return true}),hid=all.filter(p=>!p.egg&&!vis(p)).length;

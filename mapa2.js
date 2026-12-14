@@ -51,7 +51,7 @@ const perdivelAgora=p=>p.perdivel&&(+p.prazo||0)===(+S.cap||1)&&!R.isDone(p);
 function filtrados(){
  let ocultos=0;const out=[];
  P().forEach(p=>{if(p.x==null||!libera(p))return;if(st.off[GC(p.cat)])return;
-  if(q&&!nz(p.nome+" "+(p.txt||"")+" "+(p.bairro||"")).includes(q))return;
+  if(q&&!casa(q,p.nome+" "+(p.txt||"")+" "+(p.bairro||"")))return;
   if(soPerd&&!perdivelAgora(p))return;
   if(S.hideFound&&R.isDone(p)){ocultos++;return}
   out.push(p)});
