@@ -2,7 +2,7 @@
 import pathlib,sys
 from playwright.sync_api import sync_playwright
 RAIZ=pathlib.Path(__file__).resolve().parent.parent;base=(RAIZ/"index.html").as_uri()
-CASOS={"":"home","#home":"home","#rota":"rota","#ordem":"ordem","#mapa":"mapa2","#rotamapa":"mapa","#garagem":"garagem","#inicio":"home","#eggs":"eggs"}
+CASOS={"":"home","#home":"home","#rota":"rota","#ordem":"ordem","#mapa":"mapa2","#rotamapa":"mapa","#garagem":"garagem","#inicio":"home","#eggs":"eggs","#trofeus":"trofeus"}
 erros=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

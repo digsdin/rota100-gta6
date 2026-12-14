@@ -216,6 +216,16 @@ addEventListener("load",()=>setTimeout(()=>{const N=R.newsAll||[],v=R.versao;if(
  main.appendChild(d);d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-cx]"))d.close();if(e.target.closest("[data-call]")){d.close();const b=document.querySelector('#side nav button[data-v="novidades"]');if(b)b.click()}});
  if(!document.querySelector("#onb.on"))d.showModal()},1500));
 
+/* ===== busca global também acha missões (troféus e cheats: R.buscaTC, definido mais abaixo) ===== */
+R.buscaExtra=q=>{if(!window.casa)return{html:"",n:0,ocultas:0};let ocultas=0;const out=[];
+ CHS.forEach((L,ci)=>L.forEach((m,mi)=>{if(!casa(q,m))return;if(!S.spAll&&ci+1>(S.cap||1)){ocultas++;return}
+  out.push(`<div class="prow" data-mis="${ci}-${mi}"><span>📖</span><div><b>${hx(m)}</b><small>Missão · ${hx(CH[ci].n)}${done(ci,mi)?" · feita":""}</small></div></div>`)}));
+ const tc=R.buscaTC?R.buscaTC(q):[];
+ return{html:out.slice(0,8).join("")+tc.join(""),n:out.length+tc.length,ocultas}};
+document.addEventListener("click",e=>{const m=e.target.closest("#sR [data-mis]");if(!m)return;const [ci,mi]=m.dataset.mis.split("-").map(Number);
+ document.getElementById("srch")?.classList.remove("on");S.open=S.open||{};S.open[ci]=1;save();const b=document.querySelector('#side nav button[data-v="rota"]');if(b)b.click();setTimeout(()=>guia(ci,mi),250)});
+addEventListener("load",()=>{if(!S.spAll)setTimeout(()=>fechaFuturos(),0)}); /* spoilers desligados: capítulos à frente começam fechados */
+
 /* ===== capítulo futuro com spoilers desligados: confirmar antes de revelar ===== */
 const capAt=()=>S.cap||1,futuro=i=>!S.spAll&&i+1>capAt();
 const dC=document.createElement("dialog");dC.className="mgGuia";dC.setAttribute("aria-labelledby","dcT");main.appendChild(dC);
@@ -258,6 +268,18 @@ R.trFalta=(n,i)=>{const k=nz(n),cnt=c=>{const L=(window.PONTOS||[]).filter(p=>c.
 /* ===== sem internet: aviso discreto com a voz da marca ===== */
 {const b=document.createElement("div");b.id="offW";b.setAttribute("role","status");b.textContent="Sem internet. O guia continua funcionando com o que já baixou; a sincronia e os envios voltam sozinhos.";b.hidden=navigator.onLine;document.body.appendChild(b);
  addEventListener("offline",()=>b.hidden=false);addEventListener("online",()=>b.hidden=true)}
+
+/* ===== Troféus e cheats: tela própria (#trofeus), no menu de Coleções e na busca ===== */
+{const t=document.createElement("section");t.className="view";t.id="trofeus";t.setAttribute("aria-label","Troféus e cheats");
+ t.innerHTML=`<div class="card"><h2>🏆 Troféus e cheats</h2><p class="sub">Troféus com o que falta para cada um e os 61 cheats com o desafio que libera. Tudo que tem spoiler fica borrado até você chegar lá.</p><p class="fanW">⚠ Qualquer cheat ativo bloqueia troféus e o salvamento até você sair do jogo. Salve antes de usar.</p></div>`;
+ main.appendChild(t);const nb=document.createElement("button");nb.dataset.v="trofeus";nb.textContent="🏆 Troféus e cheats";nav.appendChild(nb);
+ addEventListener("load",()=>{["kTr","kCh"].forEach(id=>{const d=document.getElementById(id);if(d){const cd=d.closest(".card")||d;t.appendChild(cd);d.open=true}})});
+ new MutationObserver(()=>{if(t.classList.contains("on")){const b=document.querySelector('#side nav button[data-v="cats2"]');R.drawCats&&R.drawCats()}}).observe(t,{attributes:true,attributeFilter:["class"]})}
+R.buscaTC=q=>{const o=[];(R.trList||[]).forEach(([n,how,sp],i)=>{if(!casa(q,n+" "+how))return;const ok=!sp||S.spAll;
+  o.push(`<div class="prow" data-trf="tr"><span>🏆</span><div><b>${hx(n)}</b><small>Troféu · ${ok?hx(how):"requisito com spoiler"}${S.tr&&S.tr[i]?" · feito":""}</small></div></div>`)});
+ (R.cheats||[]).forEach(([g,l])=>l.forEach(([n,how])=>{if(casa(q,n+" "+how))o.push(`<div class="prow" data-trf="ch"><span>🎮</span><div><b>${hx(n)}</b><small>Cheat (${hx(g)}) · ${hx(how)}</small></div></div>`)}));return o.slice(0,8)};
+document.addEventListener("click",e=>{const m=e.target.closest("#sR [data-trf]");if(!m)return;document.getElementById("srch")?.classList.remove("on");const b=document.querySelector('#side nav button[data-v="trofeus"]');if(b)b.click();
+ setTimeout(()=>{const d=document.getElementById(m.dataset.trf==="tr"?"kTr":"kCh");if(d){d.open=true;d.scrollIntoView({block:"start"})}},200)});
 
 /* ===== garagem ===== */
 const CL={"Coupes":"Cupês","Muscle Cars":"Muscle","Off-Road":"Off-road","Pickups":"Picapes","Sedans":"Sedãs","Sports Cars":"Esportivos","Supercars":"Supercarros","SUVs":"SUVs","Vans":"Vans","Bikes":"Motos e bikes","Watercraft":"Barcos","Aircraft":"Aeronaves","Trucks":"Caminhões","Utility":"Utilitários","Emergency":"Emergência","Military":"Militares","Industrial":"Industriais","Transport":"Transporte"};

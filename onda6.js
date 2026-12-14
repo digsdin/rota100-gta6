@@ -31,7 +31,7 @@ function render(){
  <div class="card h6hero">
   <svg class="h6ring" viewBox="0 0 100 100" role="img" aria-label="${hx(pct)} do 100%"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" stroke-dasharray="${R0}" stroke-dashoffset="${R0*(1-Math.min(100,pn)/100)}"/><text x="50" y="57">${hx(pct)}</text></svg>
   <div class="h6hi"><div class="h6k">Hoje · ${cap>=6?"depois da história":"Capítulo "+cap}</div><h2>${nome?"Bora, "+hx(nome)+"!":"Sua sessão de hoje"}</h2>
-  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span><b>${done}</b>/${P.length} itens</span></div></div>
+  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span title="Todos os itens do app, de todos os capítulos, incluindo as camadas do mapa"><b>${done}</b>/${P.length} itens no app</span></div></div>
  </div>
  ${miss?`<button type="button" class="h6warn" data-h6="miss">⚠ <b>${miss} ${miss===1?"item some":"itens somem"}</b> no fim do capítulo ${cap}. Ver quais →</button>`:""}
  <div class="h6two">

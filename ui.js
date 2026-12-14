@@ -10,7 +10,7 @@ function sync(v){document.querySelectorAll("nav button[data-v]").forEach(b=>b.cl
 document.addEventListener("click",e=>{const t=e.target.closest("nav button[data-v]");if(!t)return;sync(t.dataset.v);if(mob())openSide(false)});
 document.getElementById("liveBtn").addEventListener("click",()=>{if(mob())openSide(false)});
 const pct=document.getElementById("pct"),tp=document.getElementById("tbPct");const cp=()=>tp.textContent=pct.textContent;new MutationObserver(cp).observe(pct,{childList:true,characterData:true,subtree:true});cp();
-const ALI={rotamapa:"mapa",mapa:"mapa2",hoje:"home",inicio:"home",colecoes:"db",garagem:"garagem"};const alvo=v=>{const b=side.querySelector(`nav button[data-v="${ALI[v]||v}"]`);return b};
+const ALI={rotamapa:"mapa",trophies:"trofeus",mapa:"mapa2",hoje:"home",inicio:"home",colecoes:"db",garagem:"garagem"};const alvo=v=>{const b=side.querySelector(`nav button[data-v="${ALI[v]||v}"]`);return b};
 addEventListener("load",()=>setTimeout(()=>{const h=location.hash.slice(1);const b=h&&alvo(h);if(b&&!b.classList.contains("on"))b.click()},30));
 addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(alvo(v)&&!alvo(v).classList.contains("on")){alvo(v).click();return}const b=side.querySelector(`nav button[data-v="${v}"]`);if(b&&!b.classList.contains("on"))b.click()});
 }

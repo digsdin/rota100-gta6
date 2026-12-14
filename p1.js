@@ -12,7 +12,7 @@ const M_PER_U=18.4;
 
 /* ---- Categorias ---- */
 const CATS={cd:["🃏","Cartas"],fl:["🦩","Flamingos"],wt:["⌚","Relógios"],md:["🧘","Meditação"],bk:["📚","Book Swaps"],uw:["🌊","Mar"],ks:["🏺","Tesouros"],wk:["📸","WAiNK"],st:["💈","Estilos"],go:["🦹","Operações"],bn:["🏦","Bancos"],pd:["💵","Payday"],dr:["🚁","Drones"],sr:["🎯","Tiro"],
- tm:["📖","Revistas"],tc:["🔐","Códigos"],tw:["🔫","Armas"],te:["🥚","Easter eggs"],tk:["🃏","Cartas"],tx:["⭐","Atividades"]};
+ tm:["📖","Revistas"],tc:["🔐","Códigos"],tw:["🔫","Armas"],te:["🥚","Easter eggs"],tk:["✉️","Bilhetes e cartas"],tx:["⭐","Atividades"]};
 const capFromText=t=>{const m=t.match(/a partir do Cap\.?\s*(\d)|Cap\.?\s*(\d)\s*\+|só a partir do Cap\.?\s*(\d)/i);return m?+(m[1]||m[2]||m[3]):null};
 const prazoFromText=t=>{const q=t.match(/Cap\.?\s*(\d)\s*·\s*PERD/i);if(q)return +q[1];const m=t.match(/(?:some|fecha|somem)[^.]*?(?:depois|fim) do Cap\.?\s*(\d)|depois do Cap\.?\s*(\d)/i);return m?+(m[1]||m[2]):null};
 

@@ -196,7 +196,7 @@ drawT();
 S.c=S.c||{};
 function drawC(){const a=document.querySelectorAll("#db [data-c]");let d=0;a.forEach(i=>{i.checked=!!S.c[i.dataset.c];if(i.checked)d++;i.closest(".tl").classList.toggle("d",i.checked)});
  const cnt=p=>{const x=[...document.querySelectorAll(`#db [data-c^="${p}"]`)];return x.filter(i=>i.checked).length+"/"+x.length};
- document.querySelectorAll("[data-cs]").forEach(e=>{e.textContent=cnt("cd"+e.dataset.cs+"_")});document.getElementById("dbCount").textContent=`🃏 ${cnt("cd")} · 🦩 ${cnt("fl")} · ⌚ ${cnt("wt")} · 🧘 ${cnt("md")} · 📚 ${cnt("bk")} · 🌊 ${cnt("uw")} · 🏺 ${cnt("ks")} · 📸 ${cnt("wk")} · 💈 ${cnt("st")} · 🦹 ${cnt("go")} op · ${cnt("bn")} bancos · ${cnt("pd")} payday · 🚁 ${cnt("dr")}`}
+ document.querySelectorAll("[data-cs]").forEach(e=>{e.textContent=cnt("cd"+e.dataset.cs+"_")});document.getElementById("dbCount").textContent=`Todos os capítulos (lista completa do jogo) · 🃏 ${cnt("cd")} · 🦩 ${cnt("fl")} · ⌚ ${cnt("wt")} · 🧘 ${cnt("md")} · 📚 ${cnt("bk")} · 🌊 ${cnt("uw")} · 🏺 ${cnt("ks")} · 📸 ${cnt("wk")} · 💈 ${cnt("st")} · 🦹 ${cnt("go")} op · ${cnt("bn")} bancos · ${cnt("pd")} payday · 🚁 ${cnt("dr")}`}
 document.getElementById("db").addEventListener("change",e=>{const k=e.target.dataset.c;if(k){S.c[k]=e.target.checked;save();drawC()}});
 drawC();
 all();regInfo(null);

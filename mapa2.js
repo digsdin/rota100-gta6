@@ -12,7 +12,7 @@ const ic=n=>window.icon?icon(n):"";
 const nz=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const COR={cd:"#ff8a3d",fl:"#ff2e88",wt:"#ffd35a",md:"#7ee787",bk:"#9ad0ff",uw:"#22d3ee",ks:"#e0b252",wk:"#d2a8ff",st:"#ff9ecf",go:"#ff5a5a",bn:"#5ad1a0",pd:"#a3e635",dr:"#93c5fd",sr:"#fca5a5"};
 const cor=c=>COR[c]||"#c4b8d8";
-const GC=c=>c==="tk"?"cd":c; /* "Cartas" existia em duas categorias: um só filtro */
+const GC=c=>c; /* tk (bilhetes e cartas da história) é categoria própria, diferente das Cartas colecionáveis */
 
 /* ===== tela e entrada no menu ===== */
 const sec=document.createElement("section");sec.className="view";sec.id="mapa2";sec.setAttribute("aria-label","Mapa de Leonida");
@@ -116,7 +116,7 @@ function render(){
  const visiveis=grupos.reduce((a,g)=>a+g.pts.length,0);
  {let vz=sec.querySelector("#m2vazio");if(!vz){vz=document.createElement("div");vz.id="m2vazio";vz.className="m2vazio";vz.setAttribute("role","status");sec.querySelector(".m2stage").appendChild(vz)}
   vz.hidden=pts.length>0;if(!pts.length)vz.innerHTML=q?`<b>Nada no mapa com “${hx(q)}”.</b><span>Confere a grafia ou limpa a busca.</span>`:S.hideFound&&ocultos?`<b>Você já achou tudo deste filtro. 👏</b><span>Toque em “Mostrar achados” para ver de novo.</span>`:`<b>Nenhum ponto neste filtro.</b><span>Ligue alguma categoria nos chips acima.</span>`}
- sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
+ sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.spAll?"":" (até o Cap. "+(S.cap||1)+")"}${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
  const hf=sec.querySelector("#m2hf");hf.setAttribute("aria-pressed",String(!!S.hideFound));hf.querySelector("span.t").textContent=S.hideFound?"Mostrar achados":"Ocultar achados";hf.setAttribute("aria-label",S.hideFound?"Mostrar achados":"Ocultar achados");
  const nx=sec.querySelector("#m2next");
  nx.innerHTML=rota[0]?`<button type="button" data-open="${rota[0].id}">${ic("route")}<span><small>Próximo na rota</small><b>${hx(rota[0].nome)}</b></span></button><button type="button" class="m2go" data-focus="${rota[0].id}" aria-label="Centralizar no próximo item">${ic("locate-fixed")}</button>`:"";
