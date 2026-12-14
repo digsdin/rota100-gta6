@@ -15,7 +15,8 @@ function attach(svg){
  const AR=()=>{const r=svg.getBoundingClientRect();return r.width&&r.height?r.height/r.width:1};
  const WMAX=()=>Math.max(1000,1000/AR());const H=w=>w*AR();
  const clamp=()=>{v.w=Math.max(MIN_W,Math.min(WMAX(),v.w));const h=H(v.w);
-  v.x=v.w>=1000?(1000-v.w)/2:Math.max(0,Math.min(1000-v.w,v.x));v.y=h>=1000?(1000-h)/2:Math.max(0,Math.min(1000-h,v.y))};
+  /* data-pad-b: folga embaixo (unidades do mapa) para um pino na borda sul não ficar atrás de um card por cima do mapa */
+  const pb=+(svg.dataset.padB||0);v.x=v.w>=1000?(1000-v.w)/2:Math.max(0,Math.min(1000-v.w,v.x));v.y=h>=1000+pb?(1000-h)/2:Math.max(0,Math.min(1000-h+pb,v.y))};
  const zoomed=()=>v.w<Math.min(1000,WMAX())-1||H(v.w)<999&&v.w<WMAX()-1;
  /* pinos e rótulos mantêm o tamanho na tela; só o círculo de raio (distância real) acompanha o zoom */
  const fit=()=>{const k=Math.max(v.w/1000,.22),kt=Math.sqrt(v.w/1000);
