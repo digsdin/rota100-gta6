@@ -1,16 +1,32 @@
 {
   "name": "Rota 100% · GTA VI",
   "short_name": "Rota 100%",
-  "description": "Guia e mapa para fazer 100% em GTA 6, com antispoiler, perdíveis e progresso sincronizado.",
+  "description": "Guia de rota sem spoiler para fazer 100% em GTA 6: missões na ordem da história, perdíveis avisados, colecionáveis e mapa. App de fã, não oficial.",
   "lang": "pt-BR",
   "start_url": "./#inicio",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b0710",
-  "theme_color": "#0b0710",
+  "background_color": "#0d1021",
+  "theme_color": "#0d1021",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
