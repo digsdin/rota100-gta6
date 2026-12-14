@@ -22,6 +22,7 @@ sec.innerHTML=`<div class="card"><h2>Configurações</h2><p class="mut">Backup d
  <p class="mut">Baixe um arquivo com tudo o que você marcou. Serve para guardar uma cópia, trocar de navegador ou voltar atrás.</p>
  <div class="cfgRow"><button type="button" class="go" id="cfExp">${ic("download")} Exportar progresso</button>
  <label class="ghost cfgFile" for="cfImp">${ic("upload")} Importar progresso</label><input type="file" id="cfImp" accept=".json,application/json" hidden></div>
+ <p id="cfLast" class="mut"></p>
  <div id="cfMsg" role="status" aria-live="polite"></div>
 </div>
 <div class="card cfg">
@@ -44,19 +45,32 @@ const foot=document.querySelector(".foot");if(foot)foot.remove();
 
 const msg=(t,kind)=>{const m=document.getElementById("cfMsg");m.className=kind||"";m.innerHTML=t};
 const drawSync=()=>{document.getElementById("cfSync").textContent=syncOn()?"Ligada: seu progresso também fica na nuvem. Ao importar um backup, você escolhe se envia para a nuvem.":"Desligada. Para ligar, use o botão Sincronizar na barra de capítulo."};
-document.addEventListener("click",e=>{if(e.target.closest('[data-v="config"],#cfgBtn'))setTimeout(drawSync,0)});drawSync();
+document.addEventListener("click",e=>{if(e.target.closest('[data-v="config"],#cfgBtn'))setTimeout(()=>{drawSync();drawBk()},0)});drawSync();
 
 /* ===== exportar ===== */
-function exportar(){
+function exportar(modo){
  const dados={};KEYS.forEach(k=>{const v=ls.g(k);if(v!=null)dados[k]=v});
  const d=new Date(),dia=d.toLocaleDateString("sv");
  const arq={formato:FMT,versao:VER,exportado_em:d.toISOString(),app:"Rota 100% · GTA VI",pct:pctNow(),dados};
- const blob=new Blob([JSON.stringify(arq,null,1)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`rota100-backup-${dia}.json`;document.body.appendChild(a);a.click();
- setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
- msg(`${ic("check")} Backup baixado: <b>rota100-backup-${dia}.json</b>`,"ok");
+ const nome=`rota100-backup-${dia}.json`,txt=JSON.stringify(arq,null,1);
+ const blob=new Blob([txt],{type:"application/json"});
+ const marcar=()=>{ls.s("r100lastbackup",d.toISOString());drawBk()};
+ const baixar=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);marcar();msg(`${ic("check")} Backup baixado: <b>${nome}</b>`,"ok")};
+ /* no celular, abre o menu de compartilhar (salvar em Arquivos, Drive, WhatsApp...) */
+ let f=null;try{f=new File([txt],nome,{type:"application/json"})}catch(e){}
+ if(modo==="share"&&f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Backup Rota 100%"}).then(()=>{marcar();msg(`${ic("check")} Backup compartilhado: <b>${nome}</b>`,"ok")}).catch(e=>{if(e&&e.name!=="AbortError")baixar()});return}
+ baixar();
 }
-document.getElementById("cfExp").onclick=exportar;
+const podeComp=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}})();
+function drawBk(){const el=document.getElementById("cfLast");if(!el)return;const t=ls.g("r100lastbackup");
+ const tem=resumo(ls.g("gta6r2"));const temAlgo=tem.miss+tem.itens+tem.passos>0;
+ if(!t){el.innerHTML=temAlgo?`${ic("triangle-alert")} Você ainda não fez nenhum backup.`:"Nenhum backup ainda.";el.className=temAlgo?"warn":"";return}
+ const dias=Math.floor((Date.now()-new Date(t))/864e5);
+ el.innerHTML=`Último backup: <b>${new Date(t).toLocaleDateString("pt-BR")}</b>${dias>=7&&temAlgo?` (há ${dias} dias, vale fazer outro)`:""}`;el.className=dias>=7&&temAlgo?"warn":""}
+document.getElementById("cfExp").onclick=()=>exportar(podeComp?"share":"");
+if(podeComp){const b=document.getElementById("cfExp");b.innerHTML=`${ic("download")} Exportar / compartilhar`}
+drawBk();
 
 /* ===== importar ===== */
 function validar(txt){
@@ -114,7 +128,7 @@ document.getElementById("cfZero").onclick=()=>{
  <input id="zTxt" autocomplete="off" autocapitalize="characters" spellcheck="false">
  <div class="cfgRow"><button type="button" class="dangerBtn" id="zGo" disabled>Apagar todo o progresso</button><button type="button" class="ghost" data-cx>Cancelar</button></div>`);
  const t=dlg.querySelector("#zTxt"),g=dlg.querySelector("#zGo");
- dlg.querySelector("#zExp").onclick=exportar;
+ dlg.querySelector("#zExp").onclick=()=>exportar(podeComp?"share":"");
  t.oninput=()=>{g.disabled=t.value.trim().toUpperCase()!=="ZERAR"};
  g.onclick=()=>{KEYS.forEach(k=>ls.s(k,null));if(syncOn())ls.s("gta6syncDirty","1");
   try{sessionStorage.setItem("r100msg","Progresso zerado.")}catch(e){}location.reload()};
@@ -129,7 +143,7 @@ const st=document.createElement("style");st.textContent=`
 .cfgRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.cfgRow.col{flex-direction:column}
 .cfgRow .go,.cfgRow .ghost,.cfgFile{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;cursor:pointer}
 .cfgFile{border-radius:12px;border:1px solid var(--ln);font-weight:600;font-size:14px}
-#cfMsg{margin-top:10px;font-size:14px}#cfMsg.ok{color:#22e3cf}#cfMsg.err{color:#ff9db0}
+#cfLast{margin:10px 0 0}#cfLast.warn{color:#ffc2cd}#cfMsg{margin-top:10px;font-size:14px}#cfMsg.ok{color:#22e3cf}#cfMsg.err{color:#ff9db0}
 .cfg.danger{border-color:#ff5a7a66}
 .dangerBtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #ff5a7a!important;background:rgba(255,60,90,.15)!important;color:#ffc2cd!important;font:inherit;font-weight:600;cursor:pointer}
 .dangerBtn:disabled{opacity:.45;cursor:not-allowed}
