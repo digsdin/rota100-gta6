@@ -34,7 +34,7 @@ function barra({chave,nome,ponto,cat,share}){
  const v=VID[nz(nome)],vc=!v&&cat&&VCAT[cat];const visto=!!S.visto[chave];
  return `<div class="cAct" data-ck="${hx(chave)}">
  ${ponto&&ponto.x!=null?`<button type="button" class="cA" data-ca="mapa" data-id="${hx(ponto.id)}">${ic("map")}<span>Mapa</span></button>`:""}
- <a class="cA" href="${hx(mgUrl(nome))}" target="_blank" rel="noopener" aria-label="${temMg(nome)?"Abrir este local no Map Genie (site externo)":"Abrir o mapa no Map Genie (site externo)"}">${ic("map-pin")}<span>${temMg(nome)?"Map Genie":"Map Genie ↗"}</span></a>
+ ${temMg(nome)?`<a class="cA" href="${hx(mgUrl(nome))}" target="_blank" rel="noopener" aria-label="Abrir este local no Map Genie (site externo)">${ic("map-pin")}<span>Map Genie ↗</span></a>`:""}
  ${v?`<a class="cA vid" href="${hx(vurl(v))}" target="_blank" rel="noopener" title="${hx(v[1])}">${ic("play")}<span>Vídeo</span></a>`
   :vc?`<a class="cA vid" href="${hx(vurl(vc))}" target="_blank" rel="noopener" title="${hx(vc[1])}">${ic("play")}<span>Guia da coleção</span></a>`
   :`<a class="cA" href="${hx(busca(nome))}" target="_blank" rel="noopener" aria-label="Buscar vídeo no YouTube">${ic("search")}<span>Buscar vídeo</span></a>`}

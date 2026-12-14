@@ -12,6 +12,7 @@ const ic=n=>window.icon?icon(n):"";
 const nz=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const COR={cd:"#ff8a3d",fl:"#ff2e88",wt:"#ffd35a",md:"#7ee787",bk:"#9ad0ff",uw:"#22d3ee",ks:"#e0b252",wk:"#d2a8ff",st:"#ff9ecf",go:"#ff5a5a",bn:"#5ad1a0",pd:"#a3e635",dr:"#93c5fd",sr:"#fca5a5"};
 const cor=c=>COR[c]||"#c4b8d8";
+const GC=c=>c==="tk"?"cd":c; /* "Cartas" existia em duas categorias: um só filtro */
 
 /* ===== tela e entrada no menu ===== */
 const sec=document.createElement("section");sec.className="view";sec.id="mapa2";sec.setAttribute("aria-label","Mapa de Leonida");
@@ -49,7 +50,7 @@ const libera=p=>S.spAll||(+p.cap||1)<=(+S.cap||1);
 const perdivelAgora=p=>p.perdivel&&(+p.prazo||0)===(+S.cap||1)&&!R.isDone(p);
 function filtrados(){
  let ocultos=0;const out=[];
- P().forEach(p=>{if(p.x==null||!libera(p))return;if(st.off[p.cat])return;
+ P().forEach(p=>{if(p.x==null||!libera(p))return;if(st.off[GC(p.cat)])return;
   if(q&&!nz(p.nome+" "+(p.txt||"")+" "+(p.bairro||"")).includes(q))return;
   if(soPerd&&!perdivelAgora(p))return;
   if(S.hideFound&&R.isDone(p)){ocultos++;return}
@@ -57,7 +58,7 @@ function filtrados(){
  return{pts:out,ocultos}}
 
 /* chips de categoria (liga/desliga) */
-function chips(){const cs={};P().forEach(p=>{if(p.x!=null&&libera(p))cs[p.cat]=(cs[p.cat]||0)+1});
+function chips(){const cs={};P().forEach(p=>{if(p.x!=null&&libera(p))cs[GC(p.cat)]=(cs[GC(p.cat)]||0)+1});
  const nPerd=P().filter(p=>p.x!=null&&libera(p)&&perdivelAgora(p)).length;
  const el=sec.querySelector("#m2chips");
  el.innerHTML=(nPerd?`<button type="button" class="m2chip perd" data-perd aria-pressed="${soPerd}">${ic("triangle-alert")} ${nPerd} perdíve${nPerd===1?"l":"is"}</button>`:"")+

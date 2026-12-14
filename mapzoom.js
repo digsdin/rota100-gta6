@@ -76,12 +76,12 @@ function attach(svg){
  addEventListener("resize",()=>apply());
  svg._mz={tiles,reset:()=>{v={x:0,y:0,w:WMAX()};apply()},focus:(x,y,w)=>{v.w=w||260;v.x=x-v.w/2;v.y=y-H(v.w)/2;apply()},refit:()=>apply()};v.w=WMAX();apply();
 }
-const scan=()=>document.querySelectorAll("#pM,#hM,#calor svg,#m2svg").forEach(s=>{if(s.getAttribute("viewBox")==="0 0 1000 1000"||s.dataset.mz)attach(s)});
-scan();new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,200)}).observe(document.querySelector("main"),{childList:true,subtree:true});
+const scan=()=>document.querySelectorAll("#pM,#hM,#calor svg,#m2svg,#ppM").forEach(s=>{if(s.getAttribute("viewBox")==="0 0 1000 1000"||s.dataset.mz)attach(s)});
+window.mzAttach=attach;scan();new MutationObserver(()=>{clearTimeout(scan.t);scan.t=setTimeout(scan,200)}).observe(document.querySelector("main"),{childList:true,subtree:true});
 /* escolher o bairro na lista centraliza o mapa nele */
 document.addEventListener("change",e=>{if(e.target.id!=="o5bzSel")return;setTimeout(()=>{const m=document.getElementById("pM");if(m&&m._mz&&S.me)m._mz.focus(S.me.x,S.me.y,260)},60)});
 /* ao abrir uma aba com mapa, carrega os blocos no tamanho certo */
-document.addEventListener("click",e=>{if(e.target.closest("nav button[data-v],.g9,#subT button"))setTimeout(()=>document.querySelectorAll("svg[data-mz]").forEach(s=>s._mz.tiles()),120)});
+document.addEventListener("click",e=>{if(e.target.closest("nav button[data-v],.g9,#subT button"))setTimeout(()=>document.querySelectorAll("svg[data-mz]").forEach(s=>s._mz&&s._mz.tiles()),120)});
 const st=document.createElement("style");st.textContent=`
 .mzWrap{position:relative}
 .mzWrap svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}

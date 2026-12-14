@@ -65,3 +65,9 @@ html{scroll-padding-top:132px}
 .mgCr{display:block;margin-top:12px;font-size:12px;opacity:.85}.mgCr a{display:inline-block;min-height:44px;line-height:44px}
 .chW{display:block;color:#ffb3a0;font-size:12px}.gCh{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .gCh .chip{min-height:44px}.fcCom img{width:100%;border-radius:10px}.fcCom figcaption{font-size:12px}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:8px;background:#151a33;border:1px solid #ff2e88;border-radius:14px;padding:8px 10px;box-shadow:0 8px 24px #0008}
+#upd span{flex:1;font-size:14px}#upd button{min-height:44px;min-width:44px}
+.fanW{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#ff8a3d1a;border:1px solid #ff8a3d66;font-size:13px;color:#ffd9bf}
+.trF{display:block;color:#ffd35a;font-size:12px}.gAv{border-color:#ffd35a66;font-size:14px}
+.fcNo{font-size:13px;opacity:.85;margin:6px 0}.envF{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:10px 0}.envF input{min-height:44px}
+.envPv{max-width:100%;max-height:220px;border-radius:10px;margin:6px 0}

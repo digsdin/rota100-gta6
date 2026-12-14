@@ -118,11 +118,15 @@ const dlg=document.createElement("dialog");dlg.id="mgGuia";dlg.className="mgGuia
 function guia(ci,mi){
  const n=CHS[ci][mi],k=nz(n),na=nextAny(),liberado=done(ci,mi)||(na&&na[0]===ci&&na[1]===mi)||S.spAll;
  const tips=(CH[ci].t||[]).map(t=>`<li>${t[1]}</li>`).join("");
- const perd=(window.PONTOS||[]).filter(p=>p.perdivel&&(p.prazo||p.cap)===ci+1&&!R.isDone(p));
+ const doCap=(window.PONTOS||[]).filter(p=>p.perdivel&&(p.prazo||p.cap)===ci+1&&!R.isDone(p));
+ const ligada=p=>{const t=nz(p.nome+" "+(p.txt||""));return CHS[ci].map((m,j)=>[j,nz(m)]).filter(([j,m])=>m.length>4&&t.includes(m)).map(([j])=>j)};
+ const ultima=mi===CHS[ci].length-1;
+ const perd=doCap.filter(p=>{const l=ligada(p);return l.length?l.includes(mi):ultima});
+ const soltos=doCap.filter(p=>!ligada(p).length).length;
  const tr=TRM[k];
  dlg.innerHTML=`<div class="mgH"><h3 id="mgGT">📖 ${hx(n)}</h3><button type="button" class="ghost" data-gx aria-label="Fechar guia">✕</button></div>
  <small>${hx(CH[ci].n)} · missão ${mi+1} de ${CHS[ci].length}${done(ci,mi)?" · ✅ feita":""}</small>
- <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} deste capítulo ainda pendente${perd.length>1?"s":""}.</b> Eles somem no fim do capítulo.</li>`:""}</ul>
+ <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} ligado${perd.length>1?"s":""} a esta missão${ultima?" ou ao fim do capítulo":""}.</b> Pegue antes de terminar.</li>`:""}${!ultima&&soltos?`<li>${soltos} perdíve${soltos>1?"is":"l"} do capítulo sem missão definida: somem no fim do capítulo (aparecem no guia da última missão).</li>`:""}</ul>
  ${perd.length?`<div class="mgP">${perd.slice(0,5).map(p=>`<button type="button" class="ghost" data-gp="${hx(p.id)}">${hx(p.nome)}</button>`).join("")}${perd.length>5?`<small>+${perd.length-5} no mapa (chip Perdíveis)</small>`:""}</div>`:""}
  <h4>Objetivo</h4><p class="${liberado?"":"fbBlur"}" data-gobj>${hx(OBJ[k]||"Sem resumo ainda.")}</p>${liberado?"":`<button type="button" class="ghost" data-gs>Mostrar objetivo (pode ter spoiler)</button>`}
  <h4>Recompensa</h4><p>${tr?`🏆 Troféu <b>${hx(tr)}</b>.`:"Sem fonte aberta confiável ainda."} Sabe algo? Use “Reportar erro” na ficha.</p>
@@ -141,7 +145,10 @@ function rota(){const r=document.getElementById("rota");if(!r||!r.classList.cont
   const [c,m]=i.dataset.m.split("-").map(Number);if(!CHS[c]||!CHS[c][m])return;
   const b=document.createElement("button");b.type="button";b.className="ghost mgB";b.textContent="📖";b.setAttribute("aria-label","Guia da missão "+CHS[c][m]);b.onclick=()=>guia(c,m);l.after(b)})}
 /* Hoje: próxima missão */
-function hoje(){const h=document.getElementById("home");if(!h||!h.classList.contains("on")||h.querySelector("#hMis"))return;const na=nextAny();if(!na)return;
+const FA="App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two.";R.avisoFa=FA;
+function hoje(){const h=document.getElementById("home");if(!h||!h.classList.contains("on"))return;
+ if(!h.querySelector("#hFa")){const a=document.createElement("p");a.id="hFa";a.className="fanW";a.textContent="ℹ️ "+FA;h.prepend(a)}
+ if(h.querySelector("#hMis"))return;const na=nextAny();if(!na)return;
  const d=document.createElement("div");d.className="card";d.id="hMis";
  d.innerHTML=`<b>📖 Próxima missão: ${hx(CHS[na[0]][na[1]])}</b><small>${hx(CH[na[0]].n)}</small><button type="button" class="ghost">Ver guia antes de começar</button>`;
  d.querySelector("button").onclick=()=>guia(na[0],na[1]);const f=h.querySelector(".card");if(f)f.after(d);else h.appendChild(d)}
@@ -149,8 +156,8 @@ function hoje(){const h=document.getElementById("home");if(!h||!h.classList.cont
 const fi=document.getElementById("ficha");
 function ficha(){if(!fi||!fi.classList.contains("on"))return;const p=R.byId(fi.dataset.pid);if(!p)return;
  const act=fi.querySelector(".cAct");if(!act||fi.querySelector(".fcX"))return;
- const box=document.createElement("div");box.className="fcX";const ci=Math.max(0,(p.cap||1)-1),mi=nextOf(ci);
- box.innerHTML=`${mi>=0?`<button type="button" class="ghost" data-fg>📖 Guia da missão atual (Cap. ${ci+1})</button>`:""}<div data-fcom></div><button type="button" class="ghost" data-fup>📷 Enviar print para a comunidade</button>`;
+ const box=document.createElement("div");box.className="fcX";const na=nextAny(),ci=na?na[0]:0,mi=na?na[1]:-1;
+ box.innerHTML=`${na?`<button type="button" class="ghost" data-fg>📖 Guia da missão atual: ${hx(CHS[ci][mi])}</button>`:""}<div data-fcom></div><button type="button" class="ghost" data-fup>📷 Enviar print para a comunidade</button>`;
  act.after(box);box.querySelector("[data-fg]")?.addEventListener("click",()=>guia(ci,mi));
  box.querySelector("[data-fup]").addEventListener("click",()=>envio(p));
  comFoto(p,box.querySelector("[data-fcom]"))}
@@ -158,19 +165,40 @@ const cache={};
 async function comFoto(p,el){
  if(fi.querySelector(".fbWrap img,.fotoU img,[data-ufoto] img"))return; // foto do usuário tem prioridade
  if(!(p.id in cache)){cache[p.id]=null;try{const r=await fetch(`${SB}/rest/v1/fotos_comunidade?select=arquivo,credito&aprovada=eq.true&ponto_id=eq.${encodeURIComponent(p.id)}&limit=1`,{headers:{apikey:KEY}});const j=r.ok?await r.json():[];cache[p.id]=j[0]||null}catch(e){}}
- const f=cache[p.id];if(!f||!el.isConnected)return;
+ const f=cache[p.id];if(!el.isConnected)return;if(!f){el.innerHTML=`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`;return}
  el.innerHTML=`<figure class="fcCom"><img loading="lazy" decoding="async" alt="Print da comunidade: ${hx(p.nome)}" src="${SB}/storage/v1/object/public/fotos/${encodeURI(f.arquivo)}" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 ${hx(f.credito)} · toque para revelar</figcaption></figure>`;
  el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur")}
-function envio(p){const i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,image/webp";
- i.onchange=async()=>{const f=i.files[0];if(!f)return;if(f.size>2097152){alert("Imagem acima de 2 MB. Reduza e tente de novo.");return}
-  if(!confirm("Este print é seu e pode ser publicado no Rota 100% com crédito “Comunidade Rota 100%”? Ele passa por moderação antes de aparecer."))return;
-  const ext=(f.type.split("/")[1]||"jpg").replace("jpeg","jpg"),nome=`pendentes/${p.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-  try{const r=await fetch(`${SB}/storage/v1/object/envios/${nome}`,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":f.type},body:f});
-   alert(r.ok?"Enviado! Depois da moderação ele aparece na ficha para todo mundo.":"Não deu para enviar agora. Tente de novo mais tarde.")}catch(e){alert("Sem conexão. Tente de novo quando estiver online.")}};
- i.click()}
+const dE=document.createElement("dialog");dE.className="mgGuia";dE.id="envDlg";dE.setAttribute("aria-labelledby","envT");main.appendChild(dE);
+function envio(p){let arq=null;
+ dE.innerHTML=`<div class="mgH"><h3 id="envT">📷 Enviar print</h3><button type="button" class="ghost" data-ex aria-label="Fechar">✕</button></div>
+ <small>Item: <b>${hx(p.nome)}</b></small>
+ <h4>Regras</h4><ul><li>Print seu, tirado no seu jogo. Nada de imagem de site, vídeo ou guia de outra pessoa.</li><li>Mostre o local do item. Sem dados pessoais, nomes de conta ou conteúdo ofensivo.</li><li>JPG, PNG ou WebP até 2 MB.</li><li>Todo print passa por moderação antes de aparecer para os outros. Pode levar alguns dias.</li></ul>
+ <label class="envF"><input type="file" accept="image/jpeg,image/png,image/webp" data-ef> <span>Escolher imagem</span></label><div data-ep></div>
+ <label class="ms tl"><input type="checkbox" data-ec><span><small>Confirmo que o print é meu e autorizo o Rota 100% a exibi-lo no app e nas páginas de compartilhamento, com o crédito “Comunidade Rota 100%”. Posso pedir a remoção pelo “Reportar erro”.</small></span></label>
+ <div class="fact"><button type="button" class="go" data-es>Enviar para moderação</button></div><p class="mut" role="status" data-em></p>`;
+ const msg=t=>dE.querySelector("[data-em]").textContent=t;
+ dE.querySelector("[data-ef]").onchange=e=>{arq=e.target.files[0]||null;const pv=dE.querySelector("[data-ep]");pv.innerHTML="";if(!arq){msg("Nenhuma imagem escolhida.");return}
+  if(!/^image\/(jpeg|png|webp)$/.test(arq.type)){msg("Formato não aceito. Use JPG, PNG ou WebP.");arq=null;return}
+  if(arq.size>2097152){msg("Imagem acima de 2 MB. Reduza e escolha de novo.");arq=null;return}
+  const u=URL.createObjectURL(arq);pv.innerHTML=`<img src="${u}" alt="Prévia do print escolhido" class="envPv">`;msg("Imagem pronta. Marque a autorização e envie.")};
+ dE.querySelector("[data-ex]").onclick=()=>dE.close();
+ dE.querySelector("[data-es]").onclick=async e=>{if(!arq){msg("Escolha uma imagem antes de enviar.");return}if(!dE.querySelector("[data-ec]").checked){msg("Marque a autorização para enviar.");return}
+  if(!navigator.onLine){msg("Você está sem internet. Tente de novo quando voltar a conexão.");return}
+  e.target.disabled=true;msg("Enviando…");
+  const ext=(arq.type.split("/")[1]||"jpg").replace("jpeg","jpg"),nome=`pendentes/${p.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  try{const r=await fetch(`${SB}/storage/v1/object/envios/${nome}`,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":arq.type},body:arq});
+   if(r.ok){dE.querySelector(".fact").innerHTML='<button type="button" class="go" data-ex2>Fechar</button>';dE.querySelector("[data-ex2]").onclick=()=>dE.close();msg("Recebido! Seu print entrou na fila de moderação. Quando for aprovado, aparece na ficha para todo mundo.")}
+   else{e.target.disabled=false;msg("Não deu para enviar agora. Tente de novo mais tarde.")}}catch(x){e.target.disabled=false;msg("Falhou a conexão. Tente de novo.")}};
+ dE.showModal()}
 if(fi)new MutationObserver(()=>ficha()).observe(fi,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 new MutationObserver(()=>{rota();hoje()}).observe(main,{attributes:true,subtree:true,attributeFilter:["class"]});
+{const r=document.getElementById("rota");if(r)new MutationObserver(()=>{clearTimeout(rota.t);rota.t=setTimeout(rota,30)}).observe(r,{childList:true,subtree:true})}
 window.addEventListener("load",()=>{const h=document.getElementById("home");if(h)new MutationObserver(()=>hoje()).observe(h,{childList:true});hoje()});
+
+/* ===== capítulo futuro com spoilers desligados: confirmar antes de revelar ===== */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-ch]");if(!t||t.tagName==="INPUT"||!/^\d+$/.test(t.dataset.ch))return;
+ const i=+t.dataset.ch,cap=S.cap||1;if(S.spAll||i+1<=cap||(S.open&&S.open[i]))return;
+ if(!confirm(`O Capítulo ${i+1} está à frente de onde você está (Cap. ${cap}). Abrir mostra nomes de missões e guias. Revelar mesmo assim?`)){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* ===== troféus automáticos (só marca, nunca desmarca) ===== */
 R.autoTr=(TR)=>{S.tr=S.tr||{};S.trAuto=S.trAuto||{};let ch=false;
@@ -180,6 +208,17 @@ R.autoTr=(TR)=>{S.tr=S.tr||{};S.trAuto=S.trAuto||{};let ch=false;
  TR.forEach(([n],i)=>{const f=rule[nz(n)];if(f&&!S.tr[i]&&f()){S.tr[i]=true;S.trAuto[i]=1;ch=true}});
  if(TR.length&&!S.tr[0]&&TR.slice(1).every((_,i)=>S.tr[i+1])){S.tr[0]=true;S.trAuto[0]=1;ch=true}
  if(ch&&typeof save==="function")save();return ch};
+
+R.trFalta=(n,i)=>{const k=nz(n),cnt=c=>{const L=(window.PONTOS||[]).filter(p=>c.includes(p.cat));return[L.filter(R.isDone).length,L.length]};
+ const capF=c=>{const L=CHS[c]||[],f=L.filter((_,j)=>!done(c,j)).length;return f?`Faltam ${f} de ${L.length} missões do Cap. ${c+1}`:""};
+ const misF=m=>{const f=find(m);return f&&!done(f[0],f[1])?`Falta: ${m}`:""};
+ const MAP={"just like paradise":()=>misF("Gone Fishing"),"paradise lost":()=>capF(0),"t s ass drug money":()=>capF(1),"vice city baby":()=>capF(2),"top of the world ma":()=>capF(3),"you gotta know when to get off":()=>capF(4),
+  "trust":()=>misF("Breakfast Run"),"break the bank":()=>misF("The Cartel Heist"),"family matters":()=>misF("Child's Play"),"dwnfall":()=>misF("Headliners"),"hi jacked":()=>misF("VCIA Takedown"),"snow storm":()=>misF("Operation Savage Glory")};
+ const COL={"positive mental attitude":["md","pontos de meditação"],"you wainker":["wk","locais de WAiNK no app"],"the shootist":["sr","estandes de tiro"],"top fun":["dr","locais de drone"],"don t touch my deck":["cd,tk","cartas (o troféu pede 3 conjuntos)"]};
+ if(MAP[k])return MAP[k]();
+ if(COL[k]){const[a,b]=cnt(COL[k][0].split(","));return b?`No app: ${a} de ${b} ${COL[k][1]}`:""}
+ if(k==="vice got a price platina")return"";
+ return"Requisito acompanhado só no jogo"};
 
 /* ===== garagem ===== */
 const CL={"Coupes":"Cupês","Muscle Cars":"Muscle","Off-Road":"Off-road","Pickups":"Picapes","Sedans":"Sedãs","Sports Cars":"Esportivos","Supercars":"Supercarros","SUVs":"SUVs","Vans":"Vans","Bikes":"Motos e bikes","Watercraft":"Barcos","Aircraft":"Aeronaves","Trucks":"Caminhões","Utility":"Utilitários","Emergency":"Emergência","Military":"Militares","Industrial":"Industriais","Transport":"Transporte"};
@@ -206,7 +245,8 @@ const RAROS=(typeof RC!=="undefined"?RC:[]);
 const raro=n=>{const k=nz(n.replace(/\(\d{4}\)/,""));return RAROS.find(r=>nz(r[0]).endsWith(k))};
 R.garagem=V;
 const sec=document.createElement("section");sec.className="view";sec.id="garagem";sec.setAttribute("aria-label","Garagem");
-sec.innerHTML=`<h2>🚗 Garagem</h2><p class="sub">Marque o que você já tem. Conta no progresso, no backup e na sincronia.</p>
+sec.innerHTML=`<h2>🚗 Garagem</h2><p class="sub">Catálogo para marcar os veículos que você já tem. <b>É um contador separado</b>: não entra no % do 100%, mas fica salvo no backup e na sincronia.</p>
+<div class="card gAv">⚠ <b>Catálogo incompleto em preço e local.</b> Só os carros raros (⭐) têm onde encontrar, vindo do nosso guia. Para os outros ainda não achamos fonte aberta de preço e local, então não mostramos nada inventado.</div>
 <div class="card"><label class="m2search"><span class="sr">Buscar veículo</span><input id="gq" type="search" placeholder="Buscar veículo" autocomplete="off"></label>
 <div class="gCh" id="gch" role="group" aria-label="Filtrar por classe"></div><small id="gcnt" aria-live="polite"></small></div>
 <div id="glist"></div><small class="mgCr">Lista de modelos adaptada de <a href="https://gta.wiki/w/Vehicles_in_GTA_VI" target="_blank" rel="noopener">GTA Wiki</a> (CC BY-SA 4.0). Preço e local só aparecem quando há fonte aberta; os raros vêm do nosso guia de carros raros.</small>`;
@@ -215,8 +255,8 @@ let fc="";
 function gdraw(){S.gar=S.gar||{};const q=nz(document.getElementById("gq").value);
  document.getElementById("gch").innerHTML=[["","Todas"],...Object.keys(VD).map(c=>[c,CL[c]])].map(([c,l])=>`<button type="button" class="chip ${fc===c?"on":""}" data-gc="${c}" aria-pressed="${fc===c}">${l}</button>`).join("");
  const L=V.filter(v=>(!fc||v.c===fc)&&(!q||nz(v.n).includes(q)));const tem=V.filter(v=>S.gar[v.k]).length;
- document.getElementById("gcnt").textContent=`${tem} de ${V.length} na garagem · ${L.length} na lista`;
- document.getElementById("glist").innerHTML=L.length?L.map(v=>{const r=raro(v.n);return `<label class="ms tl ${S.gar[v.k]?"d":""}"><input type="checkbox" data-gk="${hx(v.k)}" ${S.gar[v.k]?"checked":""}><span><b>${hx(v.n)}</b><small>${CL[v.c]}${r?` · ⭐ raro: ${hx(r[1])}, ${hx(r[2])}`:""}</small></span></label>`}).join(""):`<p class="sub">Nenhum veículo com esse nome. Confira a grafia ou tire o filtro de classe.</p>`}
+ document.getElementById("gcnt").textContent=`Tenho ${tem} de ${V.length} modelos (contador da Garagem) · ${L.length} na lista`;
+ document.getElementById("glist").innerHTML=L.length?L.map(v=>{const r=raro(v.n);return `<label class="ms tl ${S.gar[v.k]?"d":""}"><input type="checkbox" data-gk="${hx(v.k)}" ${S.gar[v.k]?"checked":""}><span><b>${hx(v.n)}</b><small>${CL[v.c]}${r?` · ⭐ raro: ${hx(r[1])}, ${hx(r[2])}`:" · preço e local: sem fonte ainda"}</small></span></label>`}).join(""):`<p class="sub">Nenhum veículo com esse nome. Confira a grafia ou tire o filtro de classe.</p>`}
 sec.addEventListener("click",e=>{const b=e.target.closest("[data-gc]");if(b){fc=b.dataset.gc;gdraw()}});
 sec.addEventListener("input",e=>{if(e.target.id==="gq")gdraw()});
 sec.addEventListener("change",e=>{const k=e.target.dataset.gk;if(k){S.gar=S.gar||{};if(e.target.checked)S.gar[k]=1;else delete S.gar[k];save();gdraw()}});

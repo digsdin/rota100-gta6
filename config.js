@@ -35,7 +35,7 @@ sec.innerHTML=`<div class="card"><h2>Configurações</h2><p class="mut">Backup d
  <button type="button" class="ghost dangerBtn" id="cfZero">Zerar tudo…</button>
 </div>`;
 main.appendChild(sec);
-setTimeout(()=>{const v=document.createElement("p");v.id="cfVer";v.className="mut";v.style.cssText="text-align:center;margin:16px 0 0";v.textContent="Rota 100% · versão "+((window.R100&&window.R100.versao)||"");sec.appendChild(v)},0);
+setTimeout(()=>{const v=document.createElement("p");v.id="cfVer";v.className="mut";v.style.cssText="text-align:center;margin:16px 0 0";v.textContent="Rota 100% · versão "+((window.R100&&window.R100.versao)||"");sec.appendChild(v);const fa=document.createElement("p");fa.className="fanW";fa.textContent="ℹ️ App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two.";const h=sec.querySelector("h2");if(h)h.after(fa);else sec.prepend(fa)},0);
 const nb=document.createElement("button");nb.dataset.v="config";nb.textContent="⚙️ Configurações";nb.className="navOld";if(nav)nav.appendChild(nb);
 /* atalho no menu (gaveta), junto do Modo live */
 const lw=document.querySelector("#side .liveW")||nav;
