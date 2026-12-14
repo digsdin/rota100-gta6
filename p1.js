@@ -107,7 +107,7 @@ function ficha(p){const c=CATS[p.cat]||["📍",""],done=isDone(p),mg=MG()[p.nome
  <div class="fmeta"><span>${hx(c[1])}</span><span>${p.cap>=6?"Depois da história":"Libera no Cap. "+p.cap}${p.capEst?" (estimado)":""}</span>${p.perdivel?`<span style="background:#3a1010;color:#ffb3b3">⚠ Perdível: some no fim do Cap. ${p.prazo}</span>`:""}${p.x!=null?`<span>${p.aj?"Posição ajustada por você":p.ex?"Perto de: "+hx(p.ex)+" (GTADB)":"Posição aproximada por bairro"}</span>`:""}</div>
  <div class="lv"><button data-lv="destino">Só o destino</button><button data-lv="pista">Uma pista</button><button data-lv="resposta">Resposta</button></div>
  <div class="fbody">${body}</div>
- <div class="mut" style="font-size:12px;margin-top:8px">📷 Foto e 🎬 vídeo: ainda não há para este ponto.</div>
+ <div class="fotoSlot" data-pid="${p.id}"></div>
  <div class="fact"><button class="go" data-fd>${done?"↺ Desmarcar":"✓ Coletado"}</button>${mg?`<button class="ghost" data-fm>📍 Ver no Map Genie</button>`:""}${p.x!=null?`<button class="ghost" data-fp>🧭 Perto daqui</button>`:""}<button class="ghost" data-fr>🚩 Reportar erro</button></div>`;
  fi.firstElementChild.querySelectorAll("[data-lv]").forEach(b=>b.classList.toggle("on",b.dataset.lv===lvl));
  fi.dataset.pid=p.id;fi.classList.add("on");setTimeout(()=>fi.querySelector("[data-fx]").focus(),30);}

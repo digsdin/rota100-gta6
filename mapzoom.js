@@ -54,13 +54,17 @@ function attach(svg){
  svg.addEventListener("pointermove",e=>{if(!ps.has(e.pointerId)||!start)return;ps.set(e.pointerId,{x:e.clientX,y:e.clientY});
   const r=svg.getBoundingClientRect();
   if(ps.size===1&&start.v&&start.d===undefined){const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.hypot(dx,dy)>6)moved=true;
-   if(moved&&start.v.w<999){svg.setPointerCapture(e.pointerId);v.x=start.v.x-dx/r.width*start.v.w;v.y=start.v.y-dy/r.height*start.v.w;apply()}}
+   if(moved&&start.v.w<999){try{svg.setPointerCapture(e.pointerId)}catch(x){}v.x=start.v.x-dx/r.width*start.v.w;v.y=start.v.y-dy/r.height*start.v.w;apply()}
+   else if(moved&&e.pointerType==="touch"){window.scrollBy(0,-(e.clientY-(start.ly??start.y)));}
+   start.ly=e.clientY}
   if(ps.size===2&&start.d){moved=true;const [a,b]=[...ps.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const f=d/start.d;
    const nw=Math.max(MIN_W,Math.min(1000,start.v.w/f));const px=start.v.x+(start.cx-r.left)/r.width*start.v.w,py=start.v.y+(start.cy-r.top)/r.height*start.v.w;
    const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;v.w=nw;v.x=px-(cx-r.left)/r.width*nw;v.y=py-(cy-r.top)/r.height*nw;apply()}});
  const end=e=>{ps.delete(e.pointerId);if(ps.size===0)start=null;else if(ps.size===1){const [a]=[...ps.values()];start={x:a.x,y:a.y,v:{...v}}}};
  svg.addEventListener("pointerup",e=>{if(!moved&&e.pointerType!=="mouse"){const now=Date.now();if(now-lastTap<300){zoomAt(e.clientX,e.clientY,2);moved=true}lastTap=now}end(e)});
  svg.addEventListener("pointercancel",end);
+ svg.addEventListener("touchmove",e=>{if(e.touches.length>1||v.w<999)e.preventDefault()},{passive:false});
+ ["gesturestart","gesturechange"].forEach(t=>svg.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  svg.addEventListener("dblclick",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,2)});
  /* um arraste ou pinça não vira "toque no mapa" */
  svg.addEventListener("click",e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
@@ -75,7 +79,7 @@ document.addEventListener("change",e=>{if(e.target.id!=="o5bzSel")return;setTime
 document.addEventListener("click",e=>{if(e.target.closest("nav button[data-v],.g9,#subT button"))setTimeout(()=>document.querySelectorAll("svg[data-mz]").forEach(s=>s._mz.tiles()),120)});
 const st=document.createElement("style");st.textContent=`
 .mzWrap{position:relative}
-.mzWrap svg{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.mzWrap svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mzWrap.zoomed svg{touch-action:none}
 .mzWrap svg:active{cursor:grabbing}
 .mzWrap svg g.mzT image{transition:opacity .2s}
