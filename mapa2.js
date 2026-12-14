@@ -21,13 +21,13 @@ sec.innerHTML=`
  <div class="m2row"><label class="m2search"><span class="sr">Buscar no mapa</span><span data-ic="search"></span><input id="m2q" type="search" placeholder="Buscar no mapa" autocomplete="off"></label>
   <button type="button" class="m2btn" id="m2hf" aria-pressed="false"><span data-ic="eye-off"></span><span class="t">Ocultar achados</span></button></div>
  <div class="m2chips" id="m2chips" role="group" aria-label="Categorias"></div>
- <div class="m2count" id="m2count" role="status" aria-live="polite"></div>
+ <div class="m2count" id="m2count" role="status" aria-live="polite"></div><small class="m2cr">Dados: Open GTA 6 Map (CC BY 4.0) · GTADB</small>
 </div>
 <div class="m2stage"><svg id="m2svg" viewBox="0 0 1000 1000" role="group" aria-label="Mapa de Leonida com os pontos" preserveAspectRatio="xMidYMid meet">${R.REG}</svg></div>
 <div class="m2next" id="m2next"></div>
 <div class="m2sheet" id="m2sheet" hidden role="dialog" aria-modal="false" aria-labelledby="m2shT"></div>
 <button type="button" class="m2credBtn" id="m2credBtn" aria-expanded="false" aria-controls="m2credBox">ⓘ Créditos e mais</button>
-<div class="m2credBox" id="m2credBox" hidden><p class="mut">Mapa: YANIS v18 · GTADB.ORG (CC BY 4.0), cores alteradas. Pinos por bairro são aproximados.</p><a href="https://map.gtadb.org" target="_blank" rel="noopener">Mapa da comunidade (GTADB.ORG)</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença CC BY 4.0</a><a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Abrir no Map Genie (site externo)</a><button type="button" id="m2old">Lista antiga e notas</button></div>`;
+<div class="m2credBox" id="m2credBox" hidden><p class="mut">Mapa: YANIS v18 · GTADB.ORG (CC BY 4.0), cores alteradas. Posições exatas: Open GTA 6 Map (fbritoferreira), CC BY 4.0, convertidas para este mapa.</p><p class="mut m2leg"><span class="lg ex"></span> posição exata · <span class="lg ap"></span> aproximada · <span class="lg rg"></span> região (centro do bairro)</p><a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (dados de posição)</a><a href="https://map.gtadb.org" target="_blank" rel="noopener">Mapa da comunidade (GTADB.ORG)</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença CC BY 4.0</a><a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener">Abrir no Map Genie (site externo)</a><button type="button" id="m2old">Lista antiga e notas</button></div>`;
 main.appendChild(sec);
 const nb=document.createElement("button");nb.dataset.v="mapa2";nb.textContent="🗺️ Mapa";{const mgB=nav.querySelector('button[data-v="mgenie"]');if(mgB)mgB.parentNode.insertBefore(nb,mgB);else nav.appendChild(nb)}
 /* o Map Genie embutido sai do menu (continua como link externo) */
@@ -94,8 +94,10 @@ function render(){
   if(g.pts.length===1){const p=g.pts[0],d=R.isDone(p),pr=perdivelAgora(p);
    a.setAttribute("aria-label",`${(R.CATS[p.cat]||["",""])[1]}: ${p.nome}${d?" (encontrado)":""}${pr?" — perdível":""}`);
    if(pr){const h=document.createElementNS(NS,"circle");h.setAttribute("cx",p.x);h.setAttribute("cy",p.y);h.setAttribute("r",14*u);h.setAttribute("class","m2perd");h.setAttribute("stroke-width",3*u);a.appendChild(h)}
-   const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",(p.ex||p.aj?9:7)*u);
-   c.setAttribute("fill",d?"#4b4766":cor(p.cat));c.setAttribute("stroke","#0d1021");c.setAttribute("stroke-width",2*u);a.appendChild(c);
+   const c=document.createElementNS(NS,"circle");c.setAttribute("cx",p.x);c.setAttribute("cy",p.y);c.setAttribute("r",(p.pc==="exata"?9:p.ex||p.aj?8:7)*u);
+   /* selo no mapa: exata = contorno branco cheio; aproximada = contorno tracejado; região = sem contorno */
+   c.setAttribute("fill",d?"#4b4766":cor(p.cat));c.setAttribute("stroke",p.pc==="exata"?"#ffffff":"#0d1021");c.setAttribute("stroke-width",(p.pc==="exata"?2.5:2)*u);if(p.pc==="aproximada")c.setAttribute("stroke-dasharray",`${3*u} ${2*u}`);c.setAttribute("class","m2pc-"+(p.pc||"regiao"));a.appendChild(c);
+   a.setAttribute("aria-label",a.getAttribute("aria-label")+(p.pc==="exata"?" · posição exata":p.pc==="aproximada"?" · posição aproximada":" · região aproximada"));
    /* alvo de toque invisível de 44 px */
    const t=document.createElementNS(NS,"circle");t.setAttribute("cx",p.x);t.setAttribute("cy",p.y);t.setAttribute("r",22*u);t.setAttribute("fill","transparent");a.appendChild(t)}
   else{const n=g.pts.length,pend=g.pts.filter(p=>!R.isDone(p)).length,pr=g.pts.some(perdivelAgora);const rr=(n>99?17:n>9?15:13)*u;

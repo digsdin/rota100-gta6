@@ -104,7 +104,7 @@ function ficha(p,forceLvl){const c=CATS[p.cat]||["📍",""],done=isDone(p),mg=MG
   :lv==="pista"?`<p>📍 <b>${hx(p.bairro||"—")}</b></p><p>💡 ${hx(pista(p))}</p>`
   :`<p>📍 <b>${hx(p.bairro||"—")}</b></p><p>${hx(p.txt).replace(/\b(\d{4,}|[A-Z]{5,})\b/g,"<code>$1</code>")}</p>`;
  fi.firstElementChild.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h2 id="fT" style="margin:0">${c[0]} ${hx(p.nome)}</h2><button class="ghost" data-fx>✕</button></div>
- <div class="fmeta"><span>${hx(c[1])}</span><span>${p.cap>=6?"Depois da história":"Libera no Cap. "+p.cap}${p.capEst?" (estimado)":""}</span>${p.perdivel?`<span style="background:#3a1010;color:#ffb3b3">⚠ Perdível: some no fim do Cap. ${p.prazo}</span>`:""}${p.x!=null?`<span>${p.aj?"Posição ajustada por você":p.ex?"Perto de: "+hx(p.ex)+" (GTADB)":"Posição aproximada por bairro"}</span>`:""}</div>
+ <div class="fmeta"><span>${hx(c[1])}</span><span>${p.cap>=6?"Depois da história":"Libera no Cap. "+p.cap}${p.capEst?" (estimado)":""}</span>${p.perdivel?`<span style="background:#3a1010;color:#ffb3b3">⚠ Perdível: some no fim do Cap. ${p.prazo}</span>`:""}${p.x!=null?(s=>`<span class="selo ${s?s[0]:""}" title="${p.pf==="opengta6map"?"Fonte: Open GTA 6 Map, CC BY 4.0":p.pf==="gtadb"?"Fonte: GTADB, CC BY 4.0":p.pf==="voce"?"Ajustada por você":"Centro do bairro"}">${p.aj?"📍 Posição ajustada por você":s?s[1]:"Região aproximada"}${p.ex&&p.pc!=="exata"?" · perto de "+hx(p.ex):""}</span>`)(window.R100&&R100.selo&&R100.selo(p)):""}</div>
  <div class="lv"><button data-lv="destino">Só o destino</button><button data-lv="pista">Uma pista</button><button data-lv="resposta">Resposta</button></div>
  <div class="fbody">${body}</div>
  <div class="fotoSlot" data-pid="${p.id}"></div>
@@ -151,7 +151,7 @@ const curP=()=>PTS.filter(p=>p.x!=null&&(S.spAll||p.cap<=S.cap));
 function drawPerto(){const r=+document.getElementById("pR").value;document.getElementById("pRv").textContent=r>=1000?(r/1000).toFixed(1).replace(".",",")+" km":r+" m";
  const pts=curP(),bz={};pts.forEach(p=>{(bz[p.bairro]=bz[p.bairro]||[]).push(p)});
  let h=REG+`<style>.rl{font:700 22px Inter;fill:#ffffff55;text-anchor:middle}.bl{font:600 15px Inter;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#081a2a;stroke-width:4;pointer-events:none}</style>`;
- Object.entries(bz).forEach(([n,l])=>{const[x,y]=B[n],left=l.filter(p=>!isDone(p)).length;h+=`<circle cx="${x}" cy="${y}" r="${5+Math.min(10,Math.sqrt(l.length)*1.5)}" fill="${left?"#22e3cf":"#5a4a75"}" opacity=".85"/>`});
+ Object.entries(bz).forEach(([n,l])=>{if(!B[n])return;const[x,y]=B[n],left=l.filter(p=>!isDone(p)).length;h+=`<circle cx="${x}" cy="${y}" r="${5+Math.min(10,Math.sqrt(l.length)*1.5)}" fill="${left?"#22e3cf":"#5a4a75"}" opacity=".85"/>`});
  if(me){const ru=r/M_PER_U;h+=`<circle cx="${me.x}" cy="${me.y}" r="${ru}" fill="#ff3d9a22" stroke="#ff3d9a" stroke-width="3" stroke-dasharray="8 6"/><circle cx="${me.x}" cy="${me.y}" r="11" fill="#ff3d9a" stroke="#fff" stroke-width="3"/>`}
  document.getElementById("pM").innerHTML=h;
  const T=document.getElementById("pTit"),L=document.getElementById("pList");

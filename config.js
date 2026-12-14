@@ -35,7 +35,17 @@ sec.innerHTML=`<div class="card"><h2>Configurações</h2><p class="mut">Backup d
  <button type="button" class="ghost dangerBtn" id="cfZero">Zerar tudo…</button>
 </div>`;
 main.appendChild(sec);
-setTimeout(()=>{const v=document.createElement("p");v.id="cfVer";v.className="mut";v.style.cssText="text-align:center;margin:16px 0 0";v.textContent="Rota 100% · versão "+((window.R100&&window.R100.versao)||"");sec.appendChild(v);const fa=document.createElement("p");fa.className="fanW";fa.textContent="ℹ️ App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two.";const h=sec.querySelector("h2");if(h)h.after(fa);else sec.prepend(fa)},0);
+setTimeout(()=>{const v=document.createElement("p");v.id="cfVer";v.className="mut";v.style.cssText="text-align:center;margin:16px 0 0";v.textContent="Rota 100% · versão "+((window.R100&&window.R100.versao)||"");sec.appendChild(v);const fa=document.createElement("p");fa.className="fanW";fa.textContent="ℹ️ App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two.";const h=sec.querySelector("h2");if(h)h.after(fa);else sec.prepend(fa);
+ const fl=document.createElement("details");fl.className="card fontes";fl.id="cfFontes";fl.innerHTML=`<summary><b>📚 Fontes e licenças</b></summary>
+ <p class="fanW">ℹ️ App de fã, não oficial. Sem vínculo com a Rockstar Games ou a Take-Two. Nomes e marcas de GTA pertencem aos donos.</p>
+ <ul>
+ <li><b>Posições exatas dos itens:</b> <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a>. Alteração: coordenadas convertidas para o nosso mapa e casadas com os nossos itens.</li>
+ <li><b>Imagem do mapa e pontos de referência:</b> <a href="https://map.gtadb.org" target="_blank" rel="noopener">YANIS v18 · GTADB.ORG / Map GTA contributors</a>, CC BY 4.0. Alteração: cores e recorte em blocos.</li>
+ <li><b>Resumos de missão e lista de veículos:</b> <a href="https://gta.wiki" target="_blank" rel="noopener">GTA Wiki</a>, CC BY-SA 4.0, adaptados para o português.</li>
+ <li><b>Prints da comunidade:</b> enviados por jogadores com autorização de uso no Rota 100%, com crédito “Comunidade Rota 100%”, depois de moderação.</li>
+ <li><b>Ícones:</b> <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a>, licença ISC.</li>
+ <li><b>Selos de posição:</b> ✅ exata (fonte aberta, item a item) · 🟠 aproximada (prédio ou ponto de referência próximo) · 🟡 região (centro do bairro).</li>
+ </ul>`;sec.appendChild(fl)},0);
 const nb=document.createElement("button");nb.dataset.v="config";nb.textContent="⚙️ Configurações";nb.className="navOld";if(nav)nav.appendChild(nb);
 /* atalho no menu (gaveta), junto do Modo live */
 const lw=document.querySelector("#side .liveW")||nav;
