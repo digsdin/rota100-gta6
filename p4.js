@@ -68,7 +68,7 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
   if(Date.now()-t0<4000&&!document.querySelector("#ficha.on,dialog[open]")){location.reload();return}
   const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");d.innerHTML='<span>Nova versão do Rota 100% disponível.</span><button type="button" class="go">Atualizar</button><button type="button" class="ghost" aria-label="Depois">✕</button>';
   d.querySelector(".go").onclick=()=>location.reload();d.querySelector(".ghost").onclick=()=>d.remove();document.body.appendChild(d)});
- navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{const chk=()=>r.update().catch(()=>{});chk();setInterval(()=>{if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")chk()})}).catch(()=>{})});
 let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ib.hidden=false});
 const ib=document.createElement("button");ib.className="tool";ib.type="button";ib.textContent="📲 Instalar";ib.hidden=true;document.getElementById("capBar").appendChild(ib);
 ib.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;ib.hidden=true}};

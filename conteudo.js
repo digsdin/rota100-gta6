@@ -110,6 +110,9 @@ const OBJ={
 "the end of the road":"Missão final."};
 const TRM={"gone fishing":"Just Like Paradise","breakfast run":"Trust","the cartel heist":"Break the Bank","child s play":"Family Matters","headliners":"DWNFALL","vcia takedown":"Hi-Jacked","operation savage glory":"Snow Storm"};
 const done=(ci,mi)=>!!S.m[ci+"-"+mi];
+/* perdível → missão: "ultima" = última chance antes de o local sumir; "abre" = fica disponível a partir dela. Tirado do texto de cada item. */
+R.perdMissao={md0:["Down to Earth","abre"],t5:["Down to Earth","abre"],t0:["Home Sweet Home","ultima"],t1:["Home Sweet Home","ultima"],t2:["Home Sweet Home","ultima"],t3:["Home Sweet Home","ultima"],t4:["Home Sweet Home","ultima"],
+ cd12_12:["Checking Out","ultima"],t25:["Checking Out","ultima"],t26:["Checking Out","ultima"],t27:["Checking Out","ultima"],t45:["The Cartel Heist","ultima"],t46:["The Cartel Heist","ultima"],t76:["The End of the Road","ultima"]};
 function nextOf(ci){const L=CHS[ci]||[];for(let i=0;i<L.length;i++)if(!done(ci,i))return i;return -1}
 function nextAny(){for(let c=0;c<CHS.length;c++){const i=nextOf(c);if(i>=0)return[c,i]}return null}
 function find(name){const k=nz(name);for(let c=0;c<CHS.length;c++){const i=CHS[c].findIndex(n=>nz(n)===k);if(i>=0)return[c,i]}return null}
@@ -119,15 +122,15 @@ function guia(ci,mi){
  const n=CHS[ci][mi],k=nz(n),na=nextAny(),liberado=done(ci,mi)||(na&&na[0]===ci&&na[1]===mi)||S.spAll;
  const tips=(CH[ci].t||[]).map(t=>`<li>${t[1]}</li>`).join("");
  const doCap=(window.PONTOS||[]).filter(p=>p.perdivel&&(p.prazo||p.cap)===ci+1&&!R.isDone(p));
- const ligada=p=>{const t=nz(p.nome+" "+(p.txt||""));return CHS[ci].map((m,j)=>[j,nz(m)]).filter(([j,m])=>m.length>4&&t.includes(m)).map(([j])=>j)};
- const ultima=mi===CHS[ci].length-1;
+ const PM=R.perdMissao,ultima=mi===CHS[ci].length-1;
+ const ligada=p=>{const v=PM[p.id];if(v){const j=CHS[ci].findIndex(m=>nz(m)===nz(v[0]));return j>=0?[j]:[]}const t=nz(p.nome+" "+(p.txt||""));return CHS[ci].map((m,j)=>[j,nz(m)]).filter(([j,m])=>m.length>4&&t.includes(m)).map(([j])=>j)};
  const perd=doCap.filter(p=>{const l=ligada(p);return l.length?l.includes(mi):ultima});
- const soltos=doCap.filter(p=>!ligada(p).length).length;
+ const soltos=0;
  const tr=TRM[k];
  dlg.innerHTML=`<div class="mgH"><h3 id="mgGT">📖 ${hx(n)}</h3><button type="button" class="ghost" data-gx aria-label="Fechar guia">✕</button></div>
  <small>${hx(CH[ci].n)} · missão ${mi+1} de ${CHS[ci].length}${done(ci,mi)?" · ✅ feita":""}</small>
- <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} ligado${perd.length>1?"s":""} a esta missão${ultima?" ou ao fim do capítulo":""}.</b> Pegue antes de terminar.</li>`:""}${!ultima&&soltos?`<li>${soltos} perdíve${soltos>1?"is":"l"} do capítulo sem missão definida: somem no fim do capítulo (aparecem no guia da última missão).</li>`:""}</ul>
- ${perd.length?`<div class="mgP">${perd.slice(0,5).map(p=>`<button type="button" class="ghost" data-gp="${hx(p.id)}">${hx(p.nome)}</button>`).join("")}${perd.length>5?`<small>+${perd.length-5} no mapa (chip Perdíveis)</small>`:""}</div>`:""}
+ <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} desta missão.</b> Veja abaixo se é a última chance ou se ele abre aqui.</li>`:""}${!ultima&&soltos?`<li>${soltos} perdíve${soltos>1?"is":"l"} do capítulo sem missão definida: somem no fim do capítulo (aparecem no guia da última missão).</li>`:""}</ul>
+ ${perd.length?`<div class="mgP">${perd.slice(0,6).map(p=>`<button type="button" class="ghost" data-gp="${hx(p.id)}">${hx(p.nome)}${PM[p.id]?` <small>· ${PM[p.id][1]==="abre"?"abre nesta missão":"última chance"}</small>`:""}</button>`).join("")}${perd.length>5?`<small>+${perd.length-5} no mapa (chip Perdíveis)</small>`:""}</div>`:""}
  <h4>Objetivo</h4><p class="${liberado?"":"fbBlur"}" data-gobj>${hx(OBJ[k]||"Sem resumo ainda.")}</p>${liberado?"":`<button type="button" class="ghost" data-gs>Mostrar objetivo (pode ter spoiler)</button>`}
  <h4>Recompensa</h4><p>${tr?`🏆 Troféu <b>${hx(tr)}</b>.`:"Sem fonte aberta confiável ainda."} Sabe algo? Use “Reportar erro” na ficha.</p>
  <small class="mgCr">${WIKI}</small>`;
@@ -205,17 +208,31 @@ addEventListener("load",()=>setTimeout(()=>{const N=R.newsAll||[],v=R.versao;if(
  if(!document.querySelector("#onb.on"))d.showModal()},1500));
 
 /* ===== capítulo futuro com spoilers desligados: confirmar antes de revelar ===== */
+const capAt=()=>S.cap||1,futuro=i=>!S.spAll&&i+1>capAt();
+const dC=document.createElement("dialog");dC.className="mgGuia";dC.setAttribute("aria-labelledby","dcT");main.appendChild(dC);
+let liberado={};
 document.addEventListener("click",e=>{const t=e.target.closest("[data-ch]");if(!t||t.tagName==="INPUT"||!/^\d+$/.test(t.dataset.ch))return;
- const i=+t.dataset.ch,cap=S.cap||1;if(S.spAll||i+1<=cap||(S.open&&S.open[i]))return;
- if(!confirm(`O Capítulo ${i+1} está à frente de onde você está (Cap. ${cap}). Abrir mostra nomes de missões e guias. Revelar mesmo assim?`)){e.preventDefault();e.stopImmediatePropagation()}},true);
+ const i=+t.dataset.ch;if(!futuro(i)||(S.open&&S.open[i])||liberado[i])return;
+ e.preventDefault();e.stopImmediatePropagation();
+ dC.innerHTML=`<h3 id="dcT">Revelar o Capítulo ${i+1}?</h3><p>Você está no Cap. ${capAt()} com spoilers desligados. Abrir mostra nomes de missões e guias desse capítulo.</p><div class="fact"><button type="button" class="ghost" data-dn>Agora não</button><button type="button" class="go" data-ds>Revelar</button></div>`;
+ dC.querySelector("[data-dn]").onclick=()=>dC.close();dC.querySelector("[data-ds]").onclick=()=>{dC.close();liberado[i]=1;t.click();setTimeout(()=>{delete liberado[i]},0)};dC.showModal()},true);
+function fechaFuturos(){if(S.spAll||!S.open)return;let ch=false;Object.keys(S.open).forEach(k=>{if(S.open[k]&&+k+1>capAt()){S.open[k]=0;ch=true}});
+ if(ch){save();try{if(typeof drawChaps==="function")drawChaps()}catch(x){}}}
+let spAnt=S.spAll,capAnt=S.cap;
+document.addEventListener("click",()=>setTimeout(()=>{if((spAnt&&!S.spAll)||S.cap!==capAnt)fechaFuturos();spAnt=S.spAll;capAnt=S.cap},80));
+document.addEventListener("change",()=>setTimeout(()=>{if((spAnt&&!S.spAll)||S.cap!==capAnt)fechaFuturos();spAnt=S.spAll;capAnt=S.cap},80));
+
 
 /* ===== troféus automáticos (só marca, nunca desmarca) ===== */
-R.autoTr=(TR)=>{S.tr=S.tr||{};S.trAuto=S.trAuto||{};let ch=false;
+R.autoTr=(TR)=>{R.trList=TR;S.tr=S.tr||{};S.trAuto=S.trAuto||{};let ch=false;
  const cap=c=>CHS[c]&&CHS[c].every((_,i)=>done(c,i)),mis=n=>{const f=find(n);return f&&done(f[0],f[1])};
  const rule={"just like paradise":()=>mis("Gone Fishing"),"paradise lost":()=>cap(0),"t s ass drug money":()=>cap(1),"vice city baby":()=>cap(2),"top of the world ma":()=>cap(3),"you gotta know when to get off":()=>cap(4),
   "trust":()=>mis("Breakfast Run"),"break the bank":()=>mis("The Cartel Heist"),"family matters":()=>mis("Child's Play"),"dwnfall":()=>mis("Headliners"),"hi jacked":()=>mis("VCIA Takedown"),"snow storm":()=>mis("Operation Savage Glory")};
- TR.forEach(([n],i)=>{const f=rule[nz(n)];if(f&&!S.tr[i]&&f()){S.tr[i]=true;S.trAuto[i]=1;ch=true}});
- if(TR.length&&!S.tr[0]&&TR.slice(1).every((_,i)=>S.tr[i+1])){S.tr[0]=true;S.trAuto[0]=1;ch=true}
+ TR.forEach(([n],i)=>{const f=rule[nz(n)];if(!f)return;const ok=!!f();
+  if(ok&&!S.tr[i]){S.tr[i]=true;S.trAuto[i]=1;ch=true}
+  else if(!ok&&S.tr[i]&&S.trAuto[i]){delete S.tr[i];delete S.trAuto[i];ch=true}}); /* marcado sozinho e a missão foi desmarcada: volta a pendente */
+ const outros=TR.slice(1).every((_,i)=>S.tr[i+1]);
+ if(TR.length&&!S.tr[0]&&outros){S.tr[0]=true;S.trAuto[0]=1;ch=true}else if(S.tr[0]&&S.trAuto[0]&&!outros){delete S.tr[0];delete S.trAuto[0];ch=true}
  if(ch&&typeof save==="function")save();return ch};
 
 R.trFalta=(n,i)=>{const k=nz(n),cnt=c=>{const L=(window.PONTOS||[]).filter(p=>c.includes(p.cat));return[L.filter(R.isDone).length,L.length]};
@@ -226,7 +243,7 @@ R.trFalta=(n,i)=>{const k=nz(n),cnt=c=>{const L=(window.PONTOS||[]).filter(p=>c.
  const COL={"positive mental attitude":["md","pontos de meditação"],"you wainker":["wk","locais de WAiNK no app"],"the shootist":["sr","estandes de tiro"],"top fun":["dr","locais de drone"],"don t touch my deck":["cd,tk","cartas (o troféu pede 3 conjuntos)"]};
  if(MAP[k])return MAP[k]();
  if(COL[k]){const[a,b]=cnt(COL[k][0].split(","));return b?`No app: ${a} de ${b} ${COL[k][1]}`:""}
- if(k==="vice got a price platina")return"";
+ if(k==="vice got a price platina"){const L=window.R100.trList||[];const f=L.length?L.slice(1).filter((_,j)=>!S.tr[j+1]).length:0;return f?`Faltam ${f} de ${L.length-1} troféus`:""}
  return"Requisito acompanhado só no jogo"};
 
 /* ===== garagem ===== */

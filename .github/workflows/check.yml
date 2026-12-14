@@ -11,3 +11,4 @@ jobs:
       - run: python tests/check.py
       - run: python tests/test_backup.py
       - run: python tests/test_paginas.py
+      - run: python tests/test_links.py
