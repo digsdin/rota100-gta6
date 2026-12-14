@@ -49,7 +49,7 @@ const SPEED=900;/* metros por minuto de carro, aproximado */
 const RF=new Set(S.rCats||[]);
 const sec=document.createElement("section");sec.className="view";sec.id="hoje";
 sec.innerHTML=`<div class="card"><h2>Rota de hoje</h2><div class="mut">Diga quanto tempo você tem. O app monta uma rota com os itens que faltam, perto um do outro, respeitando o seu capítulo. Tempos e distâncias são estimativas.</div>
-<div class="chips2" id="hT">${[20,40,90].map(t=>`<button data-t="${t}">${t} min</button>`).join("")}</div>
+<div class="chips2" id="hT">${[[30,"30 min"],[60,"1 h"],[120,"2 h"]].map(([t,l])=>`<button data-t="${t}">${l}</button>`).join("")}</div>
 <div class="chips2" id="hC"></div>
 <div class="mut" id="hFrom" style="font-size:13px"></div>
 <div class="fact"><button class="go" id="hGo">Montar rota</button><button class="ghost" id="hSaved">❤️ Rota com os salvos</button></div></div>
@@ -57,7 +57,7 @@ sec.innerHTML=`<div class="card"><h2>Rota de hoje</h2><div class="mut">Diga quan
 <div class="card"><h3 id="hTit">Escolha o tempo e toque em Montar rota</h3><div id="hL"></div></div>`;
 document.getElementById("perto").after(sec);
 const nbH=document.createElement("button");nbH.dataset.v="hoje";nbH.textContent="⏱️ Rota de hoje";const pb=document.querySelector('#side nav button[data-v="perto"]');if(pb)pb.after(nbH);
-let T=S.hT||40,route=S.route||[];
+let T=S.hT||60,route=S.route||[];
 const CG={"🃏 Cartas":["cd","tk"],"🦩 Flamingos":["fl"],"⌚ Relógios":["wt"],"📸 WAiNK":["wk"],"🦹 Crimes":["go","bn","pd"],"🔫 Armas":["tw"],"📖 Revistas":["tm","bk"],"🌊 Mar":["uw","ks"]};
 document.getElementById("hC").innerHTML=Object.keys(CG).map(k=>`<button data-cg="${k}" class="${!RF.size||CG[k].some(c=>RF.has(c))?"on":""}">${k}</button>`).join("");
 const hT=document.getElementById("hT");const markT=()=>hT.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.t===T));markT();

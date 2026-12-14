@@ -3,7 +3,7 @@
 const side=document.getElementById("side");if(!side)return;
 const nav=side.querySelector("nav");if(!nav)return;
 const G=[
- ["inicio","🏠","Início",[["home","🏠 Início"]]],
+ ["inicio","🏠","Hoje",[["home","🏠 Hoje"]]],
  ["ordem","📜","Tudo em ordem",[["inicio","📋 Passo a passo"],["ordem","📜 Ordem"],["rota","🧭 Rota"],["hoje","📅 Rota de hoje"]]],
  ["check","✅","Checklist 100%",[["check","✅ Checklist"]]],
  ["mapa","🗺️","Mapa",[["mapa2","🗺️ Mapa"],["perto","📍 Perto de mim"],["calor","🔥 Calor"],["mapa","🏙️ Rota no mapa"]]],

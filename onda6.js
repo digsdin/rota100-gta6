@@ -4,7 +4,7 @@
 const main=document.querySelector("main"),old=document.getElementById("inicio"),nav=document.querySelector("#side nav");
 if(!main||!old||!nav)return;
 const home=document.createElement("section");home.className="view";home.id="home";main.insertBefore(home,old);
-const nb=document.createElement("button");nb.dataset.v="home";nb.textContent="🏠 Início";nav.insertBefore(nb,nav.firstChild);
+const nb=document.createElement("button");nb.dataset.v="home";nb.textContent="🏠 Hoje";nav.insertBefore(nb,nav.firstChild);
 const ob=nav.querySelector('button[data-v="inicio"]');if(ob)ob.textContent="📋 Passo a passo";
 const bb=document.querySelector('.bbar [data-v="inicio"]');if(bb)bb.dataset.v="home";
 const hx=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -25,39 +25,38 @@ function render(){
  const news=(typeof window.R100.news!=="undefined"&&window.R100.news)||null;
  const R0=2*Math.PI*44;
  const keep=document.querySelector(".o5res");if(keep)keep.remove();
+ const L=S.last||null;const NOMES={ordem:"Tudo em ordem",inicio:"Passo a passo",rota:"Rota",hoje:"Rota de hoje",mapa2:"Mapa",perto:"Perto de mim",calor:"Calor",db:"Coleções",cats2:"Categorias",eggs:"Easter eggs",check:"Checklist 100%",descobrir:"Descobrir",guias:"Guias",up:"Upgrades",fim:"Finais",novidades:"Novidades",mapa:"Rota no mapa"};
+ const lp=L&&L.id&&window.R100.byId(L.id);
  home.innerHTML=`
  <div class="card h6hero">
   <svg class="h6ring" viewBox="0 0 100 100" role="img" aria-label="${hx(pct)} do 100%"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" stroke-dasharray="${R0}" stroke-dashoffset="${R0*(1-Math.min(100,pn)/100)}"/><text x="50" y="57">${hx(pct)}</text></svg>
-  <div class="h6hi"><div class="h6k">${cap>=6?"Depois da história":"Capítulo "+cap} · GTA VI</div><h2>${nome?"Bem-vindo de volta, "+hx(nome):"Seu 100% em Leonida"}</h2>
-  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span><b>${done}</b>/${P.length} itens</span><span><b>${stD}</b>/${stN} passos</span></div></div>
+  <div class="h6hi"><div class="h6k">Hoje · ${cap>=6?"depois da história":"Capítulo "+cap}</div><h2>${nome?"Bora, "+hx(nome)+"!":"Sua sessão de hoje"}</h2>
+  <div class="h6m"><span><b>${md}</b>/${mt} missões</span><span><b>${done}</b>/${P.length} itens</span></div></div>
  </div>
  ${miss?`<button type="button" class="h6warn" data-h6="miss">⚠ <b>${miss} ${miss===1?"item some":"itens somem"}</b> no fim do capítulo ${cap}. Ver quais →</button>`:""}
  <div class="h6two">
-  ${st?`<button type="button" class="card h6go" data-h6="passo"><span class="h6k">📋 Próximo passo da história · ${(S.ic||0)+1}/${stN}</span><b>${hx(st.t)}</b><span class="h6s">Cap. ${st.c} · abrir passo a passo →</span></button>`:""}
+  ${L&&L.v&&L.v!=="home"&&NOMES[L.v]?`<button type="button" class="card h6go" data-h6="cont"><span class="h6k">↩ Continuar de onde parou</span><b>${hx(lp?lp.nome:NOMES[L.v])}</b><span class="h6s">${hx(NOMES[L.v])}${L.t?" · "+new Date(L.t).toLocaleString("pt-BR",{weekday:"short",hour:"2-digit",minute:"2-digit"}):""} →</span></button>`:""}
   ${nxN?`<button type="button" class="card h6go" data-h6="ordem"><span class="h6k">📜 Próximo item na ordem</span><b>${hx(nxN)}</b><span class="h6s">abrir Tudo em ordem →</span></button>`:""}
  </div>
- <div id="h6res"></div>
- <h3 class="h6t">Atalhos</h3>
- <div class="h6grid">
-  ${[["hoje","📅","Rota de hoje","20 a 90 min"],["perto","📍","Perto de mim","o que tem aqui"],["srch","🔍","Buscar","código, item, lugar"],["descobrir","✨","Descobrir","um ponto por vez"],["mgenie","🗺️","Mapa","interativo"],["live","📺","Modo live","para a stream"]].map(([k,i,t,s])=>`<button type="button" data-h6="${k}"><span class="i">${i}</span><b>${t}</b><small>${s}</small></button>`).join("")}
- </div>
- <h3 class="h6t">Coleções</h3>
- <div class="card h6col">${col.map(([c,o])=>{const p=Math.round(o.d/o.t*100);return `<button type="button" class="h6c" data-h6="db" data-cat="${c}"><span>${R.CATS[c][0]} ${hx(R.CATS[c][1])}</span><span class="h6bar"><i style="width:${p}%"></i></span><span class="h6n">${o.d}/${o.t}</span></button>`}).join("")}
-  <button type="button" class="h6more" data-h6="cats">Ver todas as categorias →</button></div>
- <h3 class="h6t">História</h3>
- <div class="card h6col">${chs.map((c,i)=>{const p=Math.round(c.d/c.t*100),lock=!S.spAll&&i+1>cap;return `<button type="button" class="h6c ${i+1===cap?"cur":""}" data-h6="rota"><span>${lock?"🔒 Capítulo "+(i+1):hx(c.n)}</span><span class="h6bar"><i style="width:${p}%"></i></span><span class="h6n">${c.d}/${c.t}</span></button>`}).join("")}</div>
- ${news?`<button type="button" class="card h6news" data-h6="novidades"><span class="h6k">🆕 Novidade · ${hx(news[0])}</span><b>${hx(news[1])}</b></button>`:""}`;
+ <div class="card h6rt"><div class="h6k">📅 Rota de hoje: quanto tempo você tem?</div>
+  <div class="h6tm">${[[30,"30 min"],[60,"1 h"],[120,"2 h"]].map(([m,t])=>`<button type="button" data-h6="tempo" data-min="${m}">${t}</button>`).join("")}</div></div>
+ <div id="h6res"></div>`;
  const res=keep;const slot=home.querySelector("#h6res");if(res&&slot)slot.appendChild(res);
 }
 home.addEventListener("click",e=>{const b=e.target.closest("[data-h6]");if(!b)return;const a=b.dataset.h6;
  if(a==="miss"){(document.getElementById("missBtn")||{click(){}}).click();return}
  if(a==="passo")return go("inicio");
+ if(a==="cont"){const L=S.last||{};const p=L.id&&window.R100.byId(L.id);return go(L.v,()=>{if(p)window.R100.ficha(p)})}
+ if(a==="tempo"){const m=b.dataset.min;return go("hoje",()=>{const t=document.querySelector(`#hT [data-t="${m}"]`);if(t)t.click();const g=document.getElementById("hGo");if(g)g.click()})}
  if(a==="ordem")return go("ordem",()=>{const c=document.querySelector(".o4cur");if(c)c.scrollIntoView({block:"center",behavior:"smooth"})});
  if(a==="srch"){(document.getElementById("tbSrch")||{click(){}}).click();return}
  if(a==="live"){(document.getElementById("liveBtn")||{click(){}}).click();return}
  if(a==="db")return go("db",()=>{const t=document.querySelector(`[data-db="${b.dataset.cat}"]`);if(t)t.click()});
  if(a==="cats")return go("cats2");
  go(a)});
+/* guarda onde a pessoa parou: última tela aberta e último item visto */
+document.addEventListener("click",e=>{const b=e.target.closest("#side nav button[data-v]");if(b&&!["home","config","novidades"].includes(b.dataset.v)){S.last={v:b.dataset.v,t:Date.now()};save()}},true);
+const fiEl=document.getElementById("ficha");if(fiEl)new MutationObserver(()=>{if(fiEl.classList.contains("on")&&fiEl.dataset.pid){const v=(document.querySelector(".view.on")||{}).id;if(v&&v!=="home"){S.last={v,id:fiEl.dataset.pid,t:Date.now()};save()}}}).observe(fiEl,{attributes:true,attributeFilter:["class","data-pid"]});
 let tm;const upd=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(home.classList.contains("on"))render()},150)};
 document.addEventListener("change",upd);
 document.addEventListener("click",e=>{if(e.target.closest('nav button[data-v="home"],.g9[data-g="inicio"],#ficha [data-fd],#nextFab'))setTimeout(render,60)});
@@ -84,6 +83,7 @@ const st=document.createElement("style");st.textContent=`
 .h6go{display:flex;flex-direction:column;gap:4px;text-align:left;cursor:pointer;color:inherit;font:inherit;border:1px solid rgba(255,60,172,.45)!important;transition:transform .15s,border-color .2s}
 .h6go:hover{border-color:#ff3cac!important}.h6go:active{transform:scale(.99)}
 .h6go b{font-size:18px;line-height:1.25}.h6s{font-size:13px;opacity:.75}
+.h6tm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.h6tm button{min-height:52px;border-radius:14px;border:1px solid #22d3ee66;background:#22d3ee14;color:var(--tx);font:inherit;font-size:16px;font-weight:700;cursor:pointer}.h6tm button:active{transform:scale(.97)}
 .h6t{margin:6px 2px -4px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
 .h6grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(min-width:760px){.h6grid{grid-template-columns:repeat(6,1fr)}}
