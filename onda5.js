@@ -46,7 +46,7 @@ const meuB=()=>{const m=S.me;if(!m)return null;let best=null,bd=1e9;for(const[n,
 const pl=document.getElementById("pList");
 if(pl){let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;const mb=meuB();
  pl.querySelectorAll(".prow[data-open]").forEach(r=>{const p=R.byId(r.dataset.open),d=r.querySelector(".dist");if(!p||!d||d.dataset.o5)return;d.dataset.o5=1;
-  if(p.aj)return; /* posição ajustada = exata: mantém metros */
+  if(p.aj||p.ex)return; /* posição ajustada ou pelo prédio: mantém metros */
   if(p.bairro===mb){d.textContent="neste bairro";d.classList.add("o5same")}
   else{const km=d.textContent.replace("~","");d.textContent=`bairro a ~${km}`}});
  busy=false}).observe(pl,{childList:true});}

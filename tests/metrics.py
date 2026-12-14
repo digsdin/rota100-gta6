@@ -57,7 +57,7 @@ def medir(pg, W):
 
 def conteudo(pg):
     return pg.evaluate("""(()=>{const c={};PONTOS.forEach(p=>{c[p.cat]=(c[p.cat]||0)+1});
-      return {pontos:PONTOS.length,com_bairro:PONTOS.filter(p=>p.bairro).length,posicao_exata:PONTOS.filter(p=>p.aj).length,
+      return {pontos:PONTOS.length,com_bairro:PONTOS.filter(p=>p.bairro).length,posicao_exata:PONTOS.filter(p=>p.aj).length,posicao_predio:PONTOS.filter(p=>p.ex).length,
       perdiveis:PONTOS.filter(p=>p.perdivel).length,capitulo_estimado:PONTOS.filter(p=>p.capEst).length,
       categorias:Object.keys(c).length,por_categoria:c,missoes:CH.reduce((a,x)=>a+x.m.split('|').length,0),
       passos_guia:IS.length,requisitos_checklist:35}})()""")
