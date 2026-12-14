@@ -186,7 +186,7 @@ function envio(p){let arq=null;
  dE.innerHTML=`<div class="mgH"><h3 id="envT">📷 Enviar print</h3><button type="button" class="ghost" data-ex aria-label="Fechar">✕</button></div>
  <small>Item: <b>${hx(p.nome)}</b></small>
  <h4>Regras</h4><ul><li>Print seu, tirado no seu jogo. Nada de imagem de site, vídeo ou guia de outra pessoa.</li><li>Mostre o local do item. Sem dados pessoais, nomes de conta ou conteúdo ofensivo.</li><li>JPG, PNG ou WebP até 2 MB.</li><li>Todo print passa por moderação antes de aparecer para os outros. Pode levar alguns dias.</li></ul>
- <label class="envF"><input type="file" accept="image/jpeg,image/png,image/webp" data-ef> <span>Escolher imagem</span></label><div data-ep></div>
+ <label class="envF go"><input type="file" accept="image/jpeg,image/png,image/webp" data-ef class="sr"> <span>📁 Escolher imagem do aparelho</span></label><div data-ep></div>
  <label class="ms tl"><input type="checkbox" data-ec><span><small>Confirmo que o print é meu e autorizo o Rota 100% a exibi-lo no app e nas páginas de compartilhamento, com o crédito “Comunidade Rota 100%”. Posso pedir a remoção pelo “Reportar erro”.</small></span></label>
  <div class="fact"><button type="button" class="go" data-es>Enviar para moderação</button></div><p class="mut" role="status" data-em></p>`;
  const msg=t=>dE.querySelector("[data-em]").textContent=t;

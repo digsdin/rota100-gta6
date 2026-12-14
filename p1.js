@@ -132,7 +132,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".fbtn[data-fid]"
 
 /* lista genérica num modal (perdíveis) */
 function openList(title,list,sub){fi.dataset.pid="";fi.firstElementChild.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><h2 style="margin:0">${hx(title)}</h2><button class="ghost" data-fx>✕</button></div>
- <div class="mlist">${list.map(p=>`<div class="prow" data-open="${p.id}"><span>${(CATS[p.cat]||["📍"])[0]}</span><div><b>${hx(p.nome)}</b><small>${hx(p.bairro||"")} · ${hx(sub(p))}</small></div></div>`).join("")||'<p class="mut">Tudo certo por enquanto.</p>'}</div>`;fi.classList.add("on")}
+ <div class="mlist">${list.map(p=>`<div class="prow" data-open="${p.id}" role="button" tabindex="0" aria-label="Abrir ${hx(p.nome)}"><span>${(CATS[p.cat]||["📍"])[0]}</span><div><b>${hx(p.nome)}</b><small>${hx(p.bairro||"")} · ${hx(sub(p))}</small></div></div>`).join("")||'<p class="mut">Tudo certo por enquanto.</p>'}</div>`;fi.classList.add("on")}
 fi.addEventListener("click",e=>{const r=e.target.closest("[data-open]");if(r){const p=byId(r.dataset.open);if(p)ficha(p)}});
 
 /* ---- Perto de mim ---- */

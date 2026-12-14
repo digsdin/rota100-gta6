@@ -18,7 +18,7 @@ const GC=c=>c; /* tk (bilhetes e cartas da história) é categoria própria, dif
 const sec=document.createElement("section");sec.className="view";sec.id="mapa2";sec.setAttribute("aria-label","Mapa de Leonida");
 sec.innerHTML=`
 <div class="m2top">
- <div class="m2row"><label class="m2search"><span class="sr">Buscar no mapa</span><span data-ic="search"></span><input id="m2q" type="search" placeholder="Buscar no mapa" autocomplete="off"></label>
+ <div class="m2row"><label class="m2search"><span class="sr">Buscar no mapa</span><span data-ic="search"></span><input id="m2q" type="search" placeholder="Buscar no mapa" autocomplete="off"></label><button type="button" class="m2btn" id="m2qx" aria-label="Limpar busca do mapa" hidden>✕</button>
   <button type="button" class="m2btn" id="m2hf" aria-pressed="false"><span data-ic="eye-off"></span><span class="t">Ocultar achados</span></button></div>
  <div class="m2chips" id="m2chips" role="group" aria-label="Categorias"></div>
  <div class="m2count" id="m2count" role="status" aria-live="polite"></div><small class="m2cr">Dados: Open GTA 6 Map (CC BY 4.0) · GTADB</small>
@@ -68,7 +68,9 @@ R.m2=()=>{chips();draw()};
 sec.querySelector("#m2chips").addEventListener("click",e=>{const b=e.target.closest(".m2chip");if(!b)return;
  if(b.hasAttribute("data-perd")){soPerd=!soPerd}else{const c=b.dataset.cat;if(st.off[c])delete st.off[c];else st.off[c]=1;save()}
  chips();draw()});
-let tq;sec.querySelector("#m2q").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{q=nz(e.target.value.trim());draw()},180)});
+const qx=()=>{const i=sec.querySelector("#m2q"),b=sec.querySelector("#m2qx");if(b)b.hidden=!i.value};
+sec.addEventListener("click",e=>{if(e.target.closest("#m2qx")){const i=sec.querySelector("#m2q");i.value="";q="";qx();draw();i.focus()}});
+let tq;sec.querySelector("#m2q").addEventListener("input",e=>{qx();clearTimeout(tq);tq=setTimeout(()=>{q=nz(e.target.value.trim());draw()},180)});
 sec.querySelector("#m2hf").addEventListener("click",()=>{S.hideFound=S.hideFound?0:1;save();document.body.classList.toggle("hf",!!S.hideFound);draw()});
 
 /* ===== desenho: agrupamento por zoom ===== */
@@ -88,7 +90,7 @@ function render(){
  const u=1/pxu; /* 1 px de tela em unidades */
  /* linha da rota: próximos itens pendentes na ordem da história */
  const rota=P().filter(p=>p.src==="t"&&!R.isDone(p)&&libera(p)&&p.x!=null).sort((a,b)=>+a.id.slice(1)-+b.id.slice(1)).slice(0,6);
- if(rota.length>1){const pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",rota.map(p=>p.x+","+p.y).join(" "));
+ if(rota.length>1&&pts.length&&!q){const pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",rota.map(p=>p.x+","+p.y).join(" "));
   pl.setAttribute("class","m2route");pl.setAttribute("stroke-width",3*u);pl.setAttribute("stroke-dasharray",`${8*u} ${6*u}`);lay.appendChild(pl)}
  grupos.forEach((g,i)=>{
   const a=document.createElementNS(NS,"g");a.setAttribute("class","m2g");a.dataset.g=i;a.setAttribute("tabindex","0");a.setAttribute("role","button");
@@ -100,12 +102,12 @@ function render(){
    c.setAttribute("fill",d?"#4b4766":cor(p.cat));c.setAttribute("stroke",p.pc==="exata"?"#ffffff":"#0d1021");c.setAttribute("stroke-width",(p.pc==="exata"?2.5:2)*u);if(p.pc==="aproximada")c.setAttribute("stroke-dasharray",`${3*u} ${2*u}`);c.setAttribute("class","m2pc-"+(p.pc||"regiao"));a.appendChild(c);
    a.setAttribute("aria-label",a.getAttribute("aria-label")+(p.pc==="exata"?" · posição exata":p.pc==="aproximada"?" · posição aproximada":" · região aproximada"));
    /* alvo de toque invisível de 44 px */
-   const t=document.createElementNS(NS,"circle");t.setAttribute("cx",p.x);t.setAttribute("cy",p.y);t.setAttribute("r",22*u);t.setAttribute("fill","transparent");a.appendChild(t)}
+   const t=document.createElementNS(NS,"circle");t.setAttribute("cx",p.x);t.setAttribute("cy",p.y);t.setAttribute("r",26*u);t.setAttribute("fill","transparent");a.appendChild(t)}
   else{const n=g.pts.length,pend=g.pts.filter(p=>!R.isDone(p)).length,pr=g.pts.some(perdivelAgora);const rr=(n>99?17:n>9?15:13)*u;
    a.setAttribute("aria-label",`${n} pontos aqui${pr?", com perdível":""}. Abrir lista`);
    const c=document.createElementNS(NS,"circle");c.setAttribute("cx",g.x);c.setAttribute("cy",g.y);c.setAttribute("r",rr);
    c.setAttribute("class","m2cl"+(pend?"":" ok")+(pr?" pr":""));c.setAttribute("stroke-width",(pr?3:2)*u);a.appendChild(c);
-   const hit=document.createElementNS(NS,"circle");hit.setAttribute("cx",g.x);hit.setAttribute("cy",g.y);hit.setAttribute("r",22*u);hit.setAttribute("fill","transparent");a.appendChild(hit);
+   const hit=document.createElementNS(NS,"circle");hit.setAttribute("cx",g.x);hit.setAttribute("cy",g.y);hit.setAttribute("r",26*u);hit.setAttribute("fill","transparent");a.appendChild(hit);
    const tx=document.createElementNS(NS,"text");tx.setAttribute("x",g.x);tx.setAttribute("y",g.y);tx.setAttribute("class","m2n");tx.style.fontSize=(12*u)+"px";tx.textContent=n;a.appendChild(tx)}
   lay.appendChild(a)});
  /* próximo item em destaque */
@@ -172,7 +174,7 @@ function enquadrar(){const {pts}=filtrados();if(!pts.length||!svg._mz)return;con
  const xs=pts.map(p=>p.x).sort((a,b)=>a-b),ys=pts.map(p=>p.y).sort((a,b)=>a-b),q=a=>[a[Math.floor(a.length*.03)],a[Math.ceil(a.length*.97)-1]];
  const [x0,x1]=q(xs),[y0,y1]=q(ys),ar=r.height/r.width;let w=Math.max(x1-x0,(y1-y0)/ar)*1.25+60;w=Math.min(Math.max(w,220),1000/Math.min(1,ar));
  svg._mz.focus((x0+x1)/2,(y0+y1)/2,w)}
-new MutationObserver(()=>{if(sec.classList.contains("on"))ao();else{document.body.classList.remove("m2on");fecharLista()}}).observe(sec,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(()=>{if(sec.classList.contains("on"))ao();else{document.body.classList.remove("m2on");fecharLista();/* busca esquecida não fica filtrando na próxima visita */const i=sec.querySelector("#m2q");if(i&&i.value){i.value="";q="";const b=sec.querySelector("#m2qx");if(b)b.hidden=true}}}).observe(sec,{attributes:true,attributeFilter:["class"]});
 addEventListener("load",()=>{sec.querySelectorAll("[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic)});medir();chips();if(sec.classList.contains("on"))ao()});
 
 const css=document.createElement("style");css.textContent=`

@@ -21,3 +21,9 @@ const st=document.createElement("style");st.textContent="#mgPop{position:fixed}#
   new MutationObserver(()=>{const agora=el.classList.contains("on");if(agora&&!on)de=ult;
    if(!agora&&on){const a=document.activeElement;if(de&&de.isConnected&&(!a||a===document.body||el.contains(a)))setTimeout(()=>{try{de.focus({preventScroll:true})}catch(x){}},0)}on=agora}).observe(el,{attributes:true,attributeFilter:["class"]})});
 })();
+/* modo live: Esc fecha e trocar de tela/endereço também fecha */
+(()=>{const L=document.getElementById("live");if(!L)return;const fecha=()=>{if(!L.classList.contains("hidden")){L.classList.add("hidden");const b=document.getElementById("liveBtn");if(b&&b.offsetParent)b.focus({preventScroll:true})}};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!L.classList.contains("hidden")){e.stopPropagation();fecha()}},true);
+ addEventListener("hashchange",fecha);document.addEventListener("click",e=>{if(e.target.closest("nav button[data-v],.bbar button,.g9,#subT button")&&!e.target.closest("#live"))fecha()},true)})();
+/* linhas que abrem item (role=button) respondem a Enter/Espaço */
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('.prow[role="button"]')){e.preventDefault();e.target.click()}});

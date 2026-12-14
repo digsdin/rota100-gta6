@@ -20,7 +20,7 @@ const btn=v=>nav.querySelector(`:scope > :not(.nav9) button[data-v="${v}"], :sco
 const box=document.createElement("div");box.className="nav9";
 G.forEach(([k,ic,nome,subs])=>{if(!subs.some(([v])=>btn(v)))return;
  const b=document.createElement("button");b.type="button";b.className="g9";b.dataset.g=k;
- b.innerHTML=`<i>${ic}</i><span>${nome}</span>${subs.filter(([v])=>btn(v)).length>1?`<small>${subs.filter(([v])=>btn(v)).length}</small>`:""}`;box.appendChild(b)});
+ b.innerHTML=`<i>${ic}</i><span>${nome}</span>${subs.filter(([v])=>btn(v)).length>1?`<small title="${subs.filter(([v])=>btn(v)).length} telas neste grupo" aria-label="${subs.filter(([v])=>btn(v)).length} telas">${subs.filter(([v])=>btn(v)).length} telas</small>`:""}`;box.appendChild(b)});
 nav.querySelectorAll(":scope > *").forEach(el=>el.classList.add("navOld"));
 nav.prepend(box);
 const lv=document.getElementById("liveBtn");if(lv&&nav.contains(lv)){const w=document.createElement("div");w.className="liveW";nav.appendChild(w);w.appendChild(lv)}

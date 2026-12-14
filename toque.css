@@ -84,3 +84,13 @@ body.ppOn .mzWrap.ppFull .mzUi{z-index:7}
 .m2leg .lg{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff8a3d;vertical-align:-2px}.m2leg .lg.ex{border:2px solid #fff}.m2leg .lg.ap{border:2px dashed #0d1021;box-shadow:0 0 0 1px #fff6}.m2leg .lg.rg{opacity:.8}
 .fontes ul{padding-left:18px;font-size:14px;line-height:1.5}.fontes a{display:inline-block;min-height:44px;line-height:44px}.fontes summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .gSp{min-height:44px;margin:-4px 0 8px 40px;font-size:13px}.m2chip.ext{opacity:.75;border-style:dashed}.fcCom img{aspect-ratio:16/9;object-fit:cover;height:auto}
+/* 360px: o nome da tela não pode cortar; abaixo de 400px a marca vira só o ícone */
+@media (max-width:399px){.topbar .tb-logo{font-size:0;gap:0}.topbar .tb-logo .brand100{font-size:0}.topbar .tb-logo img{width:30px;height:30px}#tbSec{font-size:15px;font-weight:700;color:#fff}}
+#m2qx{min-width:44px;min-height:44px}
+/* badges do menu: número de telas dentro do grupo */
+.nav9 .g9 .b9[title]{cursor:help}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.envF.go{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:12px;cursor:pointer}
+.envF:focus-within{outline:3px solid #ff8a3d;outline-offset:2px}
+.mlist .prow[data-open]{cursor:pointer}
+#onb button,#onb [data-b],#onb [data-step],#onb a{min-height:44px;min-width:44px}
