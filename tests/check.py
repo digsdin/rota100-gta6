@@ -8,6 +8,10 @@ document.querySelectorAll('body *:not(svg *)').forEach(e=>{if(!vis(e))return;con
 document.querySelectorAll('.view.on button,.view.on input,.view.on select').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.height&&e.type!=='checkbox'&&r.height<43.5)cp++});
 return [tp,cp,document.documentElement.scrollWidth>innerWidth]})()"""
 res, falhas = {}, []
+import re as _re
+_h=(pathlib.Path(__file__).resolve().parent.parent/"index.html").read_text();_w=(pathlib.Path(__file__).resolve().parent.parent/"sw.js").read_text()
+_hr=set(_re.findall(r'(?:src|href)="([^"]+\?v=\d+)"',_h));_wr=set(x[2:] for x in _re.findall(r'"(\./[^"]+\?v=\d+)"',_w))
+if _hr!=_wr: falhas.append(f"precache do sw.js desalinhado: faltam {sorted(_hr-_wr)}, sobram {sorted(_wr-_hr)}")
 with sync_playwright() as p:
     b = p.chromium.launch()
     for W in (390, 1280):

@@ -6,3 +6,11 @@
  document.querySelectorAll("select[id]:not([aria-label])").forEach(s=>{if(!document.querySelector(`label[for="${s.id}"]`)&&!s.closest("label"))s.setAttribute("aria-label","Escolher opção")});
 const pr=document.getElementById("pR");if(pr&&!pr.getAttribute("aria-label"))pr.setAttribute("aria-label","Raio de busca em metros");
 };fix();let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(fix,150)}).observe(document.querySelector("main"),{childList:true,subtree:true})})();
+/* Botões de fechar sem nome (janelas abertas depois, como a da sincronia) e prévia flutuante do mapa com botão fechar + Esc */
+(()=>{const nome=()=>document.querySelectorAll('[data-fx],[data-kx],#sX,#mgX').forEach(b=>{if(!b.getAttribute("aria-label"))b.setAttribute("aria-label","Fechar")});
+nome();let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(nome,120)}).observe(document.body,{childList:true,subtree:true});
+const pop=document.getElementById("mgPop");if(!pop)return;
+const x=document.createElement("button");x.type="button";x.id="mgX";x.setAttribute("aria-label","Fechar prévia do mapa");x.textContent="✕";pop.appendChild(x);
+const fechar=()=>{pop.style.display="none"};x.addEventListener("click",e=>{e.stopPropagation();fechar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.style.display!=="none"&&pop.style.display!=="")fechar()});
+const st=document.createElement("style");st.textContent="#mgPop{position:fixed}#mgX{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0710e6;color:#fff;font-size:18px;cursor:pointer}";document.head.appendChild(st)})();
