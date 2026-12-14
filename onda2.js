@@ -11,7 +11,7 @@ const G=[
  ["descobrir","✨","Descobrir",[["descobrir","✨ Para você"],["guias","📰 Guias"]]],
  ["up","🛠️","Upgrades e treino",[["up","🛠️ Upgrades"]]],
  ["fim","🎬","Finais",[["fim","🎬 Finais"]]],
- ["jornada","📊","Sua jornada",[["jornada","📊 Sua jornada"]]],
+ ["jornada","📊","Jornada e Pro",[["jornada","📊 Sua jornada"],["pro","✨ Rota 100% Pro"]]],
 ["novidades","🆕","Novidades",[["novidades","🆕 Novidades"]]]
 ];
 const groupOf={};G.forEach(g=>g[3].forEach(([v])=>groupOf[v]=g));

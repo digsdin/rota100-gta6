@@ -205,7 +205,7 @@ function envio(p){let arq=null;
  dE.showModal()}
 if(fi)new MutationObserver(()=>ficha()).observe(fi,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 new MutationObserver(()=>{rota();hoje()}).observe(main,{attributes:true,subtree:true,attributeFilter:["class"]});
-{const r=document.getElementById("rota");if(r)new MutationObserver(()=>{clearTimeout(rota.t);rota.t=setTimeout(rota,30)}).observe(r,{childList:true,subtree:true})}
+{const r=document.getElementById("rota");if(r)new MutationObserver(()=>{if(!rota.t)rota.t=setTimeout(()=>{rota.t=0;rota()},60)}).observe(r,{childList:true,subtree:true})}
 window.addEventListener("load",()=>{const h=document.getElementById("home");if(h)new MutationObserver(()=>hoje()).observe(h,{childList:true});hoje()});
 
 /* ===== changelog: ao abrir uma versão nova, mostra o que mudou desde a última vista (a partir das Novidades) ===== */

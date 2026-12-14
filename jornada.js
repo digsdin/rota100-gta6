@@ -69,7 +69,9 @@ t.innerHTML=`<div class="card"><h2>📄 Termos de uso e privacidade</h2><p class
 <li><b>Reportar erro e sugestões:</b> guardamos o texto, o item, a versão do app, o tipo de aparelho e o contato só se você escrever um.</li>
 <li><b>Prints:</b> a imagem enviada vai para uma fila de moderação. As recusadas não aparecem para ninguém.</li>
 <li><b>Estatísticas da jornada:</b> calculadas no aparelho; o cartão é gerado no aparelho. Nada é enviado.</li>
-<li><b>Sem rastreamento:</b> sem anúncios, sem cookies de terceiros, sem venda de dados.</li>
+<li><b>Lista de espera do Pro (opcional):</b> guardamos só o e-mail e a data, para um único fim: avisar do lançamento do Rota 100% Pro. Ninguém de fora consegue ler a lista. Para sair, peça pelo “Reportar erro” e o e-mail é apagado.</li>
+<li><b>Contagem de uso:</b> uma vez por dia o app envia um número aleatório do aparelho e a versão do app, para sabermos quantas pessoas usam e quantas voltam no dia seguinte. O número é trocado a cada 30 dias e não é ligado ao seu progresso, à sincronia nem ao e-mail. Nada é enviado se o navegador pedir “não rastrear” ou se você marcar “Não contar meu uso” nas Configurações.</li>
+<li><b>Sem rastreamento de verdade:</b> sem anúncios, sem cookies de terceiros, sem identificar você, sem venda de dados.</li>
 <li><b>Mudanças:</b> se esta página mudar, a novidade aparece em “O que mudou”.</li></ul>
 <p class="mut">Atualizado em 14/12/2026.</p></div>`;
 const nt=document.createElement("button");nt.dataset.v="termos";nt.textContent="📄 Termos e privacidade";nav.appendChild(nt);

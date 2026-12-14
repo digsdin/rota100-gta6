@@ -97,3 +97,5 @@ body.ppOn .mzWrap.ppFull .mzUi{z-index:7}
 .jGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}.jK{background:#0d1021;border:1px solid #2a3157;border-radius:12px;padding:10px}.jK b{display:block;font-size:24px}.jK span{font-size:13px;color:#c4b8d8}
 .jRow{display:grid;grid-template-columns:minmax(110px,40%) 1fr auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}.jBar{height:8px;border-radius:9px;background:#2a3157;overflow:hidden}.jBar i{display:block;height:100%;background:linear-gradient(90deg,#ff2e88,#ff8a3d)}
 #termos ul{padding-left:18px;line-height:1.55}#termos h3{margin-top:16px}
+.proL{list-style:none;padding:0;margin:0}.proL li{padding:10px 0;border-bottom:1px solid #2a3157}.proL li span{display:block;font-size:14px;color:#c4b8d8;margin-top:2px}
+.proLb{display:block;margin:10px 0 4px;font-weight:600}.proC{margin-top:8px}.linkb{background:none;border:0;color:#22d3ee;text-decoration:underline;min-height:44px;padding:0 4px;font:inherit;cursor:pointer}.proLink{display:block;margin:14px auto 0;font-size:14px}
