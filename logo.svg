@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rota 100%">
+  <title>Rota 100% — Guia de rota sem spoiler</title>
+  <defs>
+    <linearGradient id="rota100g" x1="110" y1="450" x2="440" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff2e88"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0d1021"/>
+  <!-- trilha pontilhada da rota -->
+  <circle cx="256" cy="256" r="222" fill="none" stroke="url(#rota100g)" stroke-width="11"
+          stroke-linecap="round" stroke-dasharray="0.1 30" opacity="0.85"/>
+  <!-- pino de mapa -->
+  <path fill="url(#rota100g)" d="M256 448C205 380 138 310 138 222a118 118 0 1 1 236 0C374 310 307 380 256 448Z"/>
+  <circle cx="256" cy="222" r="52" fill="#0d1021"/>
+  <!-- corte diagonal que abre o pino -->
+  <path fill="#0d1021" d="M196 292L402 86l34 34L230 326Z"/>
+  <!-- seta de rota saindo do pino -->
+  <path fill="url(#rota100g)" d="M205 305L350 160l-32-32 112-46-6 112-32-32L247 307Z"/>
+</svg>
