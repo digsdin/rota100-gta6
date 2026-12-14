@@ -38,7 +38,10 @@ function draw(){const sel=document.getElementById("cSp");sel.hidden=mode!=="ani"
  const m=cells(),mx=Math.max(1,...Object.values(m).map(a=>a.length));
  let h=R.REG+`<defs><filter id="blr"><feGaussianBlur stdDeviation="18"/></filter></defs><style>.rl{font:700 22px Inter;fill:#ffffff55;text-anchor:middle}.hl{font:600 15px Inter;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#081a2a;stroke-width:4;pointer-events:none}</style><g filter="url(#blr)">`;
  const ent=Object.entries(m).filter(([b])=>R.B[b]);ent.forEach(([b,a])=>{const[x,y]=R.B[b],t=a.length/mx;h+=`<circle cx="${x}" cy="${y}" r="${45+t*55}" fill="${heat(.25+t*.75)}" opacity="${.55+t*.35}"/>`});h+="</g>";
- ent.forEach(([b,a])=>{const[x,y]=R.B[b];h+=`<text x="${x}" y="${y+5}" class="hl">${hx(b)} · ${a.length}</text>`});
+ {const cw=(document.getElementById("cMap").getBoundingClientRect().width||600),fs=Math.min(30,Math.max(15,12*1000/cw)),ocup=[];
+ ent.slice().sort((a,b)=>b[1].length-a[1].length).forEach(([b,a])=>{const[x,y]=R.B[b],t=`${b} · ${a.length}`,w=t.length*fs*.56,hh=fs*1.2;
+  for(const dy of [0,hh,-hh,2*hh,-2*hh]){const bx={x0:x-w/2,x1:x+w/2,y0:y+dy-hh/2,y1:y+dy+hh/2};
+   if(!ocup.some(o=>bx.x0<o.x1&&bx.x1>o.x0&&bx.y0<o.y1&&bx.y1>o.y0)){ocup.push(bx);h+=`<text x="${x}" y="${y+dy+fs*.35}" class="hl" style="font-size:${fs.toFixed(1)}px">${hx(t)}</text>`;break}}})}
  document.getElementById("cMap").innerHTML=h;
  const T=document.getElementById("cTit"),L=document.getElementById("cL");
  if(mode==="ani"){T.textContent=sel.value==="*"?"Regiões com mais animais raros":"Onde aparece: "+sel.value;

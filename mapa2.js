@@ -71,7 +71,7 @@ sec.querySelector("#m2hf").addEventListener("click",()=>{S.hideFound=S.hideFound
 
 /* ===== desenho: agrupamento por zoom ===== */
 let raf=0;const draw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
-function vb(){const v=(svg.getAttribute("viewBox")||"0 0 1000 1000").split(/\s+/).map(Number);return{x:v[0],y:v[1],w:v[2]}}
+function vb(){const v=(svg.getAttribute("viewBox")||"0 0 1000 1000").split(/\s+/).map(Number);return{x:v[0],y:v[1],w:v[2],h:v[3]||v[2]}}
 let grupos=[];
 function render(){
  if(!sec.classList.contains("on"))return;
@@ -79,7 +79,7 @@ function render(){
  const pxu=r.width/v.w;           /* pixels de tela por unidade do mapa */
  const cel=58/pxu;                /* célula de agrupamento: ~48 px na tela */
  const m=new Map();
- pts.forEach(p=>{if(p.x<v.x-cel||p.x>v.x+v.w+cel||p.y<v.y-cel||p.y>v.y+v.w+cel)return;
+ pts.forEach(p=>{if(p.x<v.x-cel||p.x>v.x+v.w+cel||p.y<v.y-cel||p.y>v.y+v.h+cel)return;
   const k=Math.floor(p.x/cel)+","+Math.floor(p.y/cel);let g=m.get(k);if(!g){g={pts:[],x:0,y:0};m.set(k,g)}g.pts.push(p);g.x+=p.x;g.y+=p.y});
  grupos=[...m.values()].map(g=>({...g,x:g.x/g.pts.length,y:g.y/g.pts.length})).sort((a,b)=>a.pts.length-b.pts.length); /* grupos por cima dos pinos soltos */
  let lay=svg.querySelector("g.m2L");if(lay)lay.remove();lay=document.createElementNS(NS,"g");lay.setAttribute("class","m2L");
@@ -159,7 +159,13 @@ addEventListener("resize",()=>{medir();if(sec.classList.contains("on")&&svg._mz)
 function medir(){const tb=document.querySelector(".topbar"),bb=document.querySelector(".bbar");
  const t=tb&&getComputedStyle(tb).display!=="none"?tb.getBoundingClientRect().bottom:0,b=bb&&getComputedStyle(bb).display!=="none"?bb.getBoundingClientRect().height:0;
  document.documentElement.style.setProperty("--m2top",t+"px");const y=sec.getBoundingClientRect().top+scrollY;if(y>0)document.documentElement.style.setProperty("--m2y",y+"px");document.documentElement.style.setProperty("--m2bot",b+"px")}
-const ao=()=>{if(!sec.classList.contains("on"))return;medir();chips();document.body.classList.add("m2on");setTimeout(()=>{if(svg._mz){svg._mz.refit();svg._mz.tiles()}draw()},60)};
+const ao=()=>{if(!sec.classList.contains("on"))return;medir();chips();document.body.classList.add("m2on");setTimeout(()=>{if(svg._mz){svg._mz.refit();if(!ajustado){ajustado=1;enquadrar()}svg._mz.tiles()}draw()},60)};
+let ajustado=0;
+/* abre enquadrando os pontos do filtro (antes ficava a ilha inteira e os pinos do capítulo caíam fora da tela) */
+function enquadrar(){const {pts}=filtrados();if(!pts.length||!svg._mz)return;const r=svg.getBoundingClientRect();if(!r.width)return;
+ const xs=pts.map(p=>p.x).sort((a,b)=>a-b),ys=pts.map(p=>p.y).sort((a,b)=>a-b),q=a=>[a[Math.floor(a.length*.03)],a[Math.ceil(a.length*.97)-1]];
+ const [x0,x1]=q(xs),[y0,y1]=q(ys),ar=r.height/r.width;let w=Math.max(x1-x0,(y1-y0)/ar)*1.25+60;w=Math.min(Math.max(w,220),1000/Math.min(1,ar));
+ svg._mz.focus((x0+x1)/2,(y0+y1)/2,w)}
 new MutationObserver(()=>{if(sec.classList.contains("on"))ao();else{document.body.classList.remove("m2on");fecharLista()}}).observe(sec,{attributes:true,attributeFilter:["class"]});
 addEventListener("load",()=>{sec.querySelectorAll("[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic)});medir();chips();if(sec.classList.contains("on"))ao()});
 

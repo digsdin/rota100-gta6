@@ -250,7 +250,7 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 </section>
 <section class="view" id="mapa">
 <div class="card"><h2>Rota no mapa</h2><div class="mut">Cada número é um passo do Início, na ordem. A linha mostra o caminho. Toque num número para abrir o passo. <b>Posições aproximadas por região</b>, não são pontos exatos.</div>
-<svg viewBox="0 0 400 460" id="rmap" style="margin-top:8px"></svg>
+<svg viewBox="0 0 1000 1000" id="rmap" style="margin-top:8px"></svg>
 <div class="legend"><span><i style="background:var(--tl)"></i>feito</span><span><i style="background:var(--pk)"></i>atual</span><span><i style="background:#6b5a85"></i>pendente</span></div></div>
 <div class="mapgrid">
 <div class="card">
@@ -489,13 +489,16 @@ document.getElementById("liveX").onclick=()=>L.classList.add("hidden");
 document.getElementById("lP").onclick=()=>{if(S.ic>0){S.ic--;save();drawI();drawLive()}};
 document.getElementById("lF").onclick=()=>{const was=S.i[S.ic];S.i[S.ic]=!was;if(!was&&S.ic<IS.length-1)S.ic++;save();drawI();drawLive()};
 
-const BASE='<rect width="400" height="460" fill="#081a2a"/>'+[...document.querySelectorAll('#mapa .reg')].map(g=>`<path d="${g.getAttribute('d')}" fill="${g.getAttribute('fill')}" opacity=".45" stroke="#0b0710" stroke-width="2"/>`).join('')+[...document.querySelectorAll('#mapa svg text.lbl')].map(t=>t.outerHTML).join('');
-const CEN={lummox:[160,60],gellhorn:[318,62],norte:[128,160],pantano:[245,160],vicedale:[215,250],vicecity:[283,322],beach:[347,320],keys:[225,410]};
+const BASE=()=>(window.R100&&R100.REG)||'<rect width="1000" height="1000" fill="#081a2a"/>';
+const CEN={lummox:[502,152],gellhorn:[322,351],norte:[513,336],pantano:[430,730],vicedale:[580,520],vicecity:[625,545],beach:[768,505],keys:[500,880]};
 const TM=[20,15,20,30,20,10,15,15,20,15,20,10,20,25,30,40,15,20,10,25,30,40,20,60,15];
-function pos(x,j){let c=x.w&&x.w.startsWith("Griffin")?[120,180]:x.r.length?CEN[x.r[0]]:null;if(!c)return null;const a=j*2.4,k=12+(j%3)*7;return[c[0]+Math.cos(a)*k,c[1]+Math.sin(a)*k*.8]}
-function drawRoute(){const pts=IS.map((x,j)=>[j,pos(x,j)]).filter(p=>p[1]);
- let h=BASE+`<polyline points="${pts.map(p=>p[1].join(",")).join(" ")}" fill="none" stroke="#ffd35a" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>`;
- h+=pts.map(([j,[x,y]])=>{const c=j===S.ic?"#ff3d9a":S.i[j]?"#22e3cf":"#6b5a85";return `<g class="pin" data-pin="${j}"><circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#0b0710" stroke-width="2"/><text x="${x}" y="${y+3.5}">${j+1}</text></g>`}).join("");
+function cen(x){return x.w&&x.w.startsWith("Griffin")?[420,270]:x.r.length?CEN[x.r[0]]:null}
+function pos(x,j,u){u=u||1;const c=cen(x);if(!c)return null;const grp=IS.map((y,i)=>[i,cen(y)]).filter(([i,cc])=>cc&&cc[0]===c[0]&&cc[1]===c[1]).map(([i])=>i),n=grp.length,k=grp.indexOf(j);
+ if(n<2)return c;const rad=Math.max(24*u,n*31*u/(2*Math.PI)),an=-Math.PI/2+2*Math.PI*k/n;
+ return[Math.min(970,Math.max(30,c[0]+Math.cos(an)*rad)),Math.min(970,Math.max(30,c[1]+Math.sin(an)*rad))]}
+function drawRoute(){const W=(document.getElementById("rmap").getBoundingClientRect().width||600),u=Math.max(1,1000/W*.62);const pts=IS.map((x,j)=>[j,pos(x,j,u)]).filter(p=>p[1]);
+ let h=BASE()+`<polyline points="${pts.map(p=>p[1].join(",")).join(" ")}" fill="none" stroke="#ffd35a" stroke-width="4" stroke-dasharray="10 8" opacity=".85"/>`;
+ h+=pts.map(([j,[x,y]])=>{const c=j===S.ic?"#ff3d9a":S.i[j]?"#22e3cf":"#6b5a85";return `<g class="pin" data-pin="${j}" role="button" aria-label="Passo ${j+1}"><circle cx="${x}" cy="${y}" r="${27*u}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${14*u}" fill="${c}" stroke="#0b0710" stroke-width="${3*u}"/><text x="${x}" y="${y+5*u}" style="font:700 ${14*u}px Inter;fill:#fff;text-anchor:middle;pointer-events:none">${j+1}</text></g>`}).join("");
  document.getElementById("rmap").innerHTML=h;}
 document.getElementById("rmap").onclick=e=>{const g=e.target.closest(".pin");if(g){S.ic=+g.dataset.pin;save();drawI();document.querySelector('[data-v="inicio"]').click()}};
 // time on header
@@ -543,5 +546,5 @@ all();regInfo(null);
 </script>
 <script src="hover.js?v=4"></script>
 <script src="painel.js?v=3"></script>
-<script src="ui.js?v=5"></script><script src="p1.js?v=8"></script><script src="exatos.js?v=3"></script><script src="sync.js?v=2"></script><script src="p2.js?v=4"></script><script src="p3.js?v=2"></script><script src="p4.js?v=21"></script><script src="onboard.js?v=2"></script><script src="feedback.js?v=1"></script><script src="v2.js?v=1"></script><script src="onda1.js?v=2"></script><script src="mapa2.js?v=6"></script><script src="conteudo.js?v=1"></script><script src="onda6.js?v=5"></script><script src="onda2.js?v=7"></script><script src="onda3.js?v=1"></script><script src="onda4.js?v=4"></script><script src="onda5.js?v=5"></script><script src="icons.js?v=9"></script><script src="config.js?v=4"></script><script src="encontrados.js?v=1"></script><script src="mapzoom.js?v=6"></script><script src="fotos.js?v=2"></script><script src="notas.js?v=3"></script><script src="cards.js?v=1"></script><script src="passo.js?v=4"></script><script src="mapa.js?v=2"></script><script src="a11y.js?v=3"></script>
+<script src="ui.js?v=5"></script><script src="p1.js?v=8"></script><script src="exatos.js?v=3"></script><script src="sync.js?v=2"></script><script src="p2.js?v=4"></script><script src="p3.js?v=3"></script><script src="p4.js?v=21"></script><script src="onboard.js?v=2"></script><script src="feedback.js?v=1"></script><script src="v2.js?v=1"></script><script src="onda1.js?v=2"></script><script src="mapa2.js?v=7"></script><script src="conteudo.js?v=1"></script><script src="onda6.js?v=5"></script><script src="onda2.js?v=7"></script><script src="onda3.js?v=1"></script><script src="onda4.js?v=4"></script><script src="onda5.js?v=5"></script><script src="icons.js?v=9"></script><script src="config.js?v=4"></script><script src="encontrados.js?v=1"></script><script src="mapzoom.js?v=6"></script><script src="fotos.js?v=2"></script><script src="notas.js?v=3"></script><script src="cards.js?v=1"></script><script src="passo.js?v=4"></script><script src="mapa.js?v=3"></script><script src="a11y.js?v=3"></script>
 <script>document.addEventListener("click",e=>{if(!e.target.closest('[data-v="mgenie"]'))return;const f=document.getElementById("mgF");if(!f.src)f.src="https://mapgenie.io/grand-theft-auto-6/maps/leonida?embed=light"});</script><link rel="stylesheet" href="toque.css?v=10"></body></html>
