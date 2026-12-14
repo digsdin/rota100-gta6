@@ -8,7 +8,7 @@ if(nav&&!nav.querySelector('button[data-v="mapa"]')&&document.getElementById("ma
 
 /* 2. Ajustar posição de um ponto (fica salvo no aparelho e vira sugestão de correção) */
 const P=window.PONTOS||[];S.pos=S.pos||{};
-P.forEach(p=>{const o=S.pos[p.id];if(o){p.x0=p.x0??p.x;p.y0=p.y0??p.y;p.x=o[0];p.y=o[1];p.aj=1}});
+P.forEach(p=>{const o=S.pos[p.id];if(o){p.x0=p.x0??p.x;p.y0=p.y0??p.y;p.x=o[0];p.y=o[1];p.aj=1;p.pc="aproximada";p.pf="voce"}}); /* selo honesto: ajustado à mão não é exata */
 let alvo=null;
 const fi=document.getElementById("ficha");
 const ban=document.createElement("div");ban.id="ajBan";ban.hidden=true;ban.setAttribute("role","status");
@@ -30,7 +30,7 @@ document.addEventListener("click",e=>{
  setTimeout(()=>{const m=document.getElementById("pM");if(m)m.scrollIntoView({block:"center",behavior:"smooth"})},80)});
 document.addEventListener("click",e=>{const m=e.target.closest("#pM");if(!m||!alvo)return;e.stopImmediatePropagation();e.preventDefault();
  const pt=m.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(m.getScreenCTM().inverse());
- const p=alvo,x=Math.round(q.x),y=Math.round(q.y);p.x0=p.x0??p.x;p.y0=p.y0??p.y;p.x=x;p.y=y;p.aj=1;S.pos[p.id]=[x,y];save();
+ const p=alvo,x=Math.round(q.x),y=Math.round(q.y);p.x0=p.x0??p.x;p.y0=p.y0??p.y;p.x=x;p.y=y;p.aj=1;p.pc="aproximada";p.pf="voce";S.pos[p.id]=[x,y];save();
  try{R.drawPerto()}catch(x){}
  fim("✓ Posição salva neste aparelho. Obrigado!");
  try{fetch("https://mdtpkqlhkcneoojkjdac.supabase.co/rest/v1/rpc/send_feedback",{method:"POST",headers:{apikey:"sb_publishable_YP2mxwU6-z2ZpTAK7qGXUQ_3mc1rFSN","Content-Type":"application/json"},body:JSON.stringify({p_kind:"erro",p_texto:`Ajuste de posição: de (${p.x0},${p.y0}) para (${x},${y})`,p_ponto_id:p.id,p_ponto_nome:p.nome,p_contato:null})}).catch(()=>{})}catch(x){}

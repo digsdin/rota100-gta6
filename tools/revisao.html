@@ -39,6 +39,7 @@ lista.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)re
  if(a==="desfazer"){delete R[id];sv();draw();return}
  if(a==="aceito"){const c=o.cands.find(c=>c.id===b.dataset.c),foto=!!s.querySelector(`[data-foto="${c.id}"]`)?.checked;
   if(o.cat==="fl"&&!foto){alert("Flamingo só pode ser aceito com a foto conferida. Marque “conferi a foto”.");return}
+  const dup=Object.entries(R).find(([k,v])=>k!==id&&v.decisao==="aceito"&&v.ogm_id===c.id);if(dup&&!confirm("Este candidato já foi aceito para outro item ("+dup[0]+"). Aceitar mesmo assim duplica coordenada/foto. Continuar?"))return;
   R[id]={decisao:"aceito",ogm_id:c.id,x_app:c.xy[0],y_app:c.xy[1],conferido_foto:foto,status_origem:o.status,em:new Date().toISOString()}}
  else R[id]={decisao:a,status_origem:o.status,em:new Date().toISOString()};sv();draw()});
 [fSt,fCat,fPend].forEach(e=>e.onchange=draw);

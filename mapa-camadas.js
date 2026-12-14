@@ -22,7 +22,7 @@ R.carregaExtra=()=>{if(extraOk)return Promise.resolve();if(carregando)return car
 /* chips das camadas extras aparecem mesmo antes de carregar */
 const extraChips=()=>{const el=document.getElementById("m2chips");if(!el||extraOk&&el.querySelector('[data-cat="lt"]'))return;
  [...EXT].forEach(c=>{if(el.querySelector(`[data-cat="${c}"],[data-ext="${c}"]`))return;const k=R.CATS[c];
-  el.insertAdjacentHTML("beforeend",`<button type="button" class="m2chip ext" data-ext="${c}" aria-pressed="false"><i aria-hidden="true">${k[0]}</i>${k[1]} <small>ligar</small></button>`)})};
+  el.insertAdjacentHTML("beforeend",`<button type="button" class="m2chip ext" data-ext="${c}" aria-pressed="false"><i aria-hidden="true">${k[0]}</i>${k[1]} <small>ligar · opcional</small></button>`)})};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-ext]");if(!b)return;e.stopImmediatePropagation();const c=b.dataset.ext;
  b.querySelector("small").textContent="carregando…";try{await R.carregaExtra();delete S.m2.off[c];save();R.m2&&R.m2()}catch(x){b.querySelector("small").textContent="sem internet"}},true);
 new MutationObserver(extraChips).observe(document.body,{childList:true,subtree:true});

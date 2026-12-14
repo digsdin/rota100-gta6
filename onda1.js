@@ -34,7 +34,7 @@ const AUTO={gang:()=>done("go").length,bank:()=>done("bn").length,pay:()=>done("
  mags:()=>done("tm").length+done("bk").length,med:()=>done("md").reduce((a,p)=>a+(MD[+p.id.slice(2)]||1),0),flam:()=>done("fl").length,
  style:()=>done("st").length+done("wt").length,drone:()=>done("dr").length*3,shoot:()=>(raw(R.byId("sr0")||{})?18:0)+(raw(R.byId("sr1")||{})?24:0),bret:null};
 delete AUTO.bret;
-function auto(){S.r=S.r||{};let ch=false;Object.entries(AUTO).forEach(([k,f])=>{const v=f();if(S.r[k]!==v){S.r[k]=v;ch=true}});if(ch){save();try{drawReqs();totals()}catch(e){}}mark()}
+function auto(){S.r=S.r||{};let ch=false;Object.entries(AUTO).forEach(([k,f])=>{const v=f();if(S.r[k]!==v){S.r[k]=v;ch=true}});if(ch){save();try{drawReqs()}catch(e){}}try{totals()}catch(e){}mark()} /* % recalcula sempre: marcar camada também conta */
 function mark(){document.querySelectorAll("#reqs .req").forEach(row=>{const inp=row.querySelector("input[data-k]");if(!inp||!AUTO[inp.dataset.k])return;
  row.querySelectorAll("button[data-k]").forEach(b=>b.hidden=true);inp.readOnly=true;inp.title="Conta sozinho pelo que você marca nas listas";
  if(!row.querySelector(".autoTag")){const t=document.createElement("span");t.className="lt i autoTag";t.textContent="automático";t.style.marginLeft="6px";const nm=row.querySelector(".nm");if(nm)nm.firstChild.after(t)}})}

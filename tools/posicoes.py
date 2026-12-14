@@ -13,7 +13,14 @@ out={}
 for k,v in C.items():
     if v["status"]=="exato" and k not in SEGURAR:
         out[k]=[round(v["x_app"],1),round(v["y_app"],1),"opengta6map","exata",v["ogm_id"]]
+vistos={}
 for k,d in REV.items():  # {"id":{"ogm_id":..,"x_app":..,"y_app":..,"decisao":"aceito"|"recusado"|"bairro"}}
+    if d.get("decisao")=="aceito":
+        x,y=d.get("x_app"),d.get("y_app")
+        if k in SEGURAR or not(isinstance(x,(int,float)) and isinstance(y,(int,float)) and 0<=x<=1000 and 0<=y<=1000):
+            print("revisão ignorada (inválida/segurada):",k);continue
+        if d.get("ogm_id") in vistos:print("revisão duplicada ignorada:",k,"mesmo candidato de",vistos[d["ogm_id"]]);continue
+        vistos[d.get("ogm_id")]=k
     if d.get("decisao")=="aceito":out[k]=[round(d["x_app"],1),round(d["y_app"],1),"opengta6map","exata" if d.get("conferido_foto") else "provavel",d["ogm_id"]]
     elif k in out and d.get("decisao") in("recusado","bairro"):out.pop(k)
 js=("/* Posições por item: [x, y, fonte, confiança, id na fonte]. Gerado por tools/posicoes.py — não edite à mão.\n"

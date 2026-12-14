@@ -50,7 +50,7 @@ function drawChaps(){
 function val(r){return r[0]==="story"?allM.filter(k=>S.m[k]).length:(+S.r[r[0]]||0)}
 function drawReqs(){
  document.getElementById("reqs").innerHTML=REQ.map(g=>`<div class="card"><div class="grp">${g[0]}</div>${g[1].map(r=>{const v=val(r),ok=v>=r[2];
- return `<div class="req ${ok?"ok":""}"><div class="nm">${r[1]}<span class="w">${r[4]}%</span><small>Meta ${r[2]}${r[3]>r[2]?" de "+r[3]:""}${r[5]?" · "+r[5]:""}</small></div>
+ return `<div class="req ${ok?"ok":""}"><div class="nm">${r[1]}<span class="w">${r[4]}% do Checklist</span><small>Meta ${r[2]}${r[3]>r[2]?" de "+r[3]:""}${r[5]?" · "+r[5]:""}</small></div>
  <div class="ctr">${r[0]==="story"?`<span class="of">${v}/${r[2]}</span>`:`<button data-d="-1" data-k="${r[0]}">−</button><input inputmode="numeric" data-k="${r[0]}" value="${v}"><button data-d="1" data-k="${r[0]}">+</button>`}</div>
  <div class="bar"><i style="width:${Math.min(100,v/r[2]*100)}%"></i></div></div>`}).join("")}</div>`).join("");
 }
@@ -58,7 +58,7 @@ function totals(){
  const all=REQ.flatMap(g=>g[1]);let p=0,ok=0;
  all.forEach(r=>{const f=Math.min(1,val(r)/r[2]);p+=f*r[4];if(f>=1)ok++});
  {const ex=window.R100Extra&&window.R100Extra();if(ex&&ex[1])p=p*(100-ex[2])/100+ex[2]*ex[0]/ex[1]} /* camadas do mapa entram no % com peso próprio */
- p=Math.floor(p*10)/10;
+ p=Math.floor(p*1000)/1000; /* até 3 casas: 1 item de camada (0,007%) já aparece */
  document.getElementById("pct").textContent=p+"%";document.getElementById("ring").style.setProperty("--p",p);
  document.getElementById("sMis").textContent=allM.filter(k=>S.m[k]).length+"/"+allM.length;
  document.getElementById("sReq").textContent=ok+"/35";

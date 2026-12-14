@@ -53,9 +53,9 @@ if(pl){let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;const m
 
 /* ===== 3. Resumo no Início + 4. conquistas por bairro ===== */
 const hoje=new Date().toLocaleDateString("sv");
-const total=()=>P.filter(R.isDone).length;
+const total=()=>P.filter(p=>p.camada!==2&&R.isDone(p)).length; /* opcionais fora */
 if(!S.dia||S.dia.d!==hoje){S.dia={d:hoje,base:total()};save()}
-const porB=()=>{const m={};P.forEach(p=>{if(!p.bairro)return;const o=m[p.bairro]=m[p.bairro]||{t:0,d:0};o.t++;if(R.isDone(p))o.d++});return Object.entries(m).filter(([,o])=>o.t>=5)};
+const porB=()=>{const m={};P.forEach(p=>{if(!p.bairro||p.camada===2)return;const o=m[p.bairro]=m[p.bairro]||{t:0,d:0};o.t++;if(R.isDone(p))o.d++});return Object.entries(m).filter(([,o])=>o.t>=5)};
 S.bz100=S.bz100||[];
 const ini=document.getElementById("inicio");
 const res=document.createElement("div");res.className="card o5res";if(ini)ini.prepend(res);
