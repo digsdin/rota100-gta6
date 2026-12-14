@@ -58,3 +58,10 @@ a.cat{display:inline-flex;align-items:center;min-height:44px;padding:0 14px!impo
 html{scroll-padding-top:132px}
 .grp,h2,h3,.card[id],section[id]{scroll-margin-top:132px}
 @media(max-width:999px){html{scroll-padding-top:164px}.grp,h2,h3,.card[id],section[id]{scroll-margin-top:164px}}
+.mgGuia{max-width:520px;width:calc(100% - 24px);background:#151a33;color:inherit;border:1px solid #2a3157;border-radius:14px;padding:16px}
+.mgGuia::backdrop{background:#0008}.mgGuia .mgH{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mgGuia h4{margin:14px 0 4px;font-size:14px}.mgGuia ul{margin:0;padding-left:18px;font-size:14px}
+.mgP,.fcX{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mgB{min-width:44px;min-height:44px}
+.mgCr{display:block;margin-top:12px;font-size:12px;opacity:.85}.mgCr a{display:inline-block;min-height:44px;line-height:44px}
+.chW{display:block;color:#ffb3a0;font-size:12px}.gCh{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gCh .chip{min-height:44px}.fcCom img{width:100%;border-radius:10px}.fcCom figcaption{font-size:12px}

@@ -7,7 +7,7 @@ const G=[
  ["ordem","📜","Tudo em ordem",[["inicio","📋 Passo a passo"],["ordem","📜 Ordem"],["rota","🧭 Rota"],["hoje","📅 Rota de hoje"]]],
  ["check","✅","Checklist 100%",[["check","✅ Checklist"]]],
  ["mapa","🗺️","Mapa",[["mapa2","🗺️ Mapa"],["perto","📍 Perto de mim"],["calor","🔥 Calor"],["mapa","🏙️ Rota no mapa"]]],
- ["colecoes","📚","Coleções",[["db","📚 Banco de dados"],["cats2","📂 Categorias"],["eggs","🥚 Easter eggs"]]],
+ ["colecoes","📚","Coleções",[["db","📚 Banco de dados"],["cats2","📂 Categorias"],["eggs","🥚 Easter eggs"],["garagem","🚗 Garagem"]]],
  ["descobrir","✨","Descobrir",[["descobrir","✨ Para você"],["guias","📰 Guias"]]],
  ["up","🛠️","Upgrades e treino",[["up","🛠️ Upgrades"]]],
  ["fim","🎬","Finais",[["fim","🎬 Finais"]]],
