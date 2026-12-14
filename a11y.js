@@ -14,3 +14,10 @@ const x=document.createElement("button");x.type="button";x.id="mgX";x.setAttribu
 const fechar=()=>{pop.style.display="none"};x.addEventListener("click",e=>{e.stopPropagation();fechar()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pop.style.display!=="none"&&pop.style.display!=="")fechar()});
 const st=document.createElement("style");st.textContent="#mgPop{position:fixed}#mgX{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff33;background:#0b0710e6;color:#fff;font-size:18px;cursor:pointer}";document.head.appendChild(st)})();
+/* Etapa 3: ao fechar ficha, busca ou painéis (Esc ou ✕), o foco volta para quem abriu */
+(()=>{let ult=null;document.addEventListener("focusin",e=>{if(!e.target.closest("#ficha,#srch,#onb,dialog"))ult=e.target},true);
+ document.addEventListener("pointerdown",e=>{const t=e.target.closest("button,a,[tabindex],input,summary,[data-open],[data-v]");if(t&&!t.closest("#ficha,#srch,#onb,dialog"))ult=t},true);
+ ["ficha","srch","onb"].forEach(id=>{const el=document.getElementById(id);if(!el)return;let on=el.classList.contains("on"),de=null;
+  new MutationObserver(()=>{const agora=el.classList.contains("on");if(agora&&!on)de=ult;
+   if(!agora&&on){const a=document.activeElement;if(de&&de.isConnected&&(!a||a===document.body||el.contains(a)))setTimeout(()=>{try{de.focus({preventScroll:true})}catch(x){}},0)}on=agora}).observe(el,{attributes:true,attributeFilter:["class"]})});
+})();

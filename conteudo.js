@@ -166,10 +166,17 @@ function ficha(){if(!fi||!fi.classList.contains("on"))return;const p=R.byId(fi.d
  box.querySelector("[data-fup]").addEventListener("click",()=>envio(p));
  comFoto(p,box.querySelector("[data-fcom]"))}
 const cache={};
+/* status do print que EU enviei (sem conta: o app lembra o nome do arquivo) */
+async function statusEnvio(p){const L=(S.envios||[]).filter(e=>e.p===p.id);if(!L.length)return"";const e=L[L.length-1];
+ let st=null;try{const r=await fetch(`${SB}/rest/v1/moderacao?select=status,motivo&arquivo=eq.${encodeURIComponent(e.a)}`,{headers:{apikey:KEY}});const j=r.ok?await r.json():[];st=j[0]||null}catch(x){return`<p class="fcNo">📷 Seu print está na fila. Sem internet agora para ver o status.</p>`}
+ if(!st)return`<p class="fcNo">📷 Seu print está na fila da moderação. Valeu por ajudar!</p>`;
+ if(st.status==="aprovado")return`<p class="fcNo">📷 Seu print foi aprovado e já aparece aqui para todo mundo. Valeu!</p>`;
+ return`<p class="fcNo">📷 Seu print não entrou${st.motivo?`: ${hx(st.motivo)}`:"."} Pode mandar outro seguindo as regras.</p>`}
 async function comFoto(p,el){
  if(fi.querySelector(".fbWrap img,.fotoU img,[data-ufoto] img"))return; // foto do usuário tem prioridade
  if(!(p.id in cache)){cache[p.id]=null;try{const r=await fetch(`${SB}/rest/v1/fotos_comunidade?select=arquivo,credito&aprovada=eq.true&ponto_id=eq.${encodeURIComponent(p.id)}&limit=1`,{headers:{apikey:KEY}});const j=r.ok?await r.json():[];cache[p.id]=j[0]||null}catch(e){}}
- const f=cache[p.id];if(!el.isConnected)return;if(!f){el.innerHTML=`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`;return}
+ const f=cache[p.id];if(!el.isConnected)return;const meu=await statusEnvio(p);
+ if(!f){el.innerHTML=(meu||"")+(meu?"":`<p class="fcNo">📷 Ainda sem foto deste item. As fotos vêm da comunidade e passam por moderação.</p>`);return}
  el.innerHTML=`<figure class="fcCom"><img loading="lazy" decoding="async" alt="Print da comunidade: ${hx(p.nome)}" src="${SB}/storage/v1/object/public/fotos/${encodeURI(f.arquivo)}" class="${(S.fLvl||"destino")==="resposta"?"":"fbBlur"}"><figcaption>📷 ${hx(f.credito)} · toque para revelar</figcaption></figure>`;
  el.querySelector("img").onclick=e=>e.target.classList.remove("fbBlur")}
 const dE=document.createElement("dialog");dE.className="mgGuia";dE.id="envDlg";dE.setAttribute("aria-labelledby","envT");main.appendChild(dE);
@@ -191,7 +198,7 @@ function envio(p){let arq=null;
   e.target.disabled=true;msg("Enviando…");
   const ext=(arq.type.split("/")[1]||"jpg").replace("jpeg","jpg"),nome=`pendentes/${p.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   try{const r=await fetch(`${SB}/storage/v1/object/envios/${nome}`,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":arq.type},body:arq});
-   if(r.ok){dE.querySelector(".fact").innerHTML='<button type="button" class="go" data-ex2>Fechar</button>';dE.querySelector("[data-ex2]").onclick=()=>dE.close();msg("Recebido! Seu print entrou na fila de moderação. Quando for aprovado, aparece na ficha para todo mundo.")}
+   if(r.ok){S.envios=S.envios||[];S.envios.push({p:p.id,a:nome,t:Date.now()});save();dE.querySelector(".fact").innerHTML='<button type="button" class="go" data-ex2>Fechar</button>';dE.querySelector("[data-ex2]").onclick=()=>dE.close();msg("Recebido! Seu print entrou na fila de moderação. Quando for aprovado, aparece na ficha para todo mundo.")}
    else{e.target.disabled=false;msg("Não deu para enviar agora. Tente de novo mais tarde.")}}catch(x){e.target.disabled=false;msg("Falhou a conexão. Tente de novo.")}};
  dE.showModal()}
 if(fi)new MutationObserver(()=>ficha()).observe(fi,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
@@ -245,6 +252,10 @@ R.trFalta=(n,i)=>{const k=nz(n),cnt=c=>{const L=(window.PONTOS||[]).filter(p=>c.
  if(COL[k]){const[a,b]=cnt(COL[k][0].split(","));return b?`No app: ${a} de ${b} ${COL[k][1]}`:""}
  if(k==="vice got a price platina"){const L=window.R100.trList||[];const f=L.length?L.slice(1).filter((_,j)=>!S.tr[j+1]).length:0;return f?`Faltam ${f} de ${L.length-1} troféus`:""}
  return"Requisito acompanhado só no jogo"};
+
+/* ===== sem internet: aviso discreto com a voz da marca ===== */
+{const b=document.createElement("div");b.id="offW";b.setAttribute("role","status");b.textContent="Sem internet. O guia continua funcionando com o que já baixou; a sincronia e os envios voltam sozinhos.";b.hidden=navigator.onLine;document.body.appendChild(b);
+ addEventListener("offline",()=>b.hidden=false);addEventListener("online",()=>b.hidden=true)}
 
 /* ===== garagem ===== */
 const CL={"Coupes":"Cupês","Muscle Cars":"Muscle","Off-Road":"Off-road","Pickups":"Picapes","Sedans":"Sedãs","Sports Cars":"Esportivos","Supercars":"Supercarros","SUVs":"SUVs","Vans":"Vans","Bikes":"Motos e bikes","Watercraft":"Barcos","Aircraft":"Aeronaves","Trucks":"Caminhões","Utility":"Utilitários","Emergency":"Emergência","Military":"Militares","Industrial":"Industriais","Transport":"Transporte"};

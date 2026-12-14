@@ -11,14 +11,25 @@ const snap=()=>JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,ls.g(k)])));
 const setSt=t=>{st=t;const e=document.getElementById("syS");if(e)e.textContent=t;const b=document.getElementById("syBtn");if(b)b.textContent=on?"☁️ "+(t.startsWith("✓")?"Sincronizado":t.startsWith("⚠")?"Sem conexão":"Sincronizando"):"☁️ Sincronizar"};
 function apply(data){let ch=false;KEYS.forEach(k=>{const v=data[k]==null?null:data[k];if(ls.g(k)!==v){ls.s(k,v);ch=true}});return ch}
 async function pull(reloadIfChanged){const r=await rpc("get_progress",{p_id:id});if(r&&r[0]&&r[0].data){const ch=apply(r[0].data);last=snap();if(ch&&reloadIfChanged){location.reload();return true}}return false}
-async function push(){const s=snap();if(s===last)return;await rpc("put_progress",{p_id:id,p_data:JSON.parse(s)});last=s;setSt("✓ Salvo na nuvem "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}
+/* mescla em 3 vias: o que mudou aqui desde a última sincronia entra por cima do que está na nuvem; o resto vem da nuvem.
+   Assim dois aparelhos marcando coisas diferentes não apagam um ao outro (inclusive desmarcar). */
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function m3(b,l,r){if(eq(l,b))return r;if(eq(r,b)||eq(l,r))return l;if(obj(l)&&obj(r)){const o={},B=obj(b)?b:{};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{const v=m3(B[k],l[k],r[k]);if(v!==undefined)o[k]=v});return o}return l}
+const pj=t=>{try{return t==null?null:JSON.parse(t)}catch(e){return t}};
+function mescla(base,loc,rem){const o={};KEYS.forEach(k=>{const v=m3(pj(base[k]),pj(loc[k]),pj(rem[k]));o[k]=v==null?null:(typeof v==="string"?v:JSON.stringify(v))});return o}
+window.R100Sync={m3,mescla};
+async function push(){const s=snap();if(s===last)return;let dados=JSON.parse(s);
+ try{const r=await rpc("get_progress",{p_id:id});const rem=r&&r[0]&&r[0].data;
+  if(rem&&JSON.stringify(rem)!==last){const m=mescla(last?JSON.parse(last):{},dados,rem);if(JSON.stringify(m)!==s){dados=m;apply(m)}}}catch(e){throw e}
+ await rpc("put_progress",{p_id:id,p_data:dados});last=JSON.stringify(dados);if(last!==s){location.reload();return}setSt("✓ Salvo na nuvem "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}))}
 async function start(){if(!on||!id)return;setSt("Sincronizando…");
  try{const r=await rpc("get_progress",{p_id:id});
   if(r&&r[0]&&r[0].data){if(ls.g("gta6syncDirty")!=="1"){const ch=apply(r[0].data);last=snap();if(ch){location.reload();return}}else{last="";await push()}}
   else{last="";await push()}
-  ls.s("gta6syncDirty",null);setSt("✓ Sincronizado");}catch(e){setSt("⚠ Erro: "+(e.message||e));console.error("sync",e)}
+  ls.s("gta6syncDirty",null);setSt("✓ Sincronizado");}catch(e){setSt(navigator.onLine?"⚠ A nuvem não respondeu agora. Seu progresso está salvo aqui e eu tento de novo sozinho.":"⚠ Sem internet. Seu progresso está salvo aqui e sobe quando a conexão voltar.");console.error("sync",e)}
 }
-setInterval(async()=>{if(!on||!id)return;if(snap()!==last){ls.s("gta6syncDirty","1");try{await push();ls.s("gta6syncDirty",null)}catch(e){setSt("⚠ Sem conexão, tento de novo")}}},3000);
+setInterval(async()=>{if(!on||!id)return;if(snap()!==last){ls.s("gta6syncDirty","1");try{await push();ls.s("gta6syncDirty",null)}catch(e){setSt(navigator.onLine?"⚠ A nuvem não respondeu. Tento de novo em instantes.":"⚠ Sem internet. Salvo aqui; sobe quando voltar.")}}},3000);
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&on&&id&&ls.g("gta6syncDirty")!=="1")pull(true).catch(()=>{})});
 
 /* UI */

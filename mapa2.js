@@ -111,6 +111,8 @@ function render(){
  if(S.me){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",S.me.x);c.setAttribute("cy",S.me.y);c.setAttribute("r",8*u);c.setAttribute("class","m2me");c.setAttribute("stroke-width",3*u);lay.appendChild(c)}
  svg.appendChild(lay);
  const visiveis=grupos.reduce((a,g)=>a+g.pts.length,0);
+ {let vz=sec.querySelector("#m2vazio");if(!vz){vz=document.createElement("div");vz.id="m2vazio";vz.className="m2vazio";vz.setAttribute("role","status");sec.querySelector(".m2stage").appendChild(vz)}
+  vz.hidden=pts.length>0;if(!pts.length)vz.innerHTML=q?`<b>Nada no mapa com “${hx(q)}”.</b><span>Confere a grafia ou limpa a busca.</span>`:S.hideFound&&ocultos?`<b>Você já achou tudo deste filtro. 👏</b><span>Toque em “Mostrar achados” para ver de novo.</span>`:`<b>Nenhum ponto neste filtro.</b><span>Ligue alguma categoria nos chips acima.</span>`}
  sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
  const hf=sec.querySelector("#m2hf");hf.setAttribute("aria-pressed",String(!!S.hideFound));hf.querySelector("span.t").textContent=S.hideFound?"Mostrar achados":"Ocultar achados";hf.setAttribute("aria-label",S.hideFound?"Mostrar achados":"Ocultar achados");
  const nx=sec.querySelector("#m2next");

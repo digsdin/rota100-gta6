@@ -1,0 +1,10 @@
+{
+ "formato": "rota100-backup",
+ "versao": 1,
+ "exportado_em": "2026-12-14T13:21:26.735Z",
+ "app": "Rota 100% · GTA VI",
+ "pct": "5.2%",
+ "dados": {
+  "gta6r2": "{\"m\":{\"0-0\":true,\"0-1\":true,\"0-2\":true,\"0-3\":true,\"0-4\":true,\"0-5\":true,\"0-6\":true,\"0-7\":true,\"0-8\":true,\"0-9\":true},\"r\":{\"gang\":0,\"bank\":0,\"pay\":0,\"vault\":0,\"kenton\":0,\"cards\":1,\"waink\":0,\"under\":0,\"mags\":0,\"med\":0,\"flam\":0,\"style\":0,\"drone\":0,\"shoot\":0},\"open\":{\"0\":1},\"hide\":0,\"i\":{\"0\":true,\"1\":true},\"ic\":2,\"t\":{},\"c\":{\"cd0_0\":true,\"cd0_1\":true,\"cd0_2\":true,\"cd0_3\":true,\"cd0_4\":true,\"cd0_5\":true,\"cd0_6\":true,\"cd0_7\":true,\"cd0_8\":true,\"cd0_9\":true,\"cd0_10\":true,\"cd0_11\":true,\"cd0_12\":true,\"cd0_13\":true,\"cd0_14\":true,\"cd0_15\":true,\"cd0_16\":true,\"cd0_17\":true,\"cd0_18\":true,\"cd0_19\":true,\"cd0_20\":true,\"cd0_21\":true,\"cd0_22\":true,\"cd0_23\":true,\"cd1_0\":true},\"geo2\":1,\"cap\":2,\"spAll\":0,\"saved\":[],\"skip\":[],\"ch\":{\"0_1\":true},\"tr\":{\"1\":true,\"14\":true},\"pos\":{},\"dia\":{\"d\":\"2026-12-14\",\"base\":0},\"bz100\":[],\"notas\":{\"t0\":\"peguei com a Lucia\"},\"pins\":[{\"x\":500,\"y\":500,\"n\":\"meu pino\"}],\"onbDone\":1,\"hideFound\":1}"
+ }
+}

@@ -16,7 +16,9 @@ function swap(el){if(!el||el.dataset.icd==="1"&&!el.querySelector(":scope>*:not(
 const SEL=[".g9 i",".bbar button i","#mBtn","#sbT","#tbSrch","#subT button",".capSum span","#home .h6grid .i","#home .h6k",".h6warn",".h6more",".o5acts button",".o5obs button","[data-fx]","[data-kx]","#sX","[data-b=back]","#liveBtn","#capBar .acts button","#nextFab .k","#live button","#ficha button","#side .liveW button","#capBar label",".mgpin"].join(",");
 const run=root=>{(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(swap)};
 let q=new Set(),tm=0;
-new MutationObserver(ms=>{ms.forEach(m=>{const t=m.target.nodeType===3?m.target.parentElement:m.target;if(t)q.add(t)});if(!tm)tm=requestAnimationFrame(()=>{tm=0;q.forEach(t=>{const c=t.closest&&t.closest(SEL);if(c)swap(c);run(t)});q.clear()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* desempenho: durante a carga os outros scripts mexem muito no DOM; em vez de varrer a cada mudança, varre tudo uma vez ao terminar e só depois observa */
+const obs=()=>new MutationObserver(ms=>{ms.forEach(m=>{const t=m.target.nodeType===3?m.target.parentElement:m.target;if(t&&!(t.closest&&t.closest("#db .dbp")&&!t.querySelector?.(".mgpin")))q.add(t)});if(!tm)tm=requestAnimationFrame(()=>{tm=0;q.forEach(t=>{const c=t.closest&&t.closest(SEL);if(c)swap(c);run(t)});q.clear()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(document.readyState==="complete")obs();else addEventListener("load",()=>{run(document.body);obs()});
 {const h=document.querySelector('.bbar [data-v="home"] i');if(h)h.textContent="🏠"}
 run(document.body);
 /* acessibilidade: botões só com ícone ganham nome */

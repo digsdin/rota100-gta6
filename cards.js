@@ -43,9 +43,9 @@ function barra({chave,nome,ponto,cat,share}){
  </div>`}
 
 /* ===== Easter eggs: cada card ganha a barra ===== */
-function eggs(){document.querySelectorAll("#eggs .egg").forEach(el=>{if(el.querySelector(".cAct"))return;
+function eggs(){let ix=null;document.querySelectorAll("#eggs .egg").forEach(el=>{if(el.querySelector(".cAct"))return;if(!ix){ix=new Map();(window.PONTOS||[]).forEach(x=>{const k=nz(x.nome);if(!ix.has(k))ix.set(k,x)})}
  const nome=(el.querySelector(".eh b")||{}).textContent||"";if(!nome)return;
- const p=(window.PONTOS||[]).find(x=>nz(x.nome)===nz(nome));
+ const p=ix.get(nz(nome));
  el.insertAdjacentHTML("beforeend",barra({chave:"egg:"+nz(nome),nome,ponto:p,share:p&&p.id}));
  el.classList.toggle("visto",!!S.visto["egg:"+nz(nome)])})}
 

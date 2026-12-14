@@ -73,3 +73,9 @@ html{scroll-padding-top:132px}
 .envPv{max-width:100%;max-height:220px;border-radius:10px;margin:6px 0}
 .hBus{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;margin:0 0 10px;padding:0 14px;border-radius:14px;border:1px solid #2a3157;background:#151a33;color:inherit;font-size:15px;text-align:left;cursor:pointer}
 .hBus span{opacity:.8}
+#offW{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);z-index:9998;padding:8px 12px;border-radius:12px;background:#2a1f10;border:1px solid #ffd35a88;color:#ffe9b3;font-size:13px}
+.m2vazio{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);max-width:min(320px,86%);text-align:center;background:#151a33f2;border:1px solid #2a3157;border-radius:14px;padding:14px;z-index:3;display:flex;flex-direction:column;gap:4px}
+.m2vazio[hidden]{display:none}.m2vazio span{font-size:13px;opacity:.85}
+.mgGuia .fbBlur{filter:blur(6px);user-select:none;pointer-events:none}
+#hMis b,#hMis small{display:block}#hMis small{margin:2px 0 6px;opacity:.8}
+body.ppOn .mzWrap.ppFull .mzUi{z-index:7}

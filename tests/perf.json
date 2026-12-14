@@ -1,0 +1,16 @@
+{
+ "antes": {
+  "primeira_pintura_ms": 276,
+  "carga_ms": 2617,
+  "abrir_mapa_ms": 328,
+  "rolagem_30_quadros_ms": 513,
+  "travadas_na_rolagem": 0
+ },
+ "depois": {
+  "primeira_pintura_ms": 248,
+  "carga_ms": 2569,
+  "abrir_mapa_ms": 321,
+  "rolagem_30_quadros_ms": 563,
+  "travadas_na_rolagem": 0
+ }
+}
