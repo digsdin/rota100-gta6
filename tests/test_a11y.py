@@ -3,7 +3,7 @@ nome acessível em botões/links, e Esc fechando ficha, busca e diálogos com o 
 import pathlib,sys,json
 from playwright.sync_api import sync_playwright
 RAIZ=pathlib.Path(__file__).resolve().parent.parent;AXE=(RAIZ/"tests/vendor/axe.min.js").read_text()
-TELAS=["home","ordem","rota","mapa2","db","cats2","eggs","garagem","inicio","trofeus","jornada","termos","pro"]
+TELAS=["home","ordem","rota","mapa2","db","cats2","eggs","garagem","inicio","trofeus","jornada","termos","pro","save"]
 IGN={"region","landmark-one-main","page-has-heading-one"}  # regras de página inteira; o teste roda por tela
 erros=[]
 with sync_playwright() as p:

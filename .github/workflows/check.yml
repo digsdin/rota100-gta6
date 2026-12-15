@@ -14,3 +14,4 @@ jobs:
       - run: python tests/test_links.py
       - run: python tests/test_a11y.py
       - run: python tests/test_regressao.py
+      - run: python tests/test_save.py

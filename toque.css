@@ -99,3 +99,6 @@ body.ppOn .mzWrap.ppFull .mzUi{z-index:7}
 #termos ul{padding-left:18px;line-height:1.55}#termos h3{margin-top:16px}
 .proL{list-style:none;padding:0;margin:0}.proL li{padding:10px 0;border-bottom:1px solid #2a3157}.proL li span{display:block;font-size:14px;color:#c4b8d8;margin-top:2px}
 .proLb{display:block;margin:10px 0 4px;font-weight:600}.proC{margin-top:8px}.linkb{background:none;border:0;color:#22d3ee;text-decoration:underline;min-height:44px;padding:0 4px;font:inherit;cursor:pointer}.proLink{display:block;margin:14px auto 0;font-size:14px}
+.svPick{margin:6px 0}.svSlots{display:grid;gap:8px;margin:10px 0}.svSlot{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #2a3157;border-radius:12px;background:#0d1021;min-height:44px;cursor:pointer}
+.svSlot input{width:22px;height:22px;margin-top:2px}.svSlot small{display:block;color:#c4b8d8;font-size:13px;margin-top:2px}.svErr{color:#ffd2b3;background:#3b1a10;border:1px solid #ff8a3d88;border-radius:12px;padding:10px}
+.svGuia{padding-left:18px;line-height:1.5;font-size:14px}.svGuia code{font-size:13px}
