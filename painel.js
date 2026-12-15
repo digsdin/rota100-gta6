@@ -18,7 +18,7 @@ function setF(it,v){if(v)F[it.k]=1;else delete F[it.k];svF();if(it.t!=null){S.t=
 let pf="all",hide=0;
 function draw(){
  IT.forEach(it=>{if(it.c!=="w")it.el.classList.toggle("fnd",isF(it))});
- document.getElementById("pCnt").textContent=Object.keys(CAT).map(c=>{const a=IT.filter(i=>i.c===c);return CAT[c]+" "+a.filter(isF).length+"/"+a.length}).join(" · ");
+ const pc=document.getElementById("pCnt");if(!pc)return;pc.textContent=Object.keys(CAT).map(c=>{const a=IT.filter(i=>i.c===c);return CAT[c]+" "+a.filter(isF).length+"/"+a.length}).join(" · ");
  const q=nz(document.getElementById("pQ").value.trim());
  const L=IT.map((it,i)=>[it,i]).filter(([it])=>(pf==="all"||it.c===pf)&&!(hide&&isF(it))&&(q.length<2||casa(q,it.n+" "+it.loc+" "+it.code)));
  document.getElementById("pL").innerHTML=L.length?L.map(([it,i])=>`<div class="pr ${isF(it)?"d":""}"><span>${CAT[it.c]}</span><div><b>${hx(it.n)}</b><small>${hx(it.loc)}</small>${it.code?`<small>Código: <code>${hx(it.code)}</code></small>`:""}</div>${(window.MGIDS||{})[it.n.trim()]?`<button class="ghost" data-pm="${i}" title="Ver no mapa">📍</button>`:""}<button class="ghost" data-pg="${i}">Guia</button><button class="go" data-pk="${i}">${isF(it)?"↺":"✓"}</button></div>`).join(""):'<div class="mut">Nada encontrado.</div>';

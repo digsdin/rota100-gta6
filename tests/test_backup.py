@@ -20,7 +20,7 @@ def ok(cond, nome):
         falhas.append(nome)
 
 # ---------- 1. unitário: validar() real do config.js, via Node ----------
-cfg = (RAIZ / "config.js").read_text()
+cfg = (RAIZ / "config.js").read_text(encoding="utf-8")
 m = re.search(r"function validar\(txt\)\{.*?\n return\[null,j\]\}", cfg, re.S)
 ok(bool(m), "validar() encontrada em config.js")
 ok("window.R100Backup" in cfg, "config.js expõe R100Backup para teste")

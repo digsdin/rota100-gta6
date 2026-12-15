@@ -33,7 +33,7 @@ _hr=set(_re.findall(r'(?:src|href)="([^"]+\?v=\d+)"',_h));_wr=set(x[2:] for x in
 if _hr!=_wr: falhas.append(f"precache do sw.js desalinhado: faltam {sorted(_hr-_wr)}, sobram {sorted(_wr-_hr)}")
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for W in (390, 1280):
+    for W in (360, 390, 1280):
         pg = b.new_page(viewport={"width": W, "height": 900}); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("file:") else r.abort())
