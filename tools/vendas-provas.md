@@ -10,7 +10,7 @@ Atualizada em 15/12/2026 (v0.52.0). "Provado" = há teste automatizado ou passo 
 | Validação de assinatura, janela de tempo, liberação/revogação | Banco (`vendas_processar_webhook`) | `supabase/migrations/20261215_vendas_webhook_cakto.sql` |
 | Status do comprador e limite de aparelhos | Banco (`comprador_status`, `comprador_liberar_aparelhos`) | `supabase/migrations/20261215b_vendas_comprador_aparelhos.sql` |
 | Login do comprador (link no e-mail, modelo padrão do Supabase) | Supabase Auth + `compra.js` | `compra.js` (ainda escondido: só abre por `#comprador`) |
-| Cortesia de quem já usava (por aparelho) | Banco (`cortesia_registrar`, `cortesia_status`) | `supabase/migrations/20261215c_vendas_cortesia.sql` |
+| Cortesia de quem já usava (por aparelho) — DESLIGADA (só comprador) | Banco (`cortesia_registrar`, `cortesia_status`) | `supabase/migrations/20261215c_vendas_cortesia.sql` |
 | Preço e link de compra | `loja.js` (R$ 20 provisório) + oferta Cakto `j5syaw5` | `loja.js` |
 
 ## Segredos (nenhum no repo nem no cliente)

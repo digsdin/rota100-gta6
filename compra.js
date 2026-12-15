@@ -37,11 +37,11 @@ async function email_(){const s=await sessao();if(!s)return "";if(s.email)return
 
 /* cortesia: aparelho que já usava o app antes de fechar (registro no servidor, só o hash do id aleatório) */
 const temProgresso=()=>{try{const v=JSON.parse(localStorage.getItem("gta6r2")||"{}");return Object.keys(v).some(k=>!["onbDone","onb","semMetricas","seenVer"].includes(k)&&v[k]&&(typeof v[k]!=="object"||Object.keys(v[k]).length))}catch(e){return false}};
-async function cortesiaRegistrar(){if(!navigator.onLine||!temProgresso())return;let ult=ls.g("r100cort");if(ult===new Date().toISOString().slice(0,10))return;
+async function cortesiaRegistrar(){if(!(window.R100_FLAGS&&window.R100_FLAGS.cortesia))return;if(!navigator.onLine||!temProgresso())return;let ult=ls.g("r100cort");if(ult===new Date().toISOString().slice(0,10))return;
  try{const r=await post("/rest/v1/rpc/cortesia_registrar",{p_aparelho:await aparelho()});if(r.ok){const j=await r.json();if(j==="ok")ls.s("r100cort",new Date().toISOString().slice(0,10))}}catch(e){}}
 async function cortesia(){if(!navigator.onLine)return "offline";try{const r=await post("/rest/v1/rpc/cortesia_status",{p_aparelho:await aparelho()});return r.ok?await r.json():"offline"}catch(e){return "offline"}}
 /* acesso: comprador com compra ativa OU aparelho com cortesia. Quem responde é sempre o servidor. */
-async function acesso(){const c=await status();if(c==="ok"||c==="limite")return c;const k=await cortesia();return k==="ok"?"cortesia":c==="offline"||k==="offline"?"offline":c}
+async function acesso(){const c=await status();if(c==="ok"||c==="limite"||!(window.R100_FLAGS&&window.R100_FLAGS.cortesia))return c;const k=await cortesia();return k==="ok"?"cortesia":c==="offline"||k==="offline"?"offline":c}
 addEventListener("load",()=>setTimeout(cortesiaRegistrar,4000));
 async function sair(){const s=lerSess();ls.s("r100sess",null);if(s)post("/auth/v1/logout",{},s.access_token).catch(()=>{})}
 async function liberar(){const s=await sessao();if(!s)return "sem_login";const r=await post("/rest/v1/rpc/comprador_liberar_aparelhos",{p_aparelho:await aparelho()},s.access_token);return r.ok?await r.json():"erro"}
