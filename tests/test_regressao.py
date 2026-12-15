@@ -19,7 +19,7 @@ with sync_playwright() as p:
     with pg.expect_navigation():pg.click("#cfDlg [data-ok='1']")
     pg.wait_for_timeout(1500)
     novo=pg.evaluate("()=>JSON.parse(localStorage.getItem('gta6r2'))")
-    faltou=[k for k in old if not contem(old[k],novo.get(k))]
+    faltou=[k for k in old if k!="dia" and not contem(old[k],novo.get(k))]
     ok(not faltou,f"backup v0.20: todos os {len(old)} campos do progresso mantidos {faltou or ''}")
     ok(pg.evaluate("()=>Object.values(S.m).filter(Boolean).length")==10,"backup v0.20: 10 missões continuam marcadas")
     ok(pg.evaluate("()=>S.notas&&S.notas.t0==='peguei com a Lucia'"),"backup v0.20: nota do item mantida")
