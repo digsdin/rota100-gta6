@@ -31,29 +31,50 @@ const css=document.createElement("style");css.textContent=`
 #onb .step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#2a1d3d;border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:11px;margin:6px 0;font:600 14px Inter;cursor:pointer}#onb .step small{display:block;color:var(--mut);font-weight:400;font-size:12px}#onb .step .n{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--or));color:#160612;display:grid;place-items:center;font-weight:800}
 #onb .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}#onb .conf i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+#onb .land{text-align:left}#onb .land .brand{display:flex;align-items:center;gap:12px}#onb .land .brand img{width:52px;height:52px}
+#onb .land .brand b{font:400 34px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.5px}#onb .land .brand small{display:block;font:600 11px Inter;letter-spacing:2.5px;color:var(--tl)}
+#onb .land h1{font:400 42px/1.02 'Bebas Neue',Impact,sans-serif;margin:18px 0 8px;letter-spacing:.4px}
+#onb .land h1 em{font-style:normal;background:linear-gradient(90deg,var(--pk),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+#onb .land .sub{font-size:16px;line-height:1.45;color:#e8e2f2;margin:0 0 14px}
+#onb .seals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#onb .seals span{border:1px solid #22d3ee66;color:#a5f3fc;border-radius:999px;padding:7px 12px;font:600 13px Inter;background:#0d102188}
+#onb .phone{border:1px solid #ffffff2a;border-radius:22px;padding:14px;background:linear-gradient(160deg,#141833,#0d1021 60%);margin:0 0 16px;box-shadow:inset 0 0 0 1px #ffffff10}
+#onb .phone .pk{font:600 11px Inter;letter-spacing:2px;color:var(--tl)}#onb .phone .pt{font:400 26px/1.1 'Bebas Neue',Impact,sans-serif;margin:4px 0 10px}
+#onb .phone .prow{display:flex;gap:10px;align-items:center;background:#ffffff0d;border:1px solid #ffffff14;border-radius:12px;padding:10px;margin:8px 0;font-size:14px}
+#onb .phone .prow .n{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--pk),var(--or));color:#160612;display:grid;place-items:center;font-weight:800}
+#onb .phone .prow small{display:block;color:var(--mut);font-size:12px}
+#onb .phone .bar{height:8px;border-radius:4px;background:#2a1d3d;overflow:hidden;margin:12px 0 6px}#onb .phone .bar i{display:block;height:100%;width:37%;background:linear-gradient(90deg,var(--pk),var(--or))}
+#onb .bens{display:grid;gap:8px;margin:0 0 18px}#onb .bens div{background:#0b071088;border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:14px;line-height:1.4}
+#onb .bens b{display:block;font-size:15px;margin-bottom:2px}
+#onb .cta{display:grid;gap:8px}#onb .cta button{min-height:52px;font-size:16px;border-radius:14px}
+#onb button:focus-visible,#onb input:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+#onb .fan{font-size:12px;color:var(--mut);text-align:center;margin:14px 0 0}
+#onb .op{min-height:56px}
 @media (prefers-reduced-motion:reduce){#onb .ob,#onb .conf i{animation:none}#onb .conf{display:none}}`;document.head.appendChild(css);
 
 const Q=[
-{k:"name",t:"text",kick:"PRIMEIRO",h:"Como a gente te chama?",d:"Só para o app falar com você. Fica salvo neste aparelho."},
-{k:"cap",t:"one",kick:"ANTISPOILER",h:"Onde você está na história?",d:"O app esconde tudo que aparece depois disso.",g2:1,o:[["1","🌴","Capítulo 1","Começando"],["2","🏚️","Capítulo 2","Port Gellhorn"],["3","🌆","Capítulo 3","Vice City"],["4","✈️","Capítulo 4",""],["5","🏁","Capítulo 5","Reta final"],["6","🏆","Já zerei","Fechar o resto"]]},
-{k:"goal",t:"one",kick:"OBJETIVO",h:"O que você quer do jogo?",d:"Define o que o app mostra primeiro.",o:[["100","💯","100% e platina","Quero tudo, nada pode escapar"],["money","💰","Ficar rico","Cofres, bancos e grana fácil"],["hunt","🧩","Colecionar","Cartas, flamingos, relógios"],["eggs","🥚","Segredos","Easter eggs para gravar ou fazer live"],["story","🎬","Curtir a história","Sem me perder em coleta"]]},
-{k:"like",t:"multi",kick:"INTERESSES",h:"Do que você mais curte?",d:"Escolha quantos quiser. Vira filtro da Rota de hoje e do Descobrir.",g2:1,o:[["cd,tk","🃏","Cartas"],["fl","🦩","Flamingos"],["wt","⌚","Relógios"],["tw","🔫","Armas"],["go,bn,pd","🦹","Assaltos"],["la","🐊","Caça"],["rc","🏎️","Carros raros"],["uw,ks","🌊","Mergulho"],["te","🥚","Easter eggs"],["wk","📸","WAiNK"]]},
-{k:"exp",t:"one",kick:"EXPERIÊNCIA",h:"Você já jogou outros GTA?",d:"Ajusta o quanto o app explica.",o:[["new","🐣","É meu primeiro","Me explica o básico"],["mid","🎮","Joguei alguns",""],["vet","👑","Veterano","Vai direto ao ponto"]]},
-{k:"spoil",t:"one",kick:"SPOILERS",h:"Quanto você quer saber de cada item?",d:"É o que a ficha mostra quando você abre.",o:[["0","🙈","Só o destino","Eu descubro o resto"],["1","💡","Uma pista","Um empurrãozinho"],["2","📖","Tudo","Resposta completa e itens futuros"]]},
-{k:"time",t:"one",kick:"TEMPO",h:"Quanto tempo você joga por vez?",d:"Para a Rota de hoje caber na sua sessão.",o:[["20","⏱️","Uns 20 min","Partida rápida"],["40","🕐","Uns 40 min",""],["90","🕰️","1h30 ou mais","Maratona"]]},
-{k:"style",t:"one",kick:"ESTILO",h:"Como você resolve as coisas?",d:"Conta para o final do jogo (sem spoiler).",o:[["pro","🕶️","Tático","Nocauteio, evito matar"],["chaos","💥","Caos","Saio atirando"],["?","🤷","Depende do dia",""]]}];
+{k:"cap",t:"one",kick:"PASSO 1 DE 3 · ANTISPOILER",h:"Onde você está na história?",d:"O app esconde tudo que aparece depois disso. Sem spoiler.",g2:1,o:[["1","🌴","Começando agora","Capítulo 1"],["2","🏚️","Capítulo 2",""],["3","🌆","Capítulo 3",""],["4","✈️","Capítulo 4",""],["5","🏁","Capítulo 5","Reta final"],["6","🏆","Já zerei","Fechar o resto"]]},
+{k:"time",t:"one",kick:"PASSO 2 DE 3 · TEMPO HOJE",h:"Quanto tempo você tem hoje?",d:"A rota de hoje é montada para caber na sua sessão.",g2:1,o:[["30","⏱️","30 min","Partida rápida"],["60","🕐","1 h",""],["120","🕰️","2 h",""],["0","♾️","Sem limite","Maratona"]]}];
 const PERF={"100":["💯","Caçador de 100%"],money:["💰","Magnata de Leonida"],hunt:["🧩","Colecionador"],eggs:["🥚","Caçador de segredos"],story:["🎬","Turista da história"]};
 let A=Object.assign({},S.onb||{}),i=-1;
 const box=document.createElement("div");box.id="onb";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-labelledby","onbT");document.body.appendChild(box);
 const deco=`<div class="sun"></div><div class="palm l">🌴</div><div class="palm r">🌴</div>`;
-const nav=(back,next,nextLbl)=>`<div class="nav"><button class="ghost" data-b="${back}">${back==="skip"?"Pular tudo":"← Voltar"}</button><span class="mut" style="font-size:12px">${i+1} de ${Q.length}</span>${next?`<button class="go" data-b="next">${nextLbl||"Continuar →"}</button>`:"<span></span>"}</div>`;
+const nav=(back,next,nextLbl)=>`<div class="nav"><button class="ghost" data-b="${back}">${back==="skip"?"Explorar por conta própria":"← Voltar"}</button><span class="mut" style="font-size:12px">passo ${i+1} de 3</span>${next?`<button class="go" data-b="next">${nextLbl||"Continuar →"}</button>`:"<span></span>"}</div>`;
 const focus=()=>setTimeout(()=>{const f=box.querySelector(".op.on")||box.querySelector(".op")||box.querySelector("[data-b=next]");if(f)f.focus({preventScroll:true});box.scrollTo(0,0)},40);
 function draw(){
- if(i<0){box.innerHTML=deco+`<div class="ob" style="text-align:center"><div class="kick">GTA VI · LEONIDA</div><div class="logo2" id="onbT">ROTA 100%</div>
-  <p style="margin:12px 0 0">Seu guia para fazer tudo em Leonida, do seu jeito.</p>
-  <div class="feat"><div><b>${PTS.length.toLocaleString("pt-BR")}</b>pontos com local</div><div><b>🙈</b>sem spoiler do que você não jogou</div><div><b>⚠</b>aviso do que some para sempre</div><div><b>☁️</b>progresso no celular e no PC</div></div>
-  <p class="mut" style="font-size:13px">${Q.length} perguntas rápidas para montar o seu plano.</p>
-  <div class="nav" style="justify-content:center;flex-direction:column"><button class="go" data-b="next" style="font-size:16px;padding:12px 28px">Montar meu plano</button><button class="ghost" data-b="skip">Agora não</button></div></div>`;focus();return}
+ if(i<0){box.innerHTML=deco+`<div class="ob land"><div class="brand"><img src="logo.svg" alt=""><div><b>ROTA <span style="color:var(--pk)">100%</span></b><small>GUIA DE ROTA SEM SPOILER</small></div></div>
+  <h1 id="onbT">Você não precisa de 8 mil pinos. Precisa saber <em>o que fazer agora</em>.</h1>
+  <p class="sub">Guia de rota sem spoiler pro GTA VI, em português e grátis.</p>
+  <div class="seals"><span>Grátis para sempre no essencial</span><span>Mapa offline</span><span>Sem cadastro</span></div>
+  <div class="phone" aria-hidden="true"><div class="pk">HOJE · SEU CAPÍTULO</div><div class="pt">Seu próximo passo, sem spoiler</div>
+  <div class="prow"><span class="n">1</span><span><b>Pegue o perdível antes de passar do ponto</b><small>O app avisa o que some no fim do capítulo</small></span></div>
+  <div class="prow"><span class="n">2</span><span><b>Rota montada pro seu tempo</b><small>30 min, 1 h ou 2 h, do lado do console</small></span></div>
+  <div class="bar"><i></i></div><small style="color:var(--mut)">Seu progresso até os 100%, sempre à vista</small></div>
+  <div class="bens" id="onbBens"><div><b>🧭 Próximo passo no seu capítulo</b>Nada de mapa cheio de pino: a ordem certa do que fazer agora.</div>
+  <div><b>⚠ Aviso de perdível</b>Você fica sabendo do que some para sempre antes de passar do ponto.</div>
+  <div><b>💯 Progresso até 100%</b>Checklist, coleções e mapa contando juntos, sem cadastro.</div></div>
+  <div class="cta"><button class="go" data-b="next">Começar grátis</button><button class="ghost" data-b="how">Ver como funciona</button><button class="ghost" data-b="skip">Explorar por conta própria</button></div>
+  <p class="fan">App de fã, não oficial, sem vínculo com a Rockstar Games ou a Take-Two Interactive.</p></div>`;
+  setTimeout(()=>{const f=box.querySelector('[data-b="next"]');if(f)f.focus({preventScroll:true});box.scrollTo(0,0)},40);return}
  if(i>=Q.length){done();return}
  const q=Q[i],nm=A.name?hx(A.name):"";
  const head=`<div class="ob"><div class="st">${Q.map((_,j)=>`<i class="${j<=i?"d":""}"></i>`).join("")}</div><div class="kick">${q.kick}</div><h2 id="onbT">${i===1&&nm?nm+", ":""}${q.h}</h2><div class="mut">${q.d}</div>`;
@@ -65,40 +86,37 @@ function next(){const q=Q[i];if(q&&q.t==="text")A.name=(document.getElementById(
 box.addEventListener("click",e=>{const o=e.target.closest(".op"),b=e.target.closest("[data-b]"),s=e.target.closest("[data-step]");
  if(o){const q=Q[i];if(q.t==="multi"){const set=new Set((A[q.k]||"").split("|").filter(Boolean));set.has(o.dataset.v)?set.delete(o.dataset.v):set.add(o.dataset.v);A[q.k]=[...set].join("|");draw()}
   else{A[q.k]=o.dataset.v;box.querySelectorAll(".op").forEach(x=>x.classList.toggle("on",x===o));setTimeout(()=>{i++;draw()},200)}}
- if(b){const a=b.dataset.b;if(a==="next")next();else if(a==="back"){i--;draw()}else if(a==="skip"){S.onbDone=1;save();box.classList.remove("on")}else if(a==="close"){box.classList.remove("on");location.reload()}}
+ if(b){const a=b.dataset.b;if(a==="next")next();else if(a==="back"){i--;draw()}else if(a==="how"){const t=document.getElementById("onbBens");if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}}else if(a==="skip"){S.onbDone=1;save();box.classList.remove("on")}else if(a==="route"){S.onbGo="hoje";S.onbRoute=S.hT||60;save();location.reload()}else if(a==="close"){box.classList.remove("on");location.reload()}}
  if(s){const[kind,val]=s.dataset.step.split(":");S.onbGo=kind==="v"?val:"";S.onbOpen=kind==="p"?val:"";save();location.reload()}});
 box.addEventListener("keydown",e=>{if(e.key==="Escape"){S.onbDone=1;save();box.classList.remove("on")}});
 
 function done(){
- S.onb=A;S.onbDone=1;const cap=+(A.cap||1);S.cap=cap;
+ const prev=S.onb||{};A=Object.assign({},prev,A);S.onb=A;S.onbDone=1;
+ const cap=+(A.cap||S.cap||1);S.cap=cap;
+ const mins=A.time==="0"?120:(+A.time||60);S.hT=mins;
  if(A.spoil!=null){S.spAll=A.spoil==="2"?1:0;S.fLvl=["destino","pista","resposta"][+A.spoil]}
- if(A.time)S.hT=+A.time;
- const likes=(A.like||"").split("|").filter(Boolean).flatMap(x=>x.split(","));S.rCats=likes;S.likes=likes;S.exp=A.exp||"mid";save();
- const vis=p=>S.spAll||p.cap<=cap,open=PTS.filter(p=>vis(p)&&!R.isDone(p)),miss=open.filter(p=>p.perdivel&&p.prazo>=cap&&p.cap<=cap),mine=likes.length?open.filter(p=>likes.includes(p.cat)):open;
- const pf=PERF[A.goal]||PERF.story,nm=A.name?hx(A.name):"";
- const steps=[];
- if(miss.length)steps.push(["v:ordem","⚠",`Pegue os ${miss.length} perdíveis do seu capítulo`,"Somem para sempre quando o capítulo acaba"]);
- steps.push({"100":["v:ordem","⏱️","Siga o Tudo em ordem","Já vem na ordem certa da história"],money:["v:guias","💰","Leia o guia de dinheiro","Onde fazer grana em cada capítulo"],hunt:["v:hoje","🗺️",`Faça uma rota de ${S.hT||40} min de colecionáveis`,"Paradas numeradas no mapa"],eggs:["v:descobrir","✨","Abra o Descobrir","Easter eggs e armas aparecem mais"],story:["v:inicio","🚀","Siga o Início perfeito","Grana e armas boas sem atrapalhar a história"]}[A.goal]||["v:inicio","🚀","Siga o Início perfeito",""]);
- const first=mine.filter(p=>p.x!=null).sort((a,b)=>(b.perdivel-a.perdivel)||a.cap-b.cap)[0];if(first)steps.push(["p:"+first.id,(R.CATS[first.cat]||["📍"])[0],`Primeiro alvo: ${hx(first.nome)}`,`${hx(first.bairro||"")} · toque para ver a ficha`]);
- if(A.exp==="new")steps.push(["v:guias","🚓","Leia o guia de polícia","Como fugir e não perder dinheiro"]);
- steps.push(["v:novidades","☁️","Ligue a sincronia (☁️ no topo)","Para continuar do celular para o PC"]);
- const tip=A.style==="pro"?"🕶️ Jogar tático ajuda no melhor final. Os detalhes estão na aba 🎬 Finais (tem spoiler).":A.style==="chaos"?"💥 Antes de sair atirando, veja a aba 🎬 Finais: o estilo conta para o melhor final (tem spoiler).":"";
- const cols=["#ff3d9a","#ff8a3d","#ffd35a","#22e3cf","#8a5cff"];
- box.innerHTML=deco+`<div class="conf">${Array.from({length:36},(_,k)=>`<i style="left:${Math.random()*100}%;background:${cols[k%5]};animation-delay:${(Math.random()*.6).toFixed(2)}s"></i>`).join("")}</div>
- <div class="ob"><div class="kick">SEU PLANO</div><h2 id="onbT">${nm?nm+", tudo pronto":"Tudo pronto"}</h2><div class="badge">${pf[0]} ${pf[1]}</div>
- <div class="stats"><div><b>${open.length.toLocaleString("pt-BR")}</b><span>itens liberados</span></div><div><b style="color:${miss.length?"#ff8a8a":"var(--tl)"}">${miss.length}</b><span>perdíveis agora</span></div><div><b>${(likes.length?mine.length:open.length).toLocaleString("pt-BR")}</b><span>${likes.length?"do que você curte":"para coletar"}</span></div></div>
- <p class="mut" style="font-size:13px;margin:0 0 6px">${cap>=6?"Depois da história":"Capítulo "+cap} · ${S.spAll?"spoilers liberados":"sem spoilers"} · ficha mostra ${["só o destino","uma pista","tudo"][+(A.spoil||0)]} · rotas de ${S.hT||40} min</p>
- <div style="font:600 13px Inter;letter-spacing:2px;color:var(--tl);margin-top:12px">POR ONDE COMEÇAR</div>
- ${steps.slice(0,4).map((s,k)=>`<button class="step" data-step="${s[0]}"><span class="n">${k+1}</span><span>${s[1]} ${s[2]}<small>${s[3]}</small></span></button>`).join("")}
- ${tip?`<p class="mut" style="font-size:13px">${tip}</p>`:""}
- <div class="nav"><button class="ghost" data-b="back">← Revisar</button><button class="go" data-b="close">Ir para o app</button></div>
- <p class="mut" style="font-size:12px;text-align:center">Dá para refazer quando quiser no ⚙️.</p></div>`;
- setTimeout(()=>{const c=box.querySelector(".conf");if(c)c.remove()},2600);i=Q.length-1;box.scrollTo(0,0);const gb=box.querySelector('[data-b="close"]');if(gb)gb.focus({preventScroll:true});
+ else if(S.spAll==null)S.spAll=0;
+ save();
+ const vis=p=>S.spAll||p.cap<=cap,open=PTS.filter(p=>vis(p)&&!R.isDone(p));
+ const miss=open.filter(p=>p.perdivel&&p.prazo>=cap&&p.cap<=cap);
+ const first=(miss.length?miss:open).filter(p=>p.x!=null).sort((a,b)=>a.cap-b.cap)[0]||open[0];
+ const tLbl=A.time==="0"?"sem limite":(mins===60?"1 h":mins===120?"2 h":mins+" min");
+ box.innerHTML=deco+`<div class="ob"><div class="st"><i class="d"></i><i class="d"></i><i class="d"></i></div>
+ <div class="kick">PASSO 3 DE 3 · SUA ROTA DE HOJE</div><h2 id="onbT">Rota pronta${cap>=6?" para fechar o resto":" para o Capítulo "+cap}</h2>
+ <p class="mut" style="font-size:14px;line-height:1.5">Tempo de hoje: <b style="color:var(--tx)">${tLbl}</b> · ${S.spAll?"spoilers liberados":"sem spoilers do que você ainda não jogou"}.</p>
+ <div class="stats"><div><b>${open.length.toLocaleString("pt-BR")}</b><span>itens liberados</span></div><div><b style="color:${miss.length?"#ff8a8a":"var(--tl)"}">${miss.length}</b><span>perdíveis agora</span></div><div><b>${tLbl}</b><span>de rota hoje</span></div></div>
+ ${first?`<div style="font:600 13px Inter;letter-spacing:2px;color:var(--tl);margin-top:12px">COMECE POR AQUI</div>
+ <button class="step" data-step="p:${first.id}"><span class="n">1</span><span>${(R.CATS[first.cat]||["📍"])[0]} ${hx(first.nome)}${first.perdivel?" · ⚠ perdível":""}<small>${hx(first.bairro||"")} · toque para ver a ficha</small></span></button>`:""}
+ ${miss.length?`<p class="mut" style="font-size:13px">⚠ ${miss.length} ${miss.length===1?"item some":"itens somem"} no fim deste capítulo. A rota coloca ${miss.length===1?"ele":"eles"} na frente.</p>`:""}
+ <div class="cta" style="margin-top:16px"><button class="go" data-b="route">Entrar e montar minha rota</button><button class="ghost" data-b="close">Entrar no app</button><button class="ghost" data-b="skip">Explorar por conta própria</button></div>
+ <div class="nav"><button class="ghost" data-b="back">← Voltar</button><span class="mut" style="font-size:12px">Dá para refazer no ⚙️ quando quiser.</span><span></span></div></div>`;
+ i=Q.length-1;box.scrollTo(0,0);setTimeout(()=>{const g=box.querySelector('[data-b="route"]');if(g)g.focus({preventScroll:true})},40);
 }
 window.R100.onboard=()=>{i=-1;A=Object.assign({},S.onb||{});box.classList.add("on");draw()};
 const bar=document.getElementById("capBar");const b=document.createElement("button");b.className="tool";b.type="button";b.textContent="⚙️";b.title="Personalizar";b.setAttribute("aria-label","Personalizar o app");b.onclick=window.R100.onboard;bar.appendChild(b);
 if(S.onb&&S.onb.name){const g=document.createElement("span");g.style.cssText="font-size:13px;color:var(--mut);width:100%";const h=new Date().getHours();g.textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+", "+S.onb.name+" 👋";bar.prepend(g)}
-if(S.onbGo||S.onbOpen){const v=S.onbGo,p=S.onbOpen;delete S.onbGo;delete S.onbOpen;save();setTimeout(()=>{if(v){const x=document.querySelector(`#side nav button[data-v="${v}"]`);if(x)x.click()}if(p){const pt=R.byId(p);if(pt)R.ficha(pt)}},60)}
-const used=Object.keys(S.c||{}).length||Object.keys(S.t||{}).length;
-if(!S.onbDone&&!S.onb){if(used){S.onbDone=1;save()}else setTimeout(window.R100.onboard,300)}
+if(S.onbGo||S.onbOpen||S.onbRoute){const v=S.onbGo,p=S.onbOpen,rt=S.onbRoute;delete S.onbGo;delete S.onbOpen;delete S.onbRoute;save();setTimeout(()=>{if(v){const x=document.querySelector(`#side nav button[data-v="${v}"]`);if(x)x.click()}if(rt){const t=document.querySelector(`#hT [data-t="${rt}"]`);if(t)t.click();const g=document.getElementById("hGo");if(g)g.click()}if(p){const pt=R.byId(p);if(pt)R.ficha(pt)}},80)}
+const used=["c","t","m","r","ch","tr","done","saved","route","pins","notes"].some(k=>S[k]&&(Array.isArray(S[k])?S[k].length:Object.keys(S[k]).length))||S.cap>1||S.sync||S.me;
+const deep=!!location.hash&&location.hash!=="#home"&&location.hash!=="#inicio"&&location.hash!=="#hoje";
+if(!S.onbDone&&!S.onb){if(used){S.onbDone=1;save()}else if(!deep)setTimeout(window.R100.onboard,300)}
 }
