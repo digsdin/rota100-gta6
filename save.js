@@ -57,11 +57,40 @@ async function analisar(arquivo){const nome=arquivo.name||"arquivo",n=nome.toLow
   plataforma=Object.keys(grupos).some(k=>/7952987a/i.test(k))?"Xbox / PC (perfil Xbox, VIctory ou Whiplash)":"ZIP de perfil";
   if(!Object.keys(grupos).length)throw new ErroSave("formato","Esse ZIP não tem pastas de save do GTA VI (contêineres com manifest). Confira se é o ZIP do perfil do jogo.")}
  else if(tem(buf,"ASAV")){const h=lerAsav(buf,nome);if(h.tipo===1)slots.push(h);else throw new ErroSave("formato","Esse arquivo é de configurações ou do perfil do jogador, não da história. Mande o arquivo do save (SARC…).");plataforma=h.ver===1?"PS5 (arquivo interno)":"Xbox / PC (arquivo interno)"}
- else if(tem(buf,"JSAV"))return{plataforma:"Arquivo já descriptografado (JSAV)",slots:[],jsav:true,parser:PARSER_VER};
+ else if(tem(buf,"JSAV"))return{plataforma:"Arquivo já descriptografado (JSAV)",slots:[],jsav:true,rel:lerJsav(buf),parser:PARSER_VER};
  else throw new ErroSave("formato","Não reconheci esse arquivo como save do GTA VI. Aceito: o ZIP do perfil (Xbox/PC), o arquivo interno do save (SARC…) ou o JSAV já descriptografado.");
  if(!slots.length)throw new ErroSave("formato","Não achei nenhum save da história nesse arquivo (só configurações ou perfil).");
  slots.sort((a,b)=>b.data-a.data);return{plataforma,slots,parser:PARSER_VER}}
-window.R100Save={analisar,ErroSave,lerAsav,PARSER_VER};
+/* ---------- JSAV (Etapa 2): leitor próprio ----------
+   Estrutura observada: 'JSAV' | u32 versão (3) | u32 nº blocos de código | u32 nº blocos de script |
+   índice de 20 bytes por bloco (u32 hash, u32, u32, u32 início, u32 tamanho) | cada bloco é um JSON com chaves hasheadas.
+   Checklist de 100%: no bloco de estatísticas (0x0635cbd9), tabela de números decimais (0x0d49085d), as entradas do
+   grupo 103 são os % de cada linha. A posição de cada linha foi provada por nós comparando dois saves do mesmo jogador
+   (30,7% e 39,6% da história): em cada linha o % vira um número inteiro de itens nos dois saves.
+   Fonte da prova: tools/save-provas.md. Linhas sem prova ficam de fora (nunca chute). */
+const JSAV_VER=3,BLOCO_STATS=0x0635cbd9,TAB_DEC="$0x0d49085d",K_GRUPO="$0x92f37a48",K_VAL="$0x450ce2f0",GRUPO_100=103;
+const LINHAS=[ /* [posição, nome, máximo] — máximo = total da linha no checklist do jogo */
+ [2588,"Geral",0],[1330,"História",0],
+ [1934,"Operações de gangue",39],[2146,"Stick ups",50],[2528,"Smash 'n' grabs",34],[972,"Meditação",15],
+ [1421,"Revistas e livros",30],[2058,"Estilos",70],[1190,"Corridas",30],[2922,"Saltos",300],[988,"Desafios",70],
+ [272,"Veículos (base)",200],[1074,"Armas",50],[410,"Animais",100],[2524,"WAiNK",100],[1615,"Descobertas subaquáticas",33],[1503,"Videogames",4]];
+function lerJsav(b){
+ const ver=u32(b,4),n=u32(b,8)+u32(b,12);
+ if(ver!==JSAV_VER)throw new ErroSave("versao",`Esse JSAV é da versão ${ver} do formato; o Rota 100% lê a versão ${JSAV_VER}. Pode ser uma atualização nova do jogo.`);
+ if(16+n*20>b.length)throw new ErroSave("truncado","O JSAV está cortado (o índice de blocos passa do fim do arquivo).");
+ let st=null;
+ for(let i=0;i<n;i++){const p=16+i*20,h=u32(b,p),o=u32(b,p+12),t=u32(b,p+16);if(o+t>b.length)throw new ErroSave("truncado","O JSAV está cortado: um bloco passa do fim do arquivo.");
+  if(h===BLOCO_STATS){try{const j=JSON.parse(new TextDecoder().decode(b.subarray(o,o+t)));st=Object.values(j)[0]["$0x"+BLOCO_STATS.toString(16).padStart(8,"0")]}catch(e){throw new ErroSave("formato","O bloco de estatísticas do JSAV não é um JSON válido. O arquivo pode estar corrompido.")}}}
+ const fora=()=>new ErroSave("formato","O formato das estatísticas mudou (talvez uma atualização do jogo). Ainda não sei ler o checklist dessa versão; nada foi alterado.");
+ const tab=st&&st[TAB_DEC];if(!tab)throw fora();
+ const G=(tab[K_GRUPO]||{}).$data,V0=tab[K_VAL],V=V0&&(V0.$data||V0);
+ if(!Array.isArray(G)||!Array.isArray(V)||G.length!==V.length)throw fora();
+ if(G.filter(g=>g===GRUPO_100).length!==36||LINHAS.some(([i])=>G[i]!==GRUPO_100||!(V[i]>=0&&V[i]<=100)))throw fora();
+ const linhas=LINHAS.map(([i,nome,max])=>{const pct=V[i];const f=max?Math.round(pct*max/100):null;return{nome,pct,max,feitos:f,faltam:max?max-f:null}});
+ return{geral:linhas[0].pct,historia:linhas[1].pct,linhas:linhas.slice(2),semProva:36-LINHAS.length}}
+const CAPS=(typeof CH!=="undefined"?CH:[]).map(c=>String(c.m||"").split("|").length);
+function capSugerido(idx){let a=0;for(let c=0;c<CAPS.length;c++){a+=CAPS[c];if(idx<=a)return c+1}return CAPS.length||1}
+window.R100Save={analisar,ErroSave,lerAsav,lerJsav,capSugerido,PARSER_VER};
 
 /* ---------- tela ---------- */
 const R=window.R100,main=document.querySelector("main"),nav=document.querySelector("#side nav");if(!R||!main||!nav)return;
@@ -83,7 +112,16 @@ const out=sec.querySelector("#svOut");
 const fmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 async function abrir(f){out.innerHTML=`<p>Lendo <b>${hx(f.name)}</b>…</p>`;
  try{const r=await analisar(f);
-  if(r.jsav){out.innerHTML=`<p>✅ Reconheci um <b>JSAV já descriptografado</b>.</p><p class="mut">A leitura do conteúdo (checklist de 100%, contadores) chega na próxima atualização.</p>`;return}
+  if(r.jsav){const R0=r.rel,f1=x=>x.toLocaleString("pt-BR",{maximumFractionDigits:1});
+   out.innerHTML=`<p>✅ <b>JSAV já descriptografado</b> lido aqui no aparelho.</p>
+   <p class="fanW">👀 <b>Esta tela só lê e mostra.</b> Nada foi marcado no seu progresso. Marcar no progresso vem depois, com prévia, confirmação e desfazer.</p>
+   <div class="jGrid"><div class="jK"><b>${R0.geral.toLocaleString("pt-BR",{maximumFractionDigits:2})}%</b><span>do 100% no jogo</span></div><div class="jK"><b>${f1(R0.historia)}%</b><span>da história</span></div></div>
+   <h3>Checklist de 100% (contador do save)</h3>
+   ${R0.linhas.map(l=>`<div class="jRow"><span>${hx(l.nome)}</span><div class="jBar"><i style="width:${Math.min(100,l.pct)}%"></i></div><b>${l.feitos}/${l.max}</b></div>${l.faltam?`<small class="svFal">faltam ${l.faltam.toLocaleString("pt-BR")}</small>`:`<small class="svFal">✅ completo</small>`}`).join("")}
+   <p class="mut">${R0.semProva} linhas do checklist ainda não têm leitura provada (por exemplo, tarefas opcionais e roubos a cofres) e ficam de fora até termos prova, sem chute. Os números acima são contadores do save: dizem quantos, não quais pinos.</p>
+   <label class="proLb" for="svCap">Em que capítulo você está?</label><select id="svCap" class="dbq">${CAPS.map((_,k)=>`<option value="${k+1}" ${(+S.cap||1)===k+1?"selected":""}>Capítulo ${k+1}</option>`).join("")}</select>
+   <p class="mut">Começa no capítulo que você já marcou no app. O save não diz o capítulo de forma direta; quem confirma é você, e nada é usado antes da etapa de marcar no progresso.</p>`;
+   return}
   out.innerHTML=`<p>✅ <b>${hx(r.plataforma)}</b> · ${r.slots.length} save${r.slots.length>1?"s":""} da história.${r.slots.length>1?" Escolha qual analisar:":""}</p>
   <div class="svSlots" role="radiogroup" aria-label="Saves encontrados">${r.slots.map((s,i)=>s.v1?`<div class="svSlot"><b>${hx(s.origem)}</b><small>Formato PS5 (ASAV v1): reconhecido, mas a prévia ainda não está disponível.</small></div>`:
    `<label class="svSlot"><input type="radio" name="svS" value="${i}" ${i===0?"checked":""}><span><b>${hx(s.titulo||s.slot)}</b><small>${s.auto&&!/autom/i.test(s.titulo)?"Salvamento automático · ":""}${hx(s.slot)} · ${fmt(s.data)}</small><small>História: <b>${s.historia.toLocaleString("pt-BR")}%</b> · índice de missão: ${s.missao}</small></span></label>`).join("")}</div>

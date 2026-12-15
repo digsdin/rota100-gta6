@@ -2,7 +2,7 @@
 
 App de fã (não oficial) de GTA VI em português: guia de rota sem spoiler, PWA estático.
 Site: https://digsdin.github.io/rota100-gta6/ (publica a partir de `main`). Dono: Diego.
-Estado: v0.45.0, service worker `r100-v95` (confira o topo de NEWS em p4.js).
+Estado: v0.48.0, service worker `r100-v98` (confira o topo de NEWS em p4.js).
 
 ## Regras permanentes (do Diego)
 - Preservar o progresso dos usuários em qualquer mudança (localStorage `gta6r2`, objeto global `S`, salvo com `save()`).
@@ -43,5 +43,7 @@ Chave publicável no código é pública. RPCs anônimas: `get_progress`/`put_pr
 
 ## Analisar meu save (somente leitura, 100% local)
 - `save.js`: leitor próprio (clean-room). Etapa 1 pronta: detecção por conteúdo (ZIP de perfil, ASAV, JSAV), prévia pelo cabeçalho ASAV v2 (título, slot, data, % da história em 0x158, índice de missão em 0x155), erros específicos.
+- Etapa 2 pronta: leitor JSAV próprio; % geral, % da história e 15 linhas do checklist provadas em `tools/save-provas.md` (posições no grupo 103 da tabela 0x0d49085d do bloco 0x0635cbd9). Linha sem prova não entra.
+- Teste com JSAV real (fora do repo): `SAVE_JSAV=/caminho/SARC0015.jsav python tests/test_save.py`.
 - Proibido copiar/traduzir código ou tabelas de Save Garage, ViceHex, GTA-VI-Save-Lab, GarlicTransfer, Astra XO (GPL-3.0) ou do codec do alfizari (sem licença).
 - Testes: `tests/test_save.py` com saves sintéticos de `tests/fixtures/gerar_saves.py`. Save real só fora do repo: `SAVE_REAL=/caminho/0009000000000001.zip python tests/test_save.py`.

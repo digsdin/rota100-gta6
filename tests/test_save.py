@@ -25,6 +25,13 @@ with sync_playwright() as p:
     t=abre(F/"sintetico_desconhecido.bin");ok("Não reconheci" in t,"formato desconhecido: erro específico")
     t=abre(F/"sdimg_teste");ok("PS5" in t and "sdimg" in t,"sdimg do PS5: recusa explicada")
     t=abre(F/"chives.dat");ok("perfil" in t,"chives.dat: recusa explicada")
+    t=abre(F/"sintetico.jsav");ok("12,5%" in t and "20%" in t and "7/39" in t and "10/50" in t and "50/200" in t and "4/4" in t and "só lê e mostra" in t,"JSAV sintético: relatório com geral, história e linhas")
+    t=abre(F/"sintetico_jsav_v9.jsav");ok("versão 9" in t,"JSAV de versão desconhecida: erro específico")
+    t=abre(F/"sintetico_jsav_formato_novo.jsav");ok("formato das estatísticas mudou" in t,"JSAV com formato diferente: para e explica, sem chute")
+    JS=os.environ.get("SAVE_JSAV","")
+    if JS and os.path.exists(JS):
+        t=abre(pathlib.Path(JS))
+        for v in ["26,37%","39,6%","5/39","6/50","1/34","3/15","10/30","4/70","1/30","3/300","6/70","119/200","23/50","13/100","1/100","2/33","2/4"]:ok(v in t,f"JSAV real do Diego: {v} bate com o estudo")
     if REAL and os.path.exists(REAL):
         t=abre(pathlib.Path(REAL));ok("39,6%" in t and "índice de missão: 35" in t,"save real do Diego: história 39,6% e missão 35")
         ok("30,7%" in t and "índice de missão: 26" in t,"save real do Diego: save mais antigo 30,7% e missão 26")

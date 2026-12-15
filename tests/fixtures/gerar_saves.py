@@ -27,3 +27,19 @@ with zipfile.ZipFile(z,"w",zipfile.ZIP_DEFLATED) as Z:
 (D/"sdimg_teste").write_bytes(b"\0"*64)
 (D/"chives.dat").write_bytes(b"\0"*64)
 print("ok")
+
+# JSAV sintético: mesma estrutura observada, valores inventados (nenhum dado de jogador)
+import json as _j
+def jsav(valores):
+    n=2966;G=[0]*n;V=[0.0]*n
+    grupo=[2588,1330,1934,2146,2528,972,1421,2058,1190,2922,988,272,1074,410,2524,1615,1503]+[200,745,865,933,1071,1087,1303,1339,1397,1434,1562,1610,1675,2136,2194,2207,2715,2778,2851]
+    for i in grupo:G[i]=103
+    for i,v in valores.items():V[i]=v
+    st={"$0x7a47cb05":{"$0x0635cbd9":{"$0x0d49085d":{"$0x92f37a48":{"$content":"int_array","$data":G},"$0x450ce2f0":{"$content":"float_array","$data":V}}}}}
+    blocos=[(0x11111111,_j.dumps({"$0x7a47cb05":{"$0x11111111":{}}}).encode()),(0x0635cbd9,_j.dumps(st).encode())]
+    cab=b"JSAV"+struct.pack("<3I",3,1,1);off=16+20*len(blocos);idx=b"";dados=b""
+    for h,d in blocos:idx+=struct.pack("<5I",h,1,0,off+len(dados),len(d));dados+=d+b"\0\0\0"
+    return cab+idx+dados
+(D/"sintetico.jsav").write_bytes(jsav({2588:12.5,1330:20.0,1934:100*7/39,2146:20.0,272:25.0,1503:100.0}))
+(D/"sintetico_jsav_v9.jsav").write_bytes(b"JSAV"+struct.pack("<3I",9,0,0))
+j=bytearray(jsav({}));(D/"sintetico_jsav_formato_novo.jsav").write_bytes(bytes(j).replace(b"103",b"104"))
