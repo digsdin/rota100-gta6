@@ -68,13 +68,16 @@ const R=window.R100,main=document.querySelector("main"),nav=document.querySelect
 const hx=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sec=document.createElement("section");sec.className="view";sec.id="save";sec.setAttribute("aria-label","Analisar meu save");main.appendChild(sec);
 sec.innerHTML=`<div class="card"><h2>🔎 Analisar meu save</h2>
-<p class="fanW">🔒 <b>Somente leitura e só no seu aparelho.</b> O arquivo não sai do celular ou do PC, não é guardado e o app nunca altera o seu save.</p>
+<p class="fanW">🔒 <b>Grátis, somente leitura e só no seu aparelho.</b> O arquivo não sai do celular ou do PC, não é guardado e o app nunca altera o seu save.</p>
 <label class="envF go svPick"><input type="file" id="svIn" class="sr"><span>📂 Escolher arquivo do save</span></label>
+<p class="mut">A prévia mostra slot, título, data, % da história e índice de missão de cada save. Nesta etapa ainda não importa nem marca nada no seu progresso.</p>
 <p class="mut">Aceita: ZIP do perfil (Xbox/PC, VIctory, Whiplash), arquivo interno do save (SARC…/ASAV) ou JSAV já descriptografado. Também dá para arrastar o arquivo para cá.</p>
 <div id="svOut" role="status" aria-live="polite"></div></div>
 <div class="card"><details><summary><b>Como pegar o arquivo do save</b></summary>
 <ul class="svGuia"><li><b>Xbox / PC (Game Pass, VIctory, Whiplash):</b> o save fica no PC, numa pasta do perfil com o nome terminando em <code>7952987a</code>. Compacte a pasta do perfil em ZIP e escolha aqui.</li>
 <li><b>PS5:</b> o arquivo que o console copia para o pendrive (<code>sdimg_…</code>) é protegido por uma chave que não sai do console. Nenhum navegador abre esse arquivo. É preciso exportar o arquivo interno (<code>SARC…</code>) com uma ferramenta de PC antes. O Rota 100% não envia seu save nem sua conta para ninguém.</li>
+<li><b>Arquivo <code>chives.dat</code>:</b> é o arquivo de perfil do jogador, não o save da história — sozinho ele não abre aqui. Mande o ZIP do perfil ou o arquivo interno do save (<code>SARC…</code>).</li>
+<li><b>JSAV já descriptografado:</b> se você já tem o arquivo interno exportado e descriptografado por uma ferramenta de PC (ele começa com <code>JSAV</code>), pode escolher ele direto aqui. No VIctory/Whiplash, o caminho é o mesmo do Xbox/PC: compacte a pasta do perfil (terminando em <code>7952987a</code>) em ZIP.</li>
 <li><b>Nunca</b> mande o seu save para sites que pedem a sua conta. O Rota 100% lê tudo aqui mesmo.</li></ul></details></div>`;
 const out=sec.querySelector("#svOut");
 const fmt=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
