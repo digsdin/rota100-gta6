@@ -13,7 +13,7 @@ const go=(v,after)=>{const b=document.querySelector(`#side nav button[data-v="${
 function render(){
  const R=window.R100,P=window.PONTOS||[];if(!R)return;
  const nome=(S.onb&&S.onb.name||"").trim(),cap=+S.cap||1;
- const pct=(document.getElementById("pct")||{}).textContent||"0%",pn=parseFloat(pct)||0;
+ const pct=(document.getElementById("pct")||{}).textContent||"0%",pn=parseFloat(pct.replace(",","."))||0;
  let mt=0,md=0;const chs=(typeof CH!=="undefined"?CH:[]).map((c,i)=>{const ms=c.m.split("|"),d=ms.filter((_,j)=>S.m[i+"-"+j]).length;mt+=ms.length;md+=d;return{n:c.n,t:ms.length,d}});
  const PP=P.filter(p=>p.camada!==2),done=PP.filter(R.isDone).length,cam=P.filter(p=>p.camada===1),camD=cam.filter(R.isDone).length,opc=P.filter(p=>p.camada===2);
  const miss=+(((document.getElementById("missBtn")||{}).textContent||"").match(/\d+/)||[0])[0];

@@ -59,7 +59,7 @@ function totals(){
  all.forEach(r=>{const f=Math.min(1,val(r)/r[2]);p+=f*r[4];if(f>=1)ok++});
  {const ex=window.R100Extra&&window.R100Extra();if(ex&&ex[1])p=p*(100-ex[2])/100+ex[2]*ex[0]/ex[1]} /* camadas do mapa entram no % com peso próprio */
  p=Math.floor(p*1000)/1000; /* até 3 casas: 1 item de camada (0,007%) já aparece */
- document.getElementById("pct").textContent=p+"%";document.getElementById("ring").style.setProperty("--p",p);
+ document.getElementById("pct").textContent=String(p).replace(".",",")+"%";document.getElementById("pct").dataset.v=p;document.getElementById("ring").style.setProperty("--p",p);
  document.getElementById("sMis").textContent=allM.filter(k=>S.m[k]).length+"/"+allM.length;
  document.getElementById("sReq").textContent=ok+"/35";
  const nx=CH.findIndex((c,i)=>c.m.split("|").some((_,j)=>!S.m[i+"-"+j]));
