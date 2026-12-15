@@ -39,6 +39,8 @@ A chave `sb_publishable_…` no código é pública por desenho e não dá acess
 | 4 | Login por link de ponta a ponta | Link real pedido para o e-mail do dono, aberto, sessão emitida, `comprador_status` com o token, logout | Sessão válida; `sem_compra` (o pedido de teste foi reembolsado — correto) | passo reproduzível, 15/12/2026 17:55 |
 | 11 | Cortesia: aparelho antigo segue com acesso depois da virada; aparelho novo não entra | SQL com papel `anon` e `cortesia_ate` no passado | OK | `supabase/tests/vendas_cortesia.sql` (TESTES_OK 9) |
 | — | Preço cobrado = preço anunciado | Oferta Cakto j5syaw5 alterada para R$ 20 via API em 15/12/2026 18:03 e relida | `price: 20`, BRL, ativa, vitalícia | resposta da API (request mcp_e19fc5b0) |
+| 4 | Link do e-mail volta para o app | `verify` com token inválido, com e sem `redirect_to`, em 15/12/2026 18:13 | Os dois redirecionam para `https://digsdin.github.io/rota100-gta6/#error=…` (Site URL ajustada pelo Diego); `compra.js` mostra "link venceu" | passo reproduzível |
+| B | Dono com o e-mail real cadastrado (HMAC) | SQL com o usuário de login real do Diego: 5 aparelhos | Todos `ok`, 0 aparelhos contados | 15/12/2026 18:12 |
 | B | Dono: acesso sem compra, fora do limite de aparelhos (papel no servidor, e-mail só em HMAC) | SQL: 6 aparelhos ok, nenhum contado | OK (falta cadastrar o e-mail real) | `supabase/tests/vendas_dono.sql` (TESTES_OK 8) |
 | 6 | Erro não revela se um e-mail comprou | Código vai para qualquer e-mail; "sem compra" só aparece depois de provar o e-mail | Por desenho (revisado no código) | `compra.js` |
 | — | Save escondido | Playwright: sem menu, sem tela, `#save` não abre, nenhum texto; progresso do save intacto | OK | `tests/test_save_oculto.py` |
@@ -47,8 +49,7 @@ A chave `sb_publishable_…` no código é pública por desenho e não dá acess
 | Camada | Motivo |
 |---|---|
 | Compra real → acesso → reembolso → acesso revogado, de ponta a ponta | Precisa de uma compra de teste nova com o webhook no ar (etapa 5) |
-| Link do e-mail voltar para o app | O Supabase manda o link para `http://localhost:3000` (padrão). Falta o Diego pôr `https://digsdin.github.io/rota100-gta6/` em Authentication → URL Configuration (Site URL e Redirect URLs) |
-| Volume de e-mails de acesso | O envio padrão do Supabase tem limite baixo por hora; para venda real, SMTP próprio |
+| Volume de e-mails de acesso | **Bateu no limite**: em 15/12/2026 18:10 o Supabase respondeu 429 ao 3º link em ~30 min. Sem SMTP próprio, compradores vão ficar sem link nos horários de pico |
 | Rate limit da verificação de compra | Só existe o limite padrão do Supabase Auth para envio/verificação de código; não medido |
 | Expiração/renovação de sessão | Usa o padrão do Supabase (token de 1 h + renovação); não testado de ponta a ponta |
 | Desistência de pedido de reembolso | A doc da Cakto não diz se reenvia `purchase_approved`; a lógica aceita, mas não dá para provar |
