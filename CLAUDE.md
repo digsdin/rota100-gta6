@@ -1,0 +1,42 @@
+# Rota 100% — contexto para o Claude Code
+
+App de fã (não oficial) de GTA VI em português: guia de rota sem spoiler, PWA estático.
+Site: https://digsdin.github.io/rota100-gta6/ (publica a partir de `main`). Dono: Diego.
+Estado: v0.37.0, service worker `r100-v87`.
+
+## Regras permanentes (do Diego)
+- Preservar o progresso dos usuários em qualquer mudança (localStorage `gta6r2`, objeto global `S`, salvo com `save()`).
+- Português; mobile-first (testar 360 e 390 px); alvos de toque de 44 px; antissopoiler por capítulo em tudo que for novo.
+- Nada de copiar arte, fonte, texto ou base de pontos de MapGenie, IGN, GTABase ou Leonida Pocket. Dados abertos/comunitários com crédito (CC BY).
+- Núcleo grátis para sempre; Pro é camada opcional. Decisão de produto (preço, grátis × Pro, nome de aba, o que entra no %) é do Diego: perguntar antes.
+- Uma etapa por vez, um commit por etapa, CI verde antes de seguir; listar o que ficou de fora e riscos.
+- Código de sincronia é chave de acesso: nunca mostrar em live/print.
+
+## Como publicar
+1. Mudou um arquivo referenciado no `index.html`? Suba o `?v=` dele no `index.html` E no `sw.js` (lista SHELL), e suba `V="r100-vNN"` no `sw.js` (é o que faz o aviso de versão nova aparecer).
+2. Entrada nova no topo de `NEWS` em `p4.js` (`["data","v0.N.0 · Título",[itens]]`); a versão do app é `0.<NEWS.length>.0`.
+3. Rodar os testes (todos rodam no CI em `.github/workflows/check.yml`):
+   `python tests/check.py && python tests/test_backup.py && python tests/test_links.py && python tests/test_paginas.py && python tests/test_a11y.py && python tests/test_regressao.py`
+   (Playwright/Chromium; `test_regressao` leva ~2 min.)
+4. Commit em `main` com co-autoria do Claude e push; conferir o CI.
+
+## Mapa do código
+- `index.html` (casca), `app.css`, `app.js` (script principal antigo: `CH` capítulos/missões, `IS` passos, `REQ` pesos do 100%, `totals()`).
+- `dados/db-*.js`: painéis do Banco de dados (o app monta `window.PONTOS` lendo esses painéis em `p1.js`).
+- `p1.js` (PONTOS, `window.R100`: ficha, isDone/setDone, CATS, B bairros), `p2.js` (busca global), `p3.js`, `p4.js` (troféus, cheats, NEWS, registro do SW).
+- Mapa: `mapa2.js` (mapa principal, agrupamento, filtros), `mapzoom.js` (zoom/blocos, `window.mzAttach`), `mapa/` (imagem e blocos do mapa YANIS/GTADB, CC BY 4.0).
+- Posições: `dados/posicoes.js` gerado por `tools/posicoes.py` a partir de `tools/casamento.json` (Open GTA 6 Map, CC BY 4.0) + `tools/revisao.json`. Selos: exata / aproximada / região.
+- Camadas: `dados/camadas.js` e `dados/camadas-extra.js` (opcionais, sob demanda) gerados por `tools/camadas.py`; lógica em `mapa-camadas.js`. Fotos em `fotos/ogm/`.
+- Revisão de casamento: `tools/revisao.html` (interno) → exporta `revisao.json` → `python tools/posicoes.py`.
+- Sincronização com a fonte: `python tools/sync_ogm.py` → `tools/diff-ogm.md` (só aplica com `--aplicar`).
+- Páginas de item: `i/<id>.html` + `sitemap.xml` por `tools/gerar_paginas.py tools/pontos.json` (o teste falha se faltar página).
+- Telas extras: `conteudo.js` (guia por missão, Garagem, troféus automáticos, print da comunidade, busca de missões), `jornada.js` (Sua jornada + Termos), `pro.js` (página Pro, lista de espera, métricas), `config.js`, `sync.js` (mescla em 3 vias), `passo.js`, `cards.js`, `onda6.js` (Hoje), `onda2.js` (menu), `ui.js` (navegação/hash), `a11y.js`.
+
+## Backend (Supabase, projeto `mdtpkqlhkcneoojkjdac`, sa-east-1)
+Chave publicável no código é pública. RPCs anônimas: `get_progress`/`put_progress` (sincronia), `send_feedback`, `entrar_lista` (lista de espera, só inserção), `registrar_uso` (métrica diária com id aleatório de 30 dias). Tabelas `fotos_comunidade` + `moderacao` (prints: envio em `envios/pendentes/`, aprovar copiando para o bucket `fotos` e marcando `aprovada`).
+
+## Pendências conhecidas
+- Revisão manual dos 393 prováveis e 155 ambíguos (ferramenta pronta).
+- Códigos de botão dos cheats sem fonte confiável; preço/local na Garagem sem fonte aberta.
+- Fotos do Open GTA 6 Map: são prints do jogo (© Rockstar), não CC BY — decisão do Diego foi usar com crédito; vale pedir autorização ao autor.
+- Próximo pedido anunciado: importação de save, somente leitura e 100% local.
