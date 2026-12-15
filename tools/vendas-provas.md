@@ -1,6 +1,6 @@
 # Vendas (Cakto) — tabela de provas
 
-Atualizada em 15/12/2026 (v0.51.0). "Provado" = há teste automatizado ou passo reproduzível com resultado registrado.
+Atualizada em 15/12/2026 (v0.52.0). "Provado" = há teste automatizado ou passo reproduzível com resultado registrado.
 
 ## Onde vive cada peça
 | Peça | Onde | Versionado em |
@@ -9,7 +9,9 @@ Atualizada em 15/12/2026 (v0.51.0). "Provado" = há teste automatizado ou passo 
 | Edge Function `cakto-webhook` (verify_jwt off) | Supabase | `supabase/functions/cakto-webhook/index.ts` |
 | Validação de assinatura, janela de tempo, liberação/revogação | Banco (`vendas_processar_webhook`) | `supabase/migrations/20261215_vendas_webhook_cakto.sql` |
 | Status do comprador e limite de aparelhos | Banco (`comprador_status`, `comprador_liberar_aparelhos`) | `supabase/migrations/20261215b_vendas_comprador_aparelhos.sql` |
-| Login do comprador (código por e-mail) | Supabase Auth + `compra.js` | `compra.js` (ainda escondido: só abre por `#comprador`) |
+| Login do comprador (link no e-mail, modelo padrão do Supabase) | Supabase Auth + `compra.js` | `compra.js` (ainda escondido: só abre por `#comprador`) |
+| Cortesia de quem já usava (por aparelho) | Banco (`cortesia_registrar`, `cortesia_status`) | `supabase/migrations/20261215c_vendas_cortesia.sql` |
+| Preço e link de compra | `loja.js` (R$ 20 provisório) + oferta Cakto `j5syaw5` | `loja.js` |
 
 ## Segredos (nenhum no repo nem no cliente)
 | Segredo | Onde | Quem acessa |
@@ -34,6 +36,9 @@ A chave `sb_publishable_…` no código é pública por desenho e não dá acess
 | 3 | Reembolso e chargeback (inclusive MED) revogam | SQL | Revogado; aprovação atrasada não reativa | `vendas_webhook.sql` |
 | 3 | Revogação chega ao comprador | SQL: mesmo aparelho, após reembolso | `sem_compra` | `vendas_comprador.sql` |
 | 4 | Limite de aparelhos (3 em 30 dias) sem punir celular + PC | SQL: 3 entram, 4º `limite`, aparelho conhecido segue ok, "Usar neste aparelho" libera | OK | `vendas_comprador.sql` |
+| 4 | Login por link de ponta a ponta | Link real pedido para o e-mail do dono, aberto, sessão emitida, `comprador_status` com o token, logout | Sessão válida; `sem_compra` (o pedido de teste foi reembolsado — correto) | passo reproduzível, 15/12/2026 17:55 |
+| 11 | Cortesia: aparelho antigo segue com acesso depois da virada; aparelho novo não entra | SQL com papel `anon` e `cortesia_ate` no passado | OK | `supabase/tests/vendas_cortesia.sql` (TESTES_OK 9) |
+| B | Dono: acesso sem compra, fora do limite de aparelhos (papel no servidor, e-mail só em HMAC) | SQL: 6 aparelhos ok, nenhum contado | OK (falta cadastrar o e-mail real) | `supabase/tests/vendas_dono.sql` (TESTES_OK 8) |
 | 6 | Erro não revela se um e-mail comprou | Código vai para qualquer e-mail; "sem compra" só aparece depois de provar o e-mail | Por desenho (revisado no código) | `compra.js` |
 | — | Save escondido | Playwright: sem menu, sem tela, `#save` não abre, nenhum texto; progresso do save intacto | OK | `tests/test_save_oculto.py` |
 
@@ -41,7 +46,9 @@ A chave `sb_publishable_…` no código é pública por desenho e não dá acess
 | Camada | Motivo |
 |---|---|
 | Compra real → acesso → reembolso → acesso revogado, de ponta a ponta | Precisa de uma compra de teste nova com o webhook no ar (etapa 5) |
-| Login por código no e-mail de ponta a ponta | O e-mail do Supabase ainda é o padrão em inglês **só com link, sem código**. Falta trocar o modelo no painel (Auth → Email Templates) e configurar SMTP próprio (o envio padrão do Supabase tem limite baixo por hora) |
+| Link do e-mail voltar para o app | O Supabase manda o link para `http://localhost:3000` (padrão). Falta o Diego pôr `https://digsdin.github.io/rota100-gta6/` em Authentication → URL Configuration (Site URL e Redirect URLs) |
+| Volume de e-mails de acesso | O envio padrão do Supabase tem limite baixo por hora; para venda real, SMTP próprio |
+| Preço cobrado = preço anunciado | A oferta na Cakto ainda está em R$ 12; `loja.js` diz R$ 20 |
 | Rate limit da verificação de compra | Só existe o limite padrão do Supabase Auth para envio/verificação de código; não medido |
 | Expiração/renovação de sessão | Usa o padrão do Supabase (token de 1 h + renovação); não testado de ponta a ponta |
 | Desistência de pedido de reembolso | A doc da Cakto não diz se reenvia `purchase_approved`; a lógica aceita, mas não dá para provar |

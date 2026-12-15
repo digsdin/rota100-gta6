@@ -2,13 +2,13 @@
 
 App de fã (não oficial) de GTA VI em português: guia de rota sem spoiler, PWA estático.
 Site: https://digsdin.github.io/rota100-gta6/ (publica a partir de `main`). Dono: Diego.
-Estado: v0.51.0, service worker `r100-v101` (confira o topo de NEWS em p4.js).
+Estado: v0.52.0, service worker `r100-v102` (confira o topo de NEWS em p4.js).
 
 ## Regras permanentes (do Diego)
 - Preservar o progresso dos usuários em qualquer mudança (localStorage `gta6r2`, objeto global `S`, salvo com `save()`).
 - Português; mobile-first (testar 360 e 390 px); alvos de toque de 44 px; antissopoiler por capítulo em tudo que for novo.
 - Nada de copiar arte, fonte, texto ou base de pontos de MapGenie, IGN, GTABase ou Leonida Pocket. Dados abertos/comunitários com crédito (CC BY).
-- Decisão de 15/12/2026 (do Diego): o app vai fechar — acesso completo só por compra única na Cakto (R$ 20, configurável num lugar só), sem modo grátis. Reembolso: 7 dias (CDC). Páginas `i/` ficam no Google só com título + chamada para comprar. Usuários atuais: transição a decidir depois (não ativar regra sem o Diego). Promessas de "grátis para sempre" não valem mais. Decisão de produto é do Diego: perguntar antes.
+- Decisão de 15/12/2026 (do Diego): o app vai fechar — acesso completo só por compra única na Cakto (R$ 20, configurável num lugar só), sem modo grátis. Reembolso: 7 dias (CDC). Páginas `i/` ficam no Google só com título + chamada para comprar. Usuários atuais: mantêm acesso (cortesia por aparelho, `vendas_cortesia`; ao fechar, gravar `cortesia_ate`). Preço R$ 20 provisório em `loja.js` (e na oferta Cakto j5syaw5). Login por link no e-mail (modelo padrão do Supabase, decisão do Diego). Promessas de "grátis para sempre" não valem mais. Decisão de produto é do Diego: perguntar antes.
 - Uma etapa por vez, um commit por etapa, CI verde antes de seguir; listar o que ficou de fora e riscos.
 - Código de sincronia é chave de acesso: nunca mostrar em live/print.
 
