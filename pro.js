@@ -10,7 +10,7 @@ const rpc=(fn,b)=>fetch(SB+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":
 /* ===== página Pro ===== */
 const sec=document.createElement("section");sec.className="view";sec.id="pro";sec.setAttribute("aria-label","Rota 100% Pro");main.appendChild(sec);
 sec.innerHTML=`<div class="card proTop"><h2>✨ Rota 100% Pro</h2><p class="sub">Uma camada opcional para quem quer mais. <b>O guia continua grátis para sempre</b>: rota na ordem da história, mapa (também offline), avisos de perdível, checklist, guias por missão e Sua jornada.</p></div>
-<div class="card"><h3>O que vem no Pro</h3><ul class="proL">
+<div class="card"><h3>O que vem no Pro <span class="mut" style="font-size:13px">(em breve)</span></h3><ul class="proL">
 <li><b>🔄 Sincronia avançada</b><span>Histórico do progresso e mais de um perfil (um save do Jason, outro da Lucia, ou o da família).</span></li>
 <li><b>🗺️ Planejador de rota avançado</b><span>Rota para o tempo que você tiver, já tirando o que pegou e priorizando os perdíveis. A rota de hoje de 30 min, 1 h e 2 h continua grátis.</span></li>
 <li><b>📊 Estatísticas completas</b><span>Tempo por capítulo, gráficos da jornada e comparações. A tela Sua jornada continua grátis.</span></li>

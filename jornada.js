@@ -22,6 +22,15 @@ function numeros(){const CHS=(typeof CH!=="undefined"?CH:[]).map(c=>String(c.m||
  const perd=P().filter(p=>p.perdivel);const salvos=perd.filter(R.isDone).length;
  return{caps,cat,vis,perd:[salvos,perd.length],seq:sequencia(),trof:[Object.values(S.tr||{}).filter(Boolean).length,(R.trList||[]).length],pct:(document.getElementById("pct")||{}).textContent||"0%"}}
 
+
+const css=document.createElement("style");css.textContent=`
+#jornada .proPrev{position:relative;overflow:hidden}
+#jornada .proPrev .soon{display:inline-block;border:1px solid #ff2e8866;color:#fda4af;border-radius:999px;padding:3px 10px;font:700 12px Inter;margin-left:8px;vertical-align:middle}
+#jornada .proPrev .blur{filter:blur(5px);user-select:none;pointer-events:none}
+#jornada .proPrev .veil{position:absolute;inset:auto 0 0 0;padding:44px 16px 16px;background:linear-gradient(180deg,transparent,#14102add 55%);text-align:left}
+#jornada .proPrev .veil p{margin:0 0 10px;font-size:14px;line-height:1.45}
+#jornada .proPrev .veil button{min-height:48px}
+@media (prefers-reduced-motion:reduce){#jornada .proPrev .blur{filter:blur(5px)}}`;document.head.appendChild(css);
 const sec=document.createElement("section");sec.className="view";sec.id="jornada";sec.setAttribute("aria-label","Sua jornada");main.appendChild(sec);
 function draw(){const N=numeros();const capV=S.spAll?N.caps:N.caps.filter(c=>c[0]<=(S.cap||1));
  const cats=Object.entries(N.cat).sort((a,b)=>b[1][1]-a[1][1]);
@@ -30,8 +39,15 @@ function draw(){const N=numeros();const capV=S.spAll?N.caps:N.caps.filter(c=>c[0
  <button type="button" class="go" id="jCard">🖼️ Gerar cartão para compartilhar</button><p class="mut" id="jMsg" role="status"></p></div>
  <div class="card"><h3>Capítulos</h3>${capV.map(([c,f,t])=>`<div class="jRow"><span>Cap. ${c}</span><div class="jBar"><i style="width:${t?f/t*100:0}%"></i></div><b>${fmtN(f)}/${fmtN(t)}</b></div>`).join("")}${S.spAll?"":`<p class="mut">Capítulos à frente ficam escondidos com spoilers desligados.</p>`}</div>
  <div class="card"><h3>Itens por categoria</h3>${cats.map(([k,[f,t]])=>`<div class="jRow"><span>${(R.CATS[k]||["📍",k])[0]} ${hx((R.CATS[k]||["",k])[1])}</span><div class="jBar"><i style="width:${t?f/t*100:0}%"></i></div><b>${fmtN(f)}/${fmtN(t)}</b></div>`).join("")}</div>
+ <div class="card proPrev"><h3>📊 Estatísticas completas<span class="soon">em breve · Pro</span></h3>
+ <p class="sub">Prévia com os seus dados de verdade, borrada de propósito: é assim que o Pro vai mostrar sua jornada em detalhe.</p>
+ <div class="blur" aria-hidden="true">${capV.map(([c,f,t])=>{const itens=N.vis.filter(p=>(+p.cap||1)===c),feitos=itens.filter(p=>R.isDone(p)).length;return `<div class="jRow"><span>Cap. ${c}</span><div class="jBar"><i style="width:${itens.length?feitos/itens.length*100:0}%"></i></div><b>${fmtN(feitos)}/${fmtN(itens.length)} itens</b></div>`}).join("")}
+ <div class="jRow"><span>Sequência</span><div class="jBar"><i style="width:${Math.min(100,N.seq[0]/7*100)}%"></i></div><b>${N.seq[0]} de 7 dias</b></div>
+ <div class="jRow"><span>Perdíveis salvos</span><div class="jBar"><i style="width:${N.perd[1]?N.perd[0]/N.perd[1]*100:0}%"></i></div><b>${N.perd[0]}/${N.perd[1]}</b></div></div>
+ <div class="veil"><p><b>Tempo por capítulo, gráficos da jornada e comparações</b> virão no Rota 100% Pro. Preço em estudo — e nada do que é grátis hoje, incluindo esta tela, vai virar pago.</p>
+ <button type="button" class="go" id="jProPrev">✨ Conhecer o Pro e entrar na lista</button></div></div>
  <p class="mut">A sequência conta os dias em que você marcou alguma coisa no app. Começou a contar nesta versão.</p>`;
- sec.querySelector("#jCard").onclick=cartao}
+ sec.querySelector("#jCard").onclick=cartao;const jp=sec.querySelector("#jProPrev");if(jp)jp.onclick=()=>{if(R.abrePro)R.abrePro();else{const b=document.querySelector('#side nav button[data-v="pro"]');if(b)b.click()}}}
 new MutationObserver(()=>{if(sec.classList.contains("on"))draw()}).observe(sec,{attributes:true,attributeFilter:["class"]});
 const nb=document.createElement("button");nb.dataset.v="jornada";nb.textContent="📊 Sua jornada";nav.appendChild(nb);
 
