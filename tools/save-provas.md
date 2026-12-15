@@ -26,3 +26,9 @@ Uma posição vira linha nomeada só quando: (1) o % × total da linha dá núme
 
 Não provadas (ficam fora do relatório): tarefas opcionais (o estudo diz 43/100, mas nenhuma entrada vale 43%; a mais próxima é 42,57%), roubos a cofres (0/8: há várias entradas em zero, não dá para separar) e as outras linhas sem valor conhecido.
 Os saves reais NÃO estão no repositório; os testes usam `tests/fixtures/gerar_saves.py` (sintético).
+
+## Conferência na leitura
+A cada leitura o app refaz a prova: cada linha nomeada precisa dar número inteiro (tolerância 0,02). Se não der, nada do relatório aparece.
+
+## Etapa 3 (ASAV criptografado) — bloqueada
+O conteúdo do ASAV é AES-256-CTR com chave white-box. Os bytes do arquivo não revelam a chave; ela só existe no codec do alfizari (sem licença) e nas ferramentas GPL que o usam. Sem permissão por escrito do autor, o Rota 100% não descriptografa ASAV: o jogador gera o JSAV na própria máquina (guia na tela). Os JSAV usados nas provas foram gerados fora do repositório.

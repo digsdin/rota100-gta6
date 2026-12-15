@@ -48,10 +48,10 @@ function drawChaps(){
  ${ms.map((n,j)=>{const k=i+"-"+j,dn=S.m[k];if(S.hide&&dn)return"";return `<label class="ms ${dn?"d":""}"><span class="num">${j+1}</span><input type="checkbox" data-m="${k}" ${dn?"checked":""}><span>${esc(n)}</span></label>`}).join("")}</div></div>`}).join("");
  document.getElementById("hideDone").textContent=S.hide?"Mostrar concluídas":"Ocultar concluídas";
 }
-function val(r){return r[0]==="story"?allM.filter(k=>S.m[k]).length:(+S.r[r[0]]||0)}
+function val(r){return r[0]==="story"?allM.filter(k=>S.m[k]).length:Math.max(+S.r[r[0]]||0,+(S.save&&S.save.r&&S.save.r[r[0]])||0)} /* união com o contador do save: nunca diminui o que você marcou */
 function drawReqs(){
  document.getElementById("reqs").innerHTML=REQ.map(g=>`<div class="card"><div class="grp">${g[0]}</div>${g[1].map(r=>{const v=val(r),ok=v>=r[2];
- return `<div class="req ${ok?"ok":""}"><div class="nm">${r[1]}<span class="w">${r[4]}% do Checklist</span><small>Meta ${r[2]}${r[3]>r[2]?" de "+r[3]:""}${r[5]?" · "+r[5]:""}</small></div>
+ return `<div class="req ${ok?"ok":""}"><div class="nm">${r[1]}<span class="w">${r[4]}% do Checklist</span>${S.save&&S.save.r&&+S.save.r[r[0]]>(+S.r[r[0]]||0)?`<span class="w svTag">📥 contador do save: ${S.save.r[r[0]]}</span>`:""}<small>Meta ${r[2]}${r[3]>r[2]?" de "+r[3]:""}${r[5]?" · "+r[5]:""}</small></div>
  <div class="ctr">${r[0]==="story"?`<span class="of">${v}/${r[2]}</span>`:`<button data-d="-1" data-k="${r[0]}">−</button><input inputmode="numeric" data-k="${r[0]}" value="${v}"><button data-d="1" data-k="${r[0]}">+</button>`}</div>
  <div class="bar"><i style="width:${Math.min(100,v/r[2]*100)}%"></i></div></div>`}).join("")}</div>`).join("");
 }

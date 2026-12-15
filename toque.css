@@ -103,3 +103,4 @@ body.ppOn .mzWrap.ppFull .mzUi{z-index:7}
 .svSlot input{width:22px;height:22px;margin-top:2px}.svSlot small{display:block;color:#c4b8d8;font-size:13px;margin-top:2px}.svErr{color:#ffd2b3;background:#3b1a10;border:1px solid #ff8a3d88;border-radius:12px;padding:10px}
 .svGuia{padding-left:18px;line-height:1.5;font-size:14px}.svGuia code{font-size:13px}
 .svFal{display:block;margin:-4px 0 6px;font-size:12px;color:#c4b8d8;text-align:right}
+.svTag{color:#7dd3fc!important}.svPv{border-color:#22d3ee66}

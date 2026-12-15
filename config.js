@@ -98,7 +98,7 @@ function validar(txt){
  if(j.dados.gta6custom!=null){try{JSON.parse(j.dados.gta6custom)}catch(e){return["As notas do backup estão corrompidas."]}}
  return[null,j]}
 
-window.R100Backup={validar,resumo,KEYS,FMT,VER}; /* exposto para tests/test_backup.py */
+window.R100Backup={validar,resumo,KEYS,FMT,VER,exportar}; /* exposto para tests/test_backup.py */
 const dlg=document.createElement("dialog");dlg.id="cfDlg";document.body.appendChild(dlg);
 const abrir=html=>{dlg.innerHTML=html;try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}};
 const fechar=()=>{try{dlg.close()}catch(e){dlg.removeAttribute("open")}};

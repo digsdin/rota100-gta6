@@ -43,3 +43,4 @@ def jsav(valores):
 (D/"sintetico.jsav").write_bytes(jsav({2588:12.5,1330:20.0,1934:100*7/39,2146:20.0,272:25.0,1503:100.0}))
 (D/"sintetico_jsav_v9.jsav").write_bytes(b"JSAV"+struct.pack("<3I",9,0,0))
 j=bytearray(jsav({}));(D/"sintetico_jsav_formato_novo.jsav").write_bytes(bytes(j).replace(b"103",b"104"))
+(D/"sintetico_jsav_nao_inteiro.jsav").write_bytes(jsav({2588:10.0,1330:10.0,1934:13.0}))  # 13% de 39 não é inteiro

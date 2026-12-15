@@ -71,9 +71,9 @@ async function analisar(arquivo){const nome=arquivo.name||"arquivo",n=nome.toLow
 const JSAV_VER=3,BLOCO_STATS=0x0635cbd9,TAB_DEC="$0x0d49085d",K_GRUPO="$0x92f37a48",K_VAL="$0x450ce2f0",GRUPO_100=103;
 const LINHAS=[ /* [posição, nome, máximo] — máximo = total da linha no checklist do jogo */
  [2588,"Geral",0],[1330,"História",0],
- [1934,"Operações de gangue",39],[2146,"Stick ups",50],[2528,"Smash 'n' grabs",34],[972,"Meditação",15],
- [1421,"Revistas e livros",30],[2058,"Estilos",70],[1190,"Corridas",30],[2922,"Saltos",300],[988,"Desafios",70],
- [272,"Veículos (base)",200],[1074,"Armas",50],[410,"Animais",100],[2524,"WAiNK",100],[1615,"Descobertas subaquáticas",33],[1503,"Videogames",4]];
+ [1934,"Operações de gangue",39,"gang"],[2146,"Stick ups",50,"stick"],[2528,"Smash 'n' grabs",34,"smash"],[972,"Meditação",15,"med"],
+ [1421,"Revistas e livros",30,"mags"],[2058,"Estilos",70,"style"],[1190,"Corridas",30,"race"],[2922,"Saltos",300,"stunt"],[988,"Desafios",70,"chal"],
+ [272,"Veículos (base)",200,"veh"],[1074,"Armas",50,"wpn"],[410,"Animais",100,"ani"],[2524,"WAiNK",100,"waink"],[1615,"Descobertas subaquáticas",33,"under"],[1503,"Videogames",4,"vg"]];
 function lerJsav(b){
  const ver=u32(b,4),n=u32(b,8)+u32(b,12);
  if(ver!==JSAV_VER)throw new ErroSave("versao",`Esse JSAV é da versão ${ver} do formato; o Rota 100% lê a versão ${JSAV_VER}. Pode ser uma atualização nova do jogo.`);
@@ -86,7 +86,9 @@ function lerJsav(b){
  const G=(tab[K_GRUPO]||{}).$data,V0=tab[K_VAL],V=V0&&(V0.$data||V0);
  if(!Array.isArray(G)||!Array.isArray(V)||G.length!==V.length)throw fora();
  if(G.filter(g=>g===GRUPO_100).length!==36||LINHAS.some(([i])=>G[i]!==GRUPO_100||!(V[i]>=0&&V[i]<=100)))throw fora();
- const linhas=LINHAS.map(([i,nome,max])=>{const pct=V[i];const f=max?Math.round(pct*max/100):null;return{nome,pct,max,feitos:f,faltam:max?max-f:null}});
+ const linhas=LINHAS.map(([i,nome,max,req])=>{const pct=V[i];const x=max?pct*max/100:null,f=max?Math.round(x):null;
+  if(max&&Math.abs(x-f)>0.02)throw new ErroSave("formato",`A linha “${nome}” não fecha num número inteiro (${pct.toLocaleString("pt-BR")}% de ${max}). O formato pode ter mudado; por segurança, nada do relatório é mostrado.`);
+  return{nome,pct,max,req,feitos:f,faltam:max?max-f:null}});
  return{geral:linhas[0].pct,historia:linhas[1].pct,linhas:linhas.slice(2),semProva:36-LINHAS.length}}
 const CAPS=(typeof CH!=="undefined"?CH:[]).map(c=>String(c.m||"").split("|").length);
 function capSugerido(idx){let a=0;for(let c=0;c<CAPS.length;c++){a+=CAPS[c];if(idx<=a)return c+1}return CAPS.length||1}
@@ -101,7 +103,7 @@ sec.innerHTML=`<div class="card"><h2>🔎 Analisar meu save</h2>
 <label class="envF go svPick"><input type="file" id="svIn" class="sr"><span>📂 Escolher arquivo do save</span></label>
 <p class="mut">A prévia mostra slot, título, data, % da história e índice de missão de cada save. Nesta etapa ainda não importa nem marca nada no seu progresso.</p>
 <p class="mut">Aceita: ZIP do perfil (Xbox/PC, VIctory, Whiplash), arquivo interno do save (SARC…/ASAV) ou JSAV já descriptografado. Também dá para arrastar o arquivo para cá.</p>
-<div id="svOut" role="status" aria-live="polite"></div></div>
+<div id="svOut" role="status" aria-live="polite"></div><div id="svHist"></div></div>
 <div class="card"><details><summary><b>Como pegar o arquivo do save</b></summary>
 <ul class="svGuia"><li><b>Xbox / PC (Game Pass, VIctory, Whiplash):</b> o save fica no PC, numa pasta do perfil com o nome terminando em <code>7952987a</code>. Compacte a pasta do perfil em ZIP e escolha aqui.</li>
 <li><b>PS5:</b> o arquivo que o console copia para o pendrive (<code>sdimg_…</code>) é protegido por uma chave que não sai do console. Nenhum navegador abre esse arquivo. É preciso exportar o arquivo interno (<code>SARC…</code>) com uma ferramenta de PC antes. O Rota 100% não envia seu save nem sua conta para ninguém.</li>
@@ -119,8 +121,10 @@ async function abrir(f){out.innerHTML=`<p>Lendo <b>${hx(f.name)}</b>…</p>`;
    <h3>Checklist de 100% (contador do save)</h3>
    ${R0.linhas.map(l=>`<div class="jRow"><span>${hx(l.nome)}</span><div class="jBar"><i style="width:${Math.min(100,l.pct)}%"></i></div><b>${l.feitos}/${l.max}</b></div>${l.faltam?`<small class="svFal">faltam ${l.faltam.toLocaleString("pt-BR")}</small>`:`<small class="svFal">✅ completo</small>`}`).join("")}
    <p class="mut">${R0.semProva} linhas do checklist ainda não têm leitura provada (por exemplo, tarefas opcionais e roubos a cofres) e ficam de fora até termos prova, sem chute. Os números acima são contadores do save: dizem quantos, não quais pinos.</p>
+   <div class="fact"><button type="button" class="go" id="svPrev">Marcar no meu progresso…</button></div><div id="svAp" role="status"></div>
    <label class="proLb" for="svCap">Em que capítulo você está?</label><select id="svCap" class="dbq">${CAPS.map((_,k)=>`<option value="${k+1}" ${(+S.cap||1)===k+1?"selected":""}>Capítulo ${k+1}</option>`).join("")}</select>
    <p class="mut">Começa no capítulo que você já marcou no app. O save não diz o capítulo de forma direta; quem confirma é você, e nada é usado antes da etapa de marcar no progresso.</p>`;
+   sec.querySelector("#svPrev").onclick=()=>previa(R0);
    return}
   out.innerHTML=`<p>✅ <b>${hx(r.plataforma)}</b> · ${r.slots.length} save${r.slots.length>1?"s":""} da história.${r.slots.length>1?" Escolha qual analisar:":""}</p>
   <div class="svSlots" role="radiogroup" aria-label="Saves encontrados">${r.slots.map((s,i)=>s.v1?`<div class="svSlot"><b>${hx(s.origem)}</b><small>Formato PS5 (ASAV v1): reconhecido, mas a prévia ainda não está disponível.</small></div>`:
@@ -131,5 +135,25 @@ async function abrir(f){out.innerHTML=`<p>Lendo <b>${hx(f.name)}</b>…</p>`;
  catch(e){const msg=e instanceof ErroSave?e.message:"Não consegui ler esse arquivo. Ele pode estar corrompido ou ser de outro formato.";out.innerHTML=`<p class="svErr">⚠️ ${hx(msg)}</p>`;if(!(e instanceof ErroSave))console.error(e)}}
 sec.querySelector("#svIn").addEventListener("change",e=>{const f=e.target.files[0];if(f)abrir(f);e.target.value=""});
 sec.addEventListener("dragover",e=>{e.preventDefault()});sec.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)abrir(f)});
+/* ---------- Etapa 4: marcar no progresso (contadores, por união) ---------- */
+const NOME_REQ={};
+function previa(R0){const box=sec.querySelector("#svAp");S.save=S.save||{r:{},hist:[]};const mud=R0.linhas.filter(l=>l.req).map(l=>{const man=+S.r[l.req]||0,atual=Math.max(man,+S.save.r[l.req]||0);return{...l,man,atual,novo:Math.max(atual,l.feitos)}}).filter(l=>l.novo>l.atual);
+ if(!mud.length){box.innerHTML=`<p class="mut">Nada a marcar: o seu checklist já está igual ou à frente deste save em todas as linhas lidas.</p>`;return}
+ box.innerHTML=`<div class="card svPv"><h3>O que vai mudar</h3><p class="mut">${mud.length} linha${mud.length>1?"s":""} do Checklist sobem para o número do save. Nada desce: o que você marcou à mão continua valendo, e itens do mapa não são marcados (o save ainda só prova quantidades, não quais pinos).</p>
+ <ul class="svGuia">${mud.map(l=>`<li><b>${hx(l.nome)}</b>: ${l.atual} → ${l.novo} de ${l.max} <small>(📥 contador do save)</small></li>`).join("")}</ul>
+ <p class="mut">Antes de aplicar, guardo uma cópia de segurança do seu progresso aqui no aparelho. Dá para desfazer depois.</p>
+ <div class="fact"><button type="button" class="ghost" id="svNao">Agora não</button><button type="button" class="go" id="svSim">Confirmar e marcar</button></div></div>`;
+ box.querySelector("#svNao").onclick=()=>box.innerHTML="";
+ box.querySelector("#svSim").onclick=()=>{try{localStorage.setItem("r100bkAntesSave",JSON.stringify({em:new Date().toISOString(),gta6r2:localStorage.getItem("gta6r2")}))}catch(e){box.innerHTML='<p class="svErr">⚠️ Não consegui guardar a cópia de segurança (memória cheia?). Por segurança, nada foi marcado.</p>';return}
+  S.save.hist.push({em:Date.now(),antes:{...S.save.r},linhas:mud.map(l=>l.req)});S.save.hist=S.save.hist.slice(-10);
+  mud.forEach(l=>{S.save.r[l.req]=l.novo});S.save.ult=Date.now();save();try{typeof totals==="function"&&totals();typeof drawReqs==="function"&&drawReqs()}catch(e){}
+  box.innerHTML=`<p>✅ Marcado: ${mud.length} linha${mud.length>1?"s":""} do Checklist agora usam o contador do save.</p><div class="fact"><button type="button" class="ghost" id="svDesf">Desfazer</button><button type="button" class="ghost" id="svBk">Baixar cópia de segurança</button></div>`;
+  box.querySelector("#svDesf").onclick=desfazer;box.querySelector("#svBk").onclick=()=>window.R100Backup&&R100Backup.exportar&&R100Backup.exportar("baixar")}}
+function desfazer(){const box=sec.querySelector("#svAp");const h=S.save&&S.save.hist&&S.save.hist.pop();if(!h){box&&(box.innerHTML='<p class="mut">Não há importação para desfazer.</p>');return}
+ S.save.r=h.antes;save();try{typeof totals==="function"&&totals();typeof drawReqs==="function"&&drawReqs()}catch(e){}
+ if(box)box.innerHTML=`<p>↩️ Desfeito. O Checklist voltou ao que era antes da importação; nada do que você marcou à mão foi tocado.</p>`}
+window.R100Save.desfazer=desfazer;
+const hist=()=>{const el=sec.querySelector("#svHist"),h=S.save&&S.save.hist||[];if(!el)return;el.innerHTML=h.length?`<p class="mut">Última importação do save: ${new Date(h[h.length-1].em).toLocaleString("pt-BR")}. <button type="button" class="linkb" id="svDesf2">Desfazer</button></p>`:"";const b=el.querySelector("#svDesf2");if(b)b.onclick=()=>{desfazer();hist()}};
+new MutationObserver(()=>{if(sec.classList.contains("on"))hist()}).observe(sec,{attributes:true,attributeFilter:["class"]});
 const nb=document.createElement("button");nb.dataset.v="save";nb.textContent="🔎 Analisar meu save";nav.appendChild(nb);
 })();
