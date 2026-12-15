@@ -77,7 +77,7 @@ function exportar(modo){
 const podeComp=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}})();
 function drawBk(){const el=document.getElementById("cfLast");if(!el)return;const t=ls.g("r100lastbackup");
  const tem=resumo(ls.g("gta6r2"));const temAlgo=tem.miss+tem.itens+tem.passos>0;
- if(!t){el.innerHTML=temAlgo?`${ic("triangle-alert")} Você ainda não fez nenhum backup.`:"Nenhum backup ainda.";el.className=temAlgo?"warn":"";return}
+ if(!t){el.innerHTML=temAlgo?`${ic("triangle-alert")} Você ainda não fez nenhum backup.`:"Nenhum backup ainda. Quando marcar algo, baixe um para não perder o progresso se limpar o navegador.";el.className=temAlgo?"warn":"";return}
  const dias=Math.floor((Date.now()-new Date(t))/864e5);
  el.innerHTML=`Último backup: <b>${new Date(t).toLocaleDateString("pt-BR")}</b>${dias>=7&&temAlgo?` (há ${dias} dias, vale fazer outro)`:""}`;el.className=dias>=7&&temAlgo?"warn":""}
 document.getElementById("cfExp").onclick=()=>exportar(podeComp?"share":"");

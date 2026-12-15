@@ -30,7 +30,7 @@ sec.querySelector("#proBtn").onclick=async e=>{const em=sec.querySelector("#proE
  e.target.disabled=true;msg("Enviando…");
  try{const r=await rpc("entrar_lista",{p_email:em,p_consentimento:true});const j=r.ok?await r.json():null;
   if(j==="ok"){msg("Pronto! Você está na lista. Vamos avisar só quando o Pro sair.");S.proLista=1;save()}else{e.target.disabled=false;msg(j==="email_invalido"?"Esse e-mail parece incompleto.":"Não deu agora. Tenta de novo daqui a pouco.")}}
- catch(x){e.target.disabled=false;msg("Falhou a conexão. Tenta de novo.")}};
+ catch(x){e.target.disabled=false;msg("Sem conexão: nada foi enviado. Confira a internet e tente de novo.")}};
 sec.querySelector("#proTermos").onclick=()=>{const b=document.querySelector('#side nav button[data-v="termos"]');if(b)b.click()};
 const nb=document.createElement("button");nb.dataset.v="pro";nb.textContent="✨ Rota 100% Pro";nav.appendChild(nb);
 const abrePro=()=>nb.click();R.abrePro=abrePro;

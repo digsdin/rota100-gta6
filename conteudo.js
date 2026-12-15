@@ -129,7 +129,7 @@ function guia(ci,mi){
  const tr=TRM[k];
  dlg.innerHTML=`<div class="mgH"><h3 id="mgGT">📖 ${hx(n)}</h3><button type="button" class="ghost" data-gx aria-label="Fechar guia">✕</button></div>
  <small>${hx(CH[ci].n)} · missão ${mi+1} de ${CHS[ci].length}${done(ci,mi)?" · ✅ feita":""}</small>
- <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} desta missão.</b> Veja abaixo se é a última chance ou se ele abre aqui.</li>`:""}${!ultima&&soltos?`<li>${soltos} perdíve${soltos>1?"is":"l"} do capítulo sem missão definida: somem no fim do capítulo (aparecem no guia da última missão).</li>`:""}</ul>
+ <h4>Antes de começar</h4><ul>${tips||"<li>Sem avisos especiais neste capítulo.</li>"}${perd.length?`<li><b>⚠ ${perd.length} perdíve${perd.length>1?"is":"l"} desta missão</b> (perdível = some se você avançar a história sem pegar). Veja abaixo se é a última chance ou se ele abre aqui.</li>`:""}${!ultima&&soltos?`<li>${soltos} perdíve${soltos>1?"is":"l"} somem no fim do capítulo: pegue antes da última missão (estão no guia dela).</li>`:""}</ul>
  ${perd.length?`<div class="mgP">${perd.slice(0,6).map(p=>`<button type="button" class="ghost" data-gp="${hx(p.id)}">${hx(p.nome)}${PM[p.id]?` <small>· ${PM[p.id][1]==="abre"?"abre nesta missão":"última chance"}</small>`:""}</button>`).join("")}${perd.length>5?`<small>+${perd.length-5} no mapa (chip Perdíveis)</small>`:""}</div>`:""}
  <h4>Objetivo</h4><p class="${liberado?"":"fbBlur"}" data-gobj>${hx(OBJ[k]||"Sem resumo ainda.")}</p>${liberado?"":`<button type="button" class="ghost" data-gs>Mostrar objetivo (pode ter spoiler)</button>`}
  <h4>Recompensa</h4><p>${tr?`🏆 Troféu <b>${hx(tr)}</b>.`:"Sem fonte aberta confiável ainda."} Sabe algo? Use “Reportar erro” na ficha.</p>
@@ -201,7 +201,7 @@ function envio(p){let arq=null;
   const ext=(arq.type.split("/")[1]||"jpg").replace("jpeg","jpg"),nome=`pendentes/${p.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   try{const r=await fetch(`${SB}/storage/v1/object/envios/${nome}`,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":arq.type},body:arq});
    if(r.ok){S.envios=S.envios||[];S.envios.push({p:p.id,a:nome,t:Date.now()});save();dE.querySelector(".fact").innerHTML='<button type="button" class="go" data-ex2>Fechar</button>';dE.querySelector("[data-ex2]").onclick=()=>dE.close();msg("Recebido! Seu print entrou na fila de moderação. Quando for aprovado, aparece na ficha para todo mundo.")}
-   else{e.target.disabled=false;msg("Não deu para enviar agora. Tente de novo mais tarde.")}}catch(x){e.target.disabled=false;msg("Falhou a conexão. Tente de novo.")}};
+   else{e.target.disabled=false;msg("O servidor não respondeu e seu print não foi enviado. Tente de novo em alguns minutos.")}}catch(x){e.target.disabled=false;msg("Sem conexão: seu print não foi enviado. Confira a internet e toque em enviar de novo.")}};
  dE.showModal()}
 if(fi)new MutationObserver(()=>ficha()).observe(fi,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
 new MutationObserver(()=>{rota();hoje()}).observe(main,{attributes:true,subtree:true,attributeFilter:["class"]});
