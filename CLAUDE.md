@@ -2,13 +2,13 @@
 
 App de fã (não oficial) de GTA VI em português: guia de rota sem spoiler, PWA estático.
 Site: https://digsdin.github.io/rota100-gta6/ (publica a partir de `main`). Dono: Diego.
-Estado: v0.49.0, service worker `r100-v99` (confira o topo de NEWS em p4.js).
+Estado: v0.51.0, service worker `r100-v101` (confira o topo de NEWS em p4.js).
 
 ## Regras permanentes (do Diego)
 - Preservar o progresso dos usuários em qualquer mudança (localStorage `gta6r2`, objeto global `S`, salvo com `save()`).
 - Português; mobile-first (testar 360 e 390 px); alvos de toque de 44 px; antissopoiler por capítulo em tudo que for novo.
 - Nada de copiar arte, fonte, texto ou base de pontos de MapGenie, IGN, GTABase ou Leonida Pocket. Dados abertos/comunitários com crédito (CC BY).
-- Decisão de 15/12/2026 (do Diego): o app vai fechar — acesso completo só por compra única na Cakto (R$ 20, configurável num lugar só), sem modo grátis. Reembolso: 7 dias (CDC). Páginas `i/` ficam no Google só com título + chamada para comprar. Usuários atuais: desconto (valor a definir pelo Diego). Decisão de produto é do Diego: perguntar antes.
+- Decisão de 15/12/2026 (do Diego): o app vai fechar — acesso completo só por compra única na Cakto (R$ 20, configurável num lugar só), sem modo grátis. Reembolso: 7 dias (CDC). Páginas `i/` ficam no Google só com título + chamada para comprar. Usuários atuais: transição a decidir depois (não ativar regra sem o Diego). Promessas de "grátis para sempre" não valem mais. Decisão de produto é do Diego: perguntar antes.
 - Uma etapa por vez, um commit por etapa, CI verde antes de seguir; listar o que ficou de fora e riscos.
 - Código de sincronia é chave de acesso: nunca mostrar em live/print.
 
@@ -35,13 +35,14 @@ Estado: v0.49.0, service worker `r100-v99` (confira o topo de NEWS em p4.js).
 ## Backend (Supabase, projeto `mdtpkqlhkcneoojkjdac`, sa-east-1)
 Chave publicável no código é pública. RPCs anônimas: `get_progress`/`put_progress` (sincronia), `send_feedback`, `entrar_lista` (lista de espera, só inserção), `registrar_uso` (métrica diária com id aleatório de 30 dias). Tabelas `fotos_comunidade` + `moderacao` (prints: envio em `envios/pendentes/`, aprovar copiando para o bucket `fotos` e marcando `aprovada`).
 
-## Vendas (Cakto) — etapa 1 pronta
+## Vendas (Cakto) — etapas 1 e 2 (ver tools/vendas-provas.md)
 - Webhook Cakto id 95709 → Edge Function `cakto-webhook` (verify_jwt off) → RPC `vendas_processar_webhook` (só service_role).
 - A assinatura `X-Cakto-Signature` (HMAC-SHA256 de `{ts}.{corpo}`, janela 300 s) é validada NO BANCO; segredos só no Vault: `cakto_webhook_secret`, `vendas_email_pepper`. Nunca no repo nem no cliente.
 - Tabelas `vendas_compras` (e-mail só como HMAC), `vendas_eventos` (auditoria sem dado pessoal), `vendas_config`. anon/authenticated sem acesso.
 - Eventos: purchase_approved(paid) libera; refund/chargeback (inclui MED) revogam em definitivo; refund_requested revoga e volta se vier nova aprovação.
 - Testes: `supabase/tests/vendas_webhook.sql` (rodar no SQL do Supabase; espera `TESTES_OK 24`, desfaz tudo) e `tests/test_vendas.py` (ataques à URL real).
-- Próximas etapas: 2 login de comprador (OTP por e-mail, limite de aparelhos), 3 conteúdo protegido fora do repo público, 4 página de venda/virada, 5 prova ponta a ponta com compra de teste + reembolso.
+- Etapa 2: `compra.js` (login por código, `window.R100Compra.status()`; ESCONDIDO, só abre por `#comprador`), RPC `comprador_status` (limite 3 aparelhos/30 dias em `vendas_config`). Testes: `supabase/tests/vendas_comprador.sql` (TESTES_OK 15), `tests/test_compra.py`.
+- Próximas etapas: 3 conteúdo protegido fora do repo público, 4 página de venda/virada, 5 prova ponta a ponta com compra de teste + reembolso.
 
 ## Pendências conhecidas
 - Revisão manual dos 393 prováveis e 155 ambíguos (ferramenta pronta).
@@ -49,7 +50,8 @@ Chave publicável no código é pública. RPCs anônimas: `get_progress`/`put_pr
 - Fotos do Open GTA 6 Map: são prints do jogo (© Rockstar), não CC BY — decisão do Diego foi usar com crédito; vale pedir autorização ao autor.
 - Próximo pedido anunciado: importação de save, somente leitura e 100% local.
 
-## Analisar meu save (somente leitura, 100% local)
+## Analisar meu save (somente leitura, 100% local) — ESCONDIDO
+- Desde v0.51.0 a chave `save` em `flags.js` está desligada: sem menu, sem tela, novidades filtradas. Testes ligam com localStorage `r100_save=1`. Não citar o save em texto público sem o Diego aprovar. `tests/test_save_oculto.py` garante.
 - `save.js`: leitor próprio (clean-room). Etapa 1 pronta: detecção por conteúdo (ZIP de perfil, ASAV, JSAV), prévia pelo cabeçalho ASAV v2 (título, slot, data, % da história em 0x158, índice de missão em 0x155), erros específicos.
 - Etapa 2 pronta: leitor JSAV próprio; % geral, % da história e 15 linhas do checklist provadas em `tools/save-provas.md` (posições no grupo 103 da tabela 0x0d49085d do bloco 0x0635cbd9). Linha sem prova não entra.
 - Etapa 4 pronta: marcar no progresso só contadores (S.save.r, união pelo maior valor em `val()` do app.js), prévia, confirmação, cópia em `r100bkAntesSave`, desfazer (S.save.hist). Etapa 3 (ASAV) bloqueada: ver tools/save-provas.md.

@@ -16,3 +16,5 @@ jobs:
       - run: python tests/test_regressao.py
       - run: python tests/test_save.py
       - run: python tests/test_vendas.py
+      - run: python tests/test_compra.py
+      - run: python tests/test_save_oculto.py

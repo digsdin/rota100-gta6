@@ -155,5 +155,5 @@ function desfazer(){const box=sec.querySelector("#svAp");const h=S.save&&S.save.
 window.R100Save.desfazer=desfazer;
 const hist=()=>{const el=sec.querySelector("#svHist"),h=S.save&&S.save.hist||[];if(!el)return;el.innerHTML=h.length?`<p class="mut">Última importação do save: ${new Date(h[h.length-1].em).toLocaleString("pt-BR")}. <button type="button" class="linkb" id="svDesf2">Desfazer</button></p>`:"";const b=el.querySelector("#svDesf2");if(b)b.onclick=()=>{desfazer();hist()}};
 new MutationObserver(()=>{if(sec.classList.contains("on"))hist()}).observe(sec,{attributes:true,attributeFilter:["class"]});
-const nb=document.createElement("button");nb.dataset.v="save";nb.textContent="🔎 Analisar meu save";nav.appendChild(nb);
+if(window.R100_FLAGS&&window.R100_FLAGS.save){const nb=document.createElement("button");nb.dataset.v="save";nb.textContent="🔎 Analisar meu save";nav.appendChild(nb)}else sec.remove(); /* escondido: ver flags.js */
 })();

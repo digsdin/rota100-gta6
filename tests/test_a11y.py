@@ -7,7 +7,7 @@ TELAS=["home","ordem","rota","mapa2","db","cats2","eggs","garagem","inicio","tro
 IGN={"region","landmark-one-main","page-has-heading-one"}  # regras de página inteira; o teste roda por tela
 erros=[]
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={"width":390,"height":844})
+    b=p.chromium.launch();pg=b.new_page(viewport={"width":390,"height":844});pg.add_init_script("localStorage.setItem('r100_save','1')")
     pg.route("**/*",lambda r:r.continue_() if r.request.url.startswith("file:") else r.abort())
     pg.goto((RAIZ/"index.html").as_uri());pg.wait_for_timeout(1500)
     pg.evaluate("()=>{document.getElementById('onb')?.classList.remove('on');S.onbDone=1;save()}");pg.add_script_tag(content=AXE)

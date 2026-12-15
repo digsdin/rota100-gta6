@@ -8,7 +8,7 @@ REAL=os.environ.get("SAVE_REAL","")
 falhas=[]
 def ok(c,n):print(("OK  " if c else "FALHOU ")+n);c or falhas.append(n)
 with sync_playwright() as p:
-    b=p.chromium.launch();pg=b.new_page(viewport={"width":360,"height":780})
+    b=p.chromium.launch();pg=b.new_page(viewport={"width":360,"height":780});pg.add_init_script("localStorage.setItem('r100_save','1')")
     rede=[]
     pg.route("**/*",lambda r:r.continue_() if r.request.url.startswith("file:") else r.abort())
     pg.goto((RAIZ/"index.html").as_uri());pg.wait_for_timeout(1500)
