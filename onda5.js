@@ -15,7 +15,7 @@ if(q.has("overlay")){
   const nome=nx?((nx.closest("label").querySelector("b")||{}).textContent||""):"";
   const pct=(document.getElementById("pct")||{}).textContent||"0%";
   const PP=P.filter(p=>p.camada!==2),done=PP.filter(R.isDone).length;
-  box.innerHTML=`<div class="op">${hx(pct)}</div><div class="ot"><b>ROTA 100% · GTA VI</b><span>${done} de ${PP.length} itens · Cap. ${+S.cap>=6?"final":S.cap||1}</span>${nome?`<span class="on">Próximo: ${hx(nome)}</span>`:""}</div>`};
+  box.innerHTML=`<div class="op">${hx(pct)}</div><div class="ot"><b>ROTA 100% · GTA VI</b><span>${fmtN(done)} de ${fmtN(PP.length)} itens · Cap. ${+S.cap>=6?"final":S.cap||1}</span>${nome?`<span class="on">Próximo: ${hx(nome)}</span>`:""}</div>`};
  setTimeout(draw,400);pull();setInterval(pull,30000);
  const st=document.createElement("style");st.textContent=`
  html,body.ovl{background:transparent!important}
@@ -71,7 +71,7 @@ function drawRes(){
  <div><div class="o5k">Bairros 100%</div><div class="o5v">${feitos}<small>/${bz.length}</small></div></div></div>
  ${nome?`<button type="button" class="o5next" data-o5="ordem">▶ Continuar: <b>${hx(nome)}</b></button>`:""}
  <div class="o5acts"><button type="button" data-o5="live">📺 Modo live <kbd>L</kbd></button><button type="button" data-o5="bz" aria-expanded="${aberto}">🏆 Conquistas por bairro ${aberto?"▴":"▾"}</button></div>
- ${aberto?`<div class="o5bzl">${bz.map(b=>`<div class="o5b ${b.d===b.t?"ok":""}"><span>${b.d===b.t?"🏆":"📍"} ${hx(b.n)}</span><span class="o5bar"><i style="width:${Math.round(b.p*100)}%"></i></span><span class="o5n">${b.d}/${b.t}</span></div>`).join("")}</div>`:""}`;
+ ${aberto?`<div class="o5bzl">${bz.map(b=>`<div class="o5b ${b.d===b.t?"ok":""}"><span>${b.d===b.t?"🏆":"📍"} ${hx(b.n)}</span><span class="o5bar"><i style="width:${Math.round(b.p*100)}%"></i></span><span class="o5n">${fmtN(b.d)}/${fmtN(b.t)}</span></div>`).join("")}</div>`:""}`;
 }
 res.addEventListener("click",e=>{const b=e.target.closest("[data-o5]");if(!b)return;const a=b.dataset.o5;
  if(a==="bz"){aberto=!aberto;drawRes()}

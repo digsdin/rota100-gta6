@@ -117,7 +117,7 @@ textarea.sc{width:100%;min-height:180px;background:#0b0710;color:var(--tx);borde
 #side nav button:hover{background:#ffffff0d}#side nav button.on{color:#160612}
 .ng{font:600 11px Inter;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding:14px 14px 4px}
 #side header{padding:22px 18px 8px;max-width:none}
-#side .logo{font-size:40px}#side .logo small{font-size:15px;letter-spacing:3px}
+#side .logo{font-size:36px;white-space:nowrap}#side .logo img{width:46px;height:46px}#side .logo small{font-size:12px;letter-spacing:2px;white-space:nowrap}
 #side .hero{flex-direction:column;gap:10px}
 #side .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
 #side .st{padding:6px;text-align:center}#side .st b{font-size:14px}

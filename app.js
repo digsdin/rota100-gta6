@@ -1,4 +1,5 @@
 /* busca tolerante (sem acento, prefixo e erro de digitação) usada em todo o app */
+window.fmtN=n=>Number(n||0).toLocaleString("pt-BR"); /* milhar brasileiro na exibição: 3.158 */
 window.nzz=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 window.lvz=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
 window.casa=(q,t)=>{q=nzz(q).trim();if(!q)return true;t=nzz(t);if(t.includes(q))return true;const W=t.split(/[^a-z0-9]+/).filter(Boolean);
@@ -160,7 +161,7 @@ function drawRoute(){const W=(document.getElementById("rmap").getBoundingClientR
 document.getElementById("rmap").onclick=e=>{const g=e.target.closest(".pin");if(g){S.ic=+g.dataset.pin;save();drawI();document.querySelector('[data-v="inicio"]').click()}};document.getElementById("rmap").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".pin")){e.preventDefault();document.getElementById("rmap").onclick(e)}};
 // time on header
 const _dI=drawI;drawI=function(){_dI();const left=IS.reduce((a,_,j)=>a+(S.i[j]?0:(TM[j]||15)),0);
- document.getElementById("iN").innerHTML=(S.ic+1)+"/"+IS.length+`<div class="tm">⏱ ~${TM[S.ic]||15} min · faltam ~${Math.round(left/60*10)/10} h</div>`;drawRoute();
+ document.getElementById("iN").innerHTML=(S.ic+1)+"/"+IS.length+`<div class="tm">⏱ ~${TM[S.ic]||15} min · faltam ~${String(Math.round(left/60*10)/10).replace(".",",")} h</div>`;drawRoute();
  const ts=S.ts||{};if(S.i[S.ic]&&!ts[S.ic]){ts[S.ic]=Date.now();S.ts=ts;save()}};
 // search
 const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
@@ -187,7 +188,7 @@ document.getElementById("db").addEventListener("click",e=>{const c=e.target.clos
 
 S.t=S.t||{};let tF="all",tH=0;
 function drawT(){const all=document.querySelectorAll("#ordem [data-t]");let d=0;all.forEach(i=>{const on=!!S.t[i.dataset.t];i.checked=on;if(on)d++;const l=i.closest(".tl");l.classList.toggle("d",on);l.style.display=((tF==="all"||l.dataset.tt===tF)&&!(tH&&on))?"":"none"});
- document.getElementById("tCount").textContent=d+" de "+all.length+" feitos";
+ document.getElementById("tCount").textContent=fmtN(d)+" de "+fmtN(all.length)+" feitos";
  const nx=[...all].find(i=>!S.t[i.dataset.t]);}
 document.getElementById("ordem").addEventListener("change",e=>{const k=e.target.dataset.t;if(k!==undefined){S.t[k]=e.target.checked;save();drawT()}});
 document.querySelectorAll("#ordem [data-f]").forEach(b=>b.onclick=()=>{if(b.dataset.f==="hide"){tH=!tH;b.classList.toggle("on",tH);b.textContent=tH?"Mostrar feitos":"Ocultar feitos"}else{tF=b.dataset.f;document.querySelectorAll("#ordem [data-f]:not([data-f=hide])").forEach(x=>x.classList.toggle("on",x===b))}drawT()});

@@ -120,7 +120,7 @@ function render(){
  {let vz=sec.querySelector("#m2vazio");if(!vz){vz=document.createElement("div");vz.id="m2vazio";vz.className="m2vazio";vz.setAttribute("role","status");sec.querySelector(".m2stage").appendChild(vz)}
   vz.hidden=pts.length>0;if(!pts.length)vz.innerHTML=q?`<b>Nada no mapa com “${hx(q)}”.</b><span>Confere a grafia ou limpa a busca.</span>`:S.hideFound&&ocultos?`<b>Você já achou tudo deste filtro. 👏</b><span>Toque em “Mostrar achados” para ver de novo.</span>`:`<b>Nenhum ponto neste filtro.</b><span>Ligue alguma categoria nos chips acima.</span>`}
  const semPos=P().filter(p=>p.x==null&&libera(p)).length;
- sec.querySelector("#m2count").innerHTML=`<b>${visiveis}</b> ponto${visiveis===1?"":"s"} na tela · ${pts.length} no filtro${S.spAll?"":" (até o Cap. "+(S.cap||1)+")"}${semPos?` · ${semPos} ${semPos===1?"item":"itens"} sem posição no mapa (só nas listas)`:""}${S.hideFound?` · <span class="m2oc">${ocultos} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
+ sec.querySelector("#m2count").innerHTML=`<b>${fmtN(visiveis)}</b> ponto${visiveis===1?"":"s"} na tela · ${fmtN(pts.length)} no filtro${S.spAll?"":" (até o Cap. "+(S.cap||1)+")"}${semPos?` · ${fmtN(semPos)} ${semPos===1?"item":"itens"} sem posição no mapa (só nas listas)`:""}${S.hideFound?` · <span class="m2oc">${fmtN(ocultos)} encontrado${ocultos===1?"":"s"} oculto${ocultos===1?"":"s"}</span>`:""}`;
  const hf=sec.querySelector("#m2hf");hf.setAttribute("aria-pressed",String(!!S.hideFound));hf.querySelector("span.t").textContent=S.hideFound?"Mostrar achados":"Ocultar achados";hf.setAttribute("aria-label",S.hideFound?"Mostrar achados":"Ocultar achados");
  const nx=sec.querySelector("#m2next");
  nx.innerHTML=rota[0]?`<button type="button" data-open="${rota[0].id}">${ic("route")}<span><small>Próximo na rota</small><b>${hx(rota[0].nome)}</b></span></button><button type="button" class="m2go" data-focus="${rota[0].id}" aria-label="Centralizar no próximo item">${ic("locate-fixed")}</button>`:"";
@@ -129,7 +129,7 @@ function render(){
 /* ===== toque: pino abre a ficha; grupo abre a lista ===== */
 const sheet=sec.querySelector("#m2sheet");
 function lista(g){const ps=[...g.pts].sort((a,b)=>R.isDone(a)-R.isDone(b)||(perdivelAgora(b)-perdivelAgora(a)));
- sheet.innerHTML=`<div class="m2shH"><h3 id="m2shT">${ps.length} pontos${ps[0]&&ps.every(p=>p.bairro===ps[0].bairro)&&ps[0].bairro?" · "+hx(ps[0].bairro):""}</h3>
+ sheet.innerHTML=`<div class="m2shH"><h3 id="m2shT">${fmtN(ps.length)} ponto${ps.length===1?"":"s"}${ps[0]&&ps.every(p=>p.bairro===ps[0].bairro)&&ps[0].bairro?" · "+hx(ps[0].bairro):""}</h3>
  <button type="button" class="m2btn" data-zoom aria-label="Aproximar aqui">${ic("zoom-in")}</button><button type="button" class="m2btn" data-cx aria-label="Fechar lista">${ic("x")}</button></div>
  <ul>${ps.map(p=>`<li><button type="button" data-open="${p.id}"><i style="--c:${cor(p.cat)}" aria-hidden="true">${(R.CATS[p.cat]||["•"])[0]}</i><span>${hx(p.nome)}${perdivelAgora(p)?` <em class="m2pt">perdível</em>`:""}</span>${R.isDone(p)?ic("check"):""}</button></li>`).join("")}</ul>`;
  sheet.hidden=false;sheet._g=g;setTimeout(()=>{const b=sheet.querySelector("[data-open]");if(b)b.focus({preventScroll:true})},30)}
