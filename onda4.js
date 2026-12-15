@@ -61,6 +61,7 @@ const st=document.createElement("style");st.textContent=`
 #nextFab .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.95}
 #nextFab:active{transform:scale(.98)}
 body:has(#ficha.on) #nextFab,body:has(#srch.on) #nextFab,body:has(#onb.on) #nextFab,body:has(#side.open) #nextFab,body:has(#live:not(.hidden)) #nextFab,body:has(#cfDlg[open]) #nextFab,body:has(#ajBan:not([hidden])) #nextFab{display:none!important}
+body:has(#nextFab:not([hidden])) #ordem{padding-bottom:96px}
 @media(min-width:1000px){#nextFab{left:auto;right:24px;bottom:24px;width:420px}}
 #ordem{padding-bottom:90px}
 body:has(#ficha.on) #nextFab,body:has(#cfDlg[open]) #nextFab,body:has(#side.open) #nextFab,body:has(#onb.on) #nextFab,body:has(#srch.on) #nextFab,body:has(#live:not(.hidden)) #nextFab{display:none!important}
