@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tests/check.py && python tests/test_backup.py && python tests/test_paginas.py && python tests/test_links.py && python tests/test_a11y.py && python tests/test_save.py && python tests/test_save_oculto.py || exit 2",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
