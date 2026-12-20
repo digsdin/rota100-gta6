@@ -58,3 +58,11 @@ Chave publicável no código é pública. RPCs anônimas: `get_progress`/`put_pr
 - Teste com JSAV real (fora do repo): `SAVE_JSAV=/caminho/SARC0015.jsav python tests/test_save.py`.
 - Proibido copiar/traduzir código ou tabelas de Save Garage, ViceHex, GTA-VI-Save-Lab, GarlicTransfer, Astra XO (GPL-3.0) ou do codec do alfizari (sem licença).
 - Testes: `tests/test_save.py` com saves sintéticos de `tests/fixtures/gerar_saves.py`. Save real só fora do repo: `SAVE_REAL=/caminho/0009000000000001.zip python tests/test_save.py`.
+
+## Regras duras (auditoria Muse, 20/12/2026)
+O Claude Code não trata mais a memória automática (MEMORY.md) como instrução obrigatória; regra que não pode quebrar mora aqui, no CLAUDE.md. As regras abaixo já estavam espalhadas neste arquivo e foram reunidas aqui para valerem como trava:
+- Acesso completo pago via Cakto, R$ 20, reembolso de 7 dias, sem modo grátis e sem cortesia para usuários atuais. Enquanto o fechamento pago não estiver no ar e auditado, nenhum texto público pode anunciar o app como pago nem prometer grátis.
+- Importação de save oculta da interface (flag `save` desligada em flags.js), sem apagar código nem testes, e sem prometer a importação em divulgação até o Diego mandar voltar. Leitura do save sempre local, somente leitura e clean-room.
+- Guia antissopoiler por capítulo em tudo que for novo.
+- Não copiar arte, fonte, texto ou base de pontos de concorrente ou da Rockstar — só dados abertos/comunitários com crédito.
+- Stop hook em `.claude/settings.json` roda a suíte rápida ao encerrar; teste quebrado bloqueia o encerramento (exit 2). Não remover o hook sem o Diego aprovar.
